@@ -75,10 +75,10 @@ export function ThemeLibrary({
 
       <div className="grid grid-cols-2 gap-2 max-h-32 overflow-y-auto pr-1 custom-scrollbar">
         {allThemes.map((t) => (
-          <button
+          <div
             key={t.id}
             onClick={() => handleThemeChange(t.id)}
-            className={`group/item flex items-center justify-between p-2 rounded-xl border transition-all ${
+            className={`group/item flex items-center justify-between p-2 rounded-xl border transition-all cursor-pointer ${
               activeTheme === t.id ? 'border-primary bg-primary/5' : 'border-border hover:bg-accent'
             }`}
           >
@@ -93,11 +93,12 @@ export function ThemeLibrary({
               <button 
                 onClick={(e) => deleteCustomTheme(e, t.id)}
                 className="opacity-0 group-hover/item:opacity-100 p-1 hover:bg-destructive/10 hover:text-destructive rounded transition-all"
+                aria-label={`Delete ${t.name} theme`}
               >
                 <X className="w-2.5 h-2.5" />
               </button>
             )}
-          </button>
+          </div>
         ))}
       </div>
     </div>

@@ -11,6 +11,7 @@ export function useThemeEngine() {
   const [isPartyMode, setIsPartyMode] = useState(false);
   const [customThemes, setCustomThemes] = useState<Theme[]>([]);
   const [tempGeneratedTheme, setTempGeneratedTheme] = useState<Theme | null>(null);
+  const [activeVar, setActiveVar] = useState<string>('primary');
 
   const currentMode = (resolvedTheme === 'dark' ? 'dark' : 'light') as 'light' | 'dark';
   const allThemes = [...APP_THEMES, ...customThemes];
@@ -66,9 +67,12 @@ export function useThemeEngine() {
 
   const handleColorChange = (color: string) => {
     setIsPartyMode(false);
-    setActiveColor(color);
-    document.documentElement.style.setProperty('--primary', color);
-    localStorage.setItem('pref-primary-color', color);
+    if (activeVar === 'primary') {
+      setActiveColor(color);
+      localStorage.setItem('pref-primary-color', color);
+    }
+    document.documentElement.style.setProperty(`--${activeVar}`, color);
+    setActiveTheme('custom-coolors'); // Mark as modified
   };
 
   const handleRandomColor = () => {
@@ -155,6 +159,8 @@ export function useThemeEngine() {
     handleCoolorsMode,
     saveCustomTheme,
     deleteCustomTheme,
-    tempGeneratedTheme
+    tempGeneratedTheme,
+    activeVar,
+    setActiveVar
   };
 }

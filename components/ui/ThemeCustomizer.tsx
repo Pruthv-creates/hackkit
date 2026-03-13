@@ -30,6 +30,8 @@ export function ThemeCustomizer() {
     handleCoolorsMode,
     saveCustomTheme,
     deleteCustomTheme,
+    activeVar,
+    setActiveVar,
   } = useThemeEngine();
 
   // Party mode hue rotation managed in hook, but restoration logic is here
@@ -81,15 +83,15 @@ export function ThemeCustomizer() {
               </button>
             </div>
 
-            <PalettePreview />
+            <PalettePreview activeVar={activeVar} setActiveVar={setActiveVar} />
 
             <div className="flex gap-2 mb-6">
               <button
                 onClick={handleCoolorsMode}
                 className="flex-1 py-2 rounded-xl bg-primary text-primary-foreground font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform active:scale-95"
               >
-                < Wand2 className="w-3.5 h-3.5" />
-                Generate Palette
+                <Wand2 className="w-3.5 h-3.5" />
+                Generate Theme Palette
               </button>
             </div>
 
@@ -111,6 +113,7 @@ export function ThemeCustomizer() {
 
               <ColorPalette 
                 activeColor={activeColor}
+                activeVar={activeVar}
                 isPartyMode={isPartyMode}
                 handleColorChange={handleColorChange}
                 handleRandomColor={handleRandomColor}

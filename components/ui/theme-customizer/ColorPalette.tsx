@@ -4,6 +4,7 @@ import { COLORS } from './constants';
 
 interface ColorPaletteProps {
   activeColor: string;
+  activeVar: string;
   isPartyMode: boolean;
   handleColorChange: (color: string) => void;
   handleRandomColor: () => void;
@@ -11,6 +12,7 @@ interface ColorPaletteProps {
 
 export function ColorPalette({ 
   activeColor, 
+  activeVar,
   isPartyMode, 
   handleColorChange, 
   handleRandomColor 
@@ -18,7 +20,9 @@ export function ColorPalette({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">The Palette</p>
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+          Editing: <span className="text-primary font-bold">{activeVar}</span>
+        </p>
         <button 
           onClick={handleRandomColor}
           className="text-[9px] font-bold text-primary hover:underline transition-all"

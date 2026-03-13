@@ -39,10 +39,28 @@ export const RazorpayButton: React.FC<RazorpayButtonProps> = ({
         name,
         description,
         order_id: order.id,
-        handler: (response: any) => {
-          console.log("Payment Successful:", response);
-          if (onSuccess) onSuccess(response);
-          // You should verify the signature on the server here
+        handler: async (response: any) => {
+          setLoading(true);
+          try {
+            // 3. Verify payment on the server
+            const verification = await api.post<{ success: boolean }>('/api/razorpay/verify', {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+
+            if (verification.success) {
+              if (onSuccess) onSuccess(response);
+              alert("Payment successful and verified!");
+            } else {
+              alert("Payment verification failed.");
+            }
+          } catch (err) {
+            console.error("Verification error:", err);
+            alert("Payment completed but verification failed.");
+          } finally {
+            setLoading(false);
+          }
         },
         prefill: {
           name: "John Doe",

@@ -23,6 +23,10 @@ interface RazorpayOptions {
 export const useRazorpay = () => {
   const loadScript = useCallback((src: string) => {
     return new Promise((resolve) => {
+      if (document.querySelector(`script[src="${src}"]`)) {
+        resolve(true);
+        return;
+      }
       const script = document.createElement('script');
       script.src = src;
       script.onload = () => resolve(true);

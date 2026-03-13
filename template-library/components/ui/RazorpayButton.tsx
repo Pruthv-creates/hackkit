@@ -1,0 +1,75 @@
+"use client";
+
+import React, { useState } from 'react';
+import { useRazorpay } from '@/hooks/useRazorpay';
+import { Button } from './Button';
+import { api } from '@/lib/api/fetcher';
+
+interface RazorpayButtonProps {
+  amount: number;
+  name?: string;
+  description?: string;
+  onSuccess?: (response: any) => void;
+  onError?: (error: any) => void;
+}
+
+export const RazorpayButton: React.FC<RazorpayButtonProps> = ({
+  amount,
+  name = "Hackathon Project",
+  description = "Payment for services",
+  onSuccess,
+  onError
+}) => {
+  const [loading, setLoading] = useState(false);
+  const { initializePayment } = useRazorpay();
+
+  const handlePayment = async () => {
+    try {
+      setLoading(true);
+      
+      // 1. Create order on the server
+      const order = await api.post<{ id: string }>('/api/razorpay/order', {
+        amount,
+      });
+
+      // 2. Initialize Razorpay Checkout
+      await initializePayment({
+        amount: amount * 100, // Amount in paise
+        currency: "INR",
+        name,
+        description,
+        order_id: order.id,
+        handler: (response: any) => {
+          console.log("Payment Successful:", response);
+          if (onSuccess) onSuccess(response);
+          // You should verify the signature on the server here
+        },
+        prefill: {
+          name: "John Doe",
+          email: "john@example.com",
+          contact: "9999999999",
+        },
+        theme: {
+          color: "#3b82f6", // tailwind blue-500
+        },
+      });
+    } catch (error: any) {
+      console.error("Payment Failed:", error);
+      if (onError) onError(error);
+      const msg = error.data?.message || error.message || "Payment failed to initialize";
+      alert(msg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Button 
+      onClick={handlePayment} 
+      loading={loading}
+      variant="primary"
+    >
+      Pay ₹{amount}
+    </Button>
+  );
+};

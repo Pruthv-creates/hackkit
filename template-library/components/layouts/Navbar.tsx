@@ -67,7 +67,7 @@ export default function Navbar({
     <nav className={`border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-black sticky top-0 z-50 ${className}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="mr-8">
-          {logo}
+          {logoContent}
         </Link>
 
         {onSearch && (

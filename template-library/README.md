@@ -1,68 +1,65 @@
-# Hackathon Template Library 🚀
+# Hackathon Starter Kit 🚀
 
-A curated collection of reusable UI components and templates extracted from a production-grade hackathon project. Designed for speed, aesthetics, and ease of use.
+A comprehensive "boilerplate-killer" library for hackathons. Designed to let you focus on your core idea and ship in minutes, not hours.
 
-## 📦 Getting Started
+## 📦 Features
 
-To use these components in your Next.js project, ensure you have the following dependencies installed:
-
-```bash
-npm install framer-motion lucide-react clsx tailwind-merge class-variance-authority next-themes country-state-city
-```
-
-### Tailwind configuration (Tailwind 4)
-
-If you are using Tailwind 4, you can copy the variables from `styles/globals.css` into your main CSS file.
+- **Project Starters**: Pre-configured Next.js + TypeScript + Tailwind.
+- **UI library**: Premium components using Framer Motion & Lucide.
+- **Payments**: Ready-to-use Razorpay integration (Order creation + Frontend Button).
+- **AI Integration**: OpenAI wrappers for standard and streaming responses.
+- **Auth & DB**: CRUD templates and interface definitions for Supabase/Prisma.
+- **Algorithms**: Common utilities (debounce, throttle, deepClone, etc.).
+- **Data Parsing**: CSV parsers and file download helpers.
+- **Deployment**: Configured `.env.example` for Vercel, Railway, and Supabase.
 
 ## 📂 Structure
 
-- `components/ui`: Atomic components like Buttons, Cards, Inputs, and Modals.
-- `components/layout`: Generic Navbar and Footer templates.
-- `components/templates`: More complex UI patterns like Item Cards and Filter Sidebars.
-- `styles/globals.css`: Base styles, including a modern grid background and dark mode support.
-
-## ✨ Components Included
-
-### UI Components
-- **Button**: Motion-enhanced button with primary, secondary, outline, and ghost variants.
-- **Card**: Clean, border-based cards for various content types.
-- **Input**: Themed input fields.
-- **Modal**: Accessible and animated modal windows.
-- **WipeToggler**: A premium theme switcher with a wipe transition effect.
-
-### Templates
-- **Navbar**: Responsive navigation with search and profile mockups.
-- **Footer**: Modern footer with brand and support links.
-- **ItemCard**: A versatile card for listing items, results, or products.
-- **FilterSidebar**: A robust sidebar for filtering by type, category, and location (using `country-state-city`).
-- **DashboardItemCard**: Detailed card for user-centric views.
-
-## 🛠 Usage Example
-
-```tsx
-import { Button } from './components/ui/Button';
-import { Card } from './components/ui/Card';
-
-export default function Home() {
-  return (
-    <div className="p-8">
-      <Card className="p-6">
-        <h2 className="text-xl font-bold">Hello Hackathon!</h2>
-        <p className="mt-2 text-gray-500">Ready to build something amazing.</p>
-        <Button className="mt-4">Get Started</Button>
-      </Card>
-    </div>
-  );
-}
+```text
+hackathon-kit/
+├── algorithms/      # Core logic utilities (debounce, uuid, etc.)
+├── components/
+│   ├── layouts/     # Navbar, Footer, Sidebar
+│   ├── ui/          # Atomic components (Buttons, Modals, Cards)
+│   ├── templates/   # Complex UI patterns (Filter sidebars, Dashboards)
+│   └── charts/      # Data visualization (Recharts/Chart.js)
+├── docs/            # Pitch templates and guides
+├── hooks/           # Custom React hooks (useRazorpay, useMediaQuery)
+├── lib/
+│   ├── ai/          # OpenAI wrappers
+│   ├── api/         # Fetcher, Razorpay, Realtime
+│   ├── db/          # Database CRUD helpers
+│   └── utils/       # Validation (Zod), Parsers, Formatting
+├── scripts/         # Mock data generators and seed scripts
+└── templates/       # Full project starter repos
 ```
 
-## 🎨 Styling
+## 🚀 Getting Started
 
-The template uses a modern aesthetic with:
-- **Glassmorphism**: Selective use on navigation.
-- **Grid Backgrounds**: Subtle background patterns.
-- **Dark Mode**: Built-in support using `next-themes`.
-- **Spring Animations**: Smooth interactions via `framer-motion`.
+1. **Clone the pattern**:
+   ```bash
+   # Copy the folders you need into your project
+   ```
+
+2. **Install core dependencies**:
+   ```bash
+   npm install framer-motion lucide-react clsx tailwind-merge class-variance-authority next-themes razorpay zod
+   ```
+
+3. **Configure Environment**:
+   Copy `.env.example` to `.env.local` and add your keys.
+
+## ✨ Key Components
+
+### Razorpay Payments
+Includes a `useRazorpay` hook and a `RazorpayButton` component. Simply pass the amount and handle success.
+
+### AI Wrapper
+Functions in `lib/ai/openai.ts` handles API calls and streaming out of the box.
+
+### Modern UI
+All components in `components/ui` are built with **Glassmorphism**, **Spring Animations**, and **Dark Mode** support.
 
 ---
-*Extracted with ❤️ for your next win!*
+
+*Built for speed. Built for the win.* 🏆

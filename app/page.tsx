@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { RazorpayButton } from "@/components/ui/RazorpayButton";
-import { WipeToggler } from "@/components/ui/WipeToggler";
-import Navbar from "@/components/layouts/Navbar";
+import { AIChat } from "@/components/ui/AIChat";
 
 export default function Home() {
   return (
@@ -21,7 +20,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           <Card className="p-6 space-y-4">
             <h3 className="text-xl font-bold">UI Components</h3>
             <p className="text-muted-foreground">Atomic components like buttons, inputs, and modals with smooth animations.</p>
@@ -32,13 +31,11 @@ export default function Home() {
             </div>
           </Card>
 
-          <Card className="p-6 space-y-4">
+          <Card className="p-6 space-y-4 shadow-xl border-primary/20 bg-primary/5 md:col-span-1">
             <h3 className="text-xl font-bold">AI Integration</h3>
-            <p className="text-muted-foreground">Built-in wrappers for OpenAI GPT-4o with streaming support.</p>
-            <div className="pt-4">
-              <code className="bg-secondary p-2 rounded text-sm">
-                generateAIResponse(prompt)
-              </code>
+            <p className="text-muted-foreground font-medium text-sm">Built-in wrappers for OpenAI GPT-4o with streaming support.</p>
+            <div className="pt-2">
+              <AIChat />
             </div>
           </Card>
 

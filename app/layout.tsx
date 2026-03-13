@@ -5,6 +5,8 @@ import { ThemeManager } from "@/components/providers/ThemeManager";
 import { ThemeCustomizer } from "@/components/ui/ThemeCustomizer";
 import Navbar from "@/components/layouts/Navbar";
 
+import { Toaster } from "sonner";
+
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
@@ -31,6 +33,7 @@ export default function RootLayout({
         <ThemeManager>
           <Navbar brandName="HACKATHON-KIT" />
           {children}
+          <Toaster position="top-right" richColors />
           <ThemeCustomizer />
         </ThemeManager>
       </body>

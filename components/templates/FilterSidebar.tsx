@@ -61,7 +61,7 @@ export default function FilterSidebar({
     <div className="sticky top-20 space-y-8 max-h-[calc(100vh-6rem)] overflow-y-auto pb-4">
       <div className="flex justify-between items-center mb-4">
         <h3 className="font-bold text-lg">{title}</h3>
-        <button onClick={clearFilters} className="text-sm text-blue-600 hover:underline">
+        <button onClick={clearFilters} className="text-sm text-primary hover:underline">
           Clear all
         </button>
       </div>
@@ -75,11 +75,11 @@ export default function FilterSidebar({
               <label key={opt.id} className="flex items-center space-x-2 cursor-pointer group">
                 <input 
                   type="checkbox" 
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-input text-primary focus:ring-ring"
                   checked={(filters[group.id] || []).includes(opt.id)}
                   onChange={() => handleToggleFilter(group.id, opt.id)}
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300 group-hover:text-blue-600">
+                <span className="text-sm text-muted-foreground group-hover:text-primary">
                   {opt.label}
                 </span>
               </label>
@@ -90,13 +90,13 @@ export default function FilterSidebar({
 
       {/* Structured Location Filters (Optional Slot) */}
       {showLocationFilter && (
-        <div className="space-y-6 border-t pt-6 dark:border-gray-800">
+        <div className="space-y-6 border-t pt-6 border-border">
           <div className="space-y-3">
             <h4 className="font-bold text-sm">Location</h4>
             
             {/* Country */}
             <select 
-              className="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm p-2"
+              className="w-full rounded-md border border-input bg-background text-sm p-2"
               value={countries.find(c => c.name === filters.country)?.isoCode || ''}
               onChange={(e) => {
                 const country = countries.find(c => c.isoCode === e.target.value);

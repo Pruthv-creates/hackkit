@@ -32,9 +32,9 @@ export default function DashboardItemCard({
             )}
 
             {/* Slot: Media */}
-            <div className="aspect-video w-full bg-gray-100 relative overflow-hidden">
+            <div className="aspect-video w-full bg-secondary relative overflow-hidden">
                 {media || (
-                    <div className="flex h-full w-full items-center justify-center bg-gray-200 text-gray-400">
+                    <div className="flex h-full w-full items-center justify-center bg-secondary text-muted-foreground">
                         No Media
                     </div>
                 )}
@@ -50,7 +50,7 @@ export default function DashboardItemCard({
             </CardHeader>
 
             <CardContent className="flex-1 flex flex-col">
-                <div className="space-y-4 text-sm text-gray-600 dark:text-gray-400 flex-1 flex flex-col">
+                <div className="space-y-4 text-sm text-muted-foreground flex-1 flex flex-col">
                     <div className="flex-1">
                         {typeof description === 'string' ? (
                             <p className="line-clamp-2">{description}</p>

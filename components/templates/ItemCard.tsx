@@ -31,20 +31,20 @@ export default function ItemCard({
          className="h-full"
       >
       <Card 
-        className={`h-full overflow-hidden transition-all hover:shadow-md hover:border-blue-500/50 cursor-pointer group flex flex-col`}
+        className={`h-full overflow-hidden transition-all hover:shadow-md hover:border-primary/50 cursor-pointer group flex flex-col`}
         onClick={onClick}
       >
         {/* Slot: Header */}
         {header && (
-          <div className="p-3 border-b border-gray-100 dark:border-gray-800">
+          <div className="p-3 border-b border-border">
             {header}
           </div>
         )}
 
         {/* Slot: Media */}
-        <div className="aspect-square w-full bg-gray-100 relative overflow-hidden">
+        <div className="aspect-square w-full bg-secondary relative overflow-hidden">
           {media || (
-            <div className="flex h-full w-full items-center justify-center bg-gray-200 text-gray-400">
+            <div className="flex h-full w-full items-center justify-center bg-secondary text-muted-foreground">
               No Media
             </div>
           )}
@@ -58,7 +58,7 @@ export default function ItemCard({
             title
           )}
           {typeof subtitle === 'string' ? (
-            <div className="text-sm text-gray-500 line-clamp-1">{subtitle}</div>
+            <div className="text-sm text-muted-foreground line-clamp-1">{subtitle}</div>
           ) : (
             subtitle
           )}

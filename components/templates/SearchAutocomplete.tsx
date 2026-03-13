@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Loader2, Search, X, AlertCircle } from 'lucide-react';
-import api from '@/lib/api';
+import { api } from '@/lib/api/fetcher';
 import ItemCard from './ItemCard';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
@@ -78,7 +78,7 @@ export default function SearchAutocomplete({
         abortControllerRef.current = abortController;
 
         const encodedQuery = encodeURIComponent(query.trim());
-        const { data } = await api.get(`/items?search=${encodedQuery}`, {
+        const data = await api.get<Item[]>(`/items?search=${encodedQuery}`, {
           signal: abortController.signal,
         });
 
@@ -148,28 +148,28 @@ export default function SearchAutocomplete({
           onFocus={() => query && setShowResults(true)}
           className="pl-10 pr-10 h-10 w-full"
         />
-        <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+        <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
 
         {/* Clear button */}
         {query && (
           <button
             onClick={handleClear}
-            className="absolute right-3 top-3 h-4 w-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            className="absolute right-3 top-3 h-4 w-4"
             aria-label="Clear search"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 text-muted-foreground hover:text-foreground transition-colors" />
           </button>
         )}
       </div>
 
       {/* Dropdown Results */}
       {showResults && query && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-popover border border-border rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto">
           {/* Loading State */}
           {loading && (
             <div className="flex items-center justify-center py-8 px-4">
-              <Loader2 className="h-5 w-5 animate-spin text-blue-500 mr-2" />
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <Loader2 className="h-5 w-5 animate-spin text-primary mr-2" />
+              <span className="text-sm text-muted-foreground">
                 Searching...
               </span>
             </div>
@@ -177,10 +177,10 @@ export default function SearchAutocomplete({
 
           {/* Error State */}
           {error && !loading && (
-            <div className="p-4 flex items-start gap-3 text-sm bg-red-50 dark:bg-red-900/20 border-t border-red-200 dark:border-red-800">
-              <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+            <div className="p-4 flex items-start gap-3 text-sm bg-destructive/10 border-t border-destructive/20">
+              <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-red-900 dark:text-red-200">
+                <p className="font-medium text-destructive">
                   {error}
                 </p>
               </div>
@@ -194,11 +194,11 @@ export default function SearchAutocomplete({
                 <button
                   key={item._id}
                   onClick={() => handleItemClick(item)}
-                  className="text-left hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors p-2 border border-gray-100 dark:border-gray-700"
+                  className="text-left hover:bg-accent rounded-lg transition-colors p-2 border border-border"
                 >
                   <div className="flex gap-3">
                     {/* Thumbnail */}
-                    <div className="shrink-0 w-16 h-16 rounded-md overflow-hidden bg-gray-100 dark:bg-gray-700">
+                    <div className="shrink-0 w-16 h-16 rounded-md overflow-hidden bg-secondary">
                       {item.images.length > 0 ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -207,7 +207,7 @@ export default function SearchAutocomplete({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
+                        <div className="w-full h-full flex items-center justify-center text-muted-foreground text-xs">
                           No Image
                         </div>
                       )}
@@ -215,23 +215,23 @@ export default function SearchAutocomplete({
 
                     {/* Item Details */}
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-2">
+                      <h4 className="text-sm font-semibold text-foreground line-clamp-2">
                         {item.title}
                       </h4>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1 mt-1">
+                      <p className="text-xs text-muted-foreground line-clamp-1 mt-1">
                         {item.location?.address}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
                         <span
                           className={`text-xs font-medium px-2 py-0.5 rounded-full ${
                             item.type === 'lost'
-                              ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
-                              : 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
+                              ? 'bg-destructive/10 text-destructive'
+                              : 'bg-success/10 text-success'
                           }`}
                         >
                           {item.type}
                         </span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                        <span className="text-xs text-muted-foreground">
                           {item.category}
                         </span>
                       </div>
@@ -245,10 +245,10 @@ export default function SearchAutocomplete({
           {/* No Results */}
           {!loading && !error && results.length === 0 && query && (
             <div className="p-8 text-center">
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 No items found for "{query}"
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Try adjusting your search terms
               </p>
             </div>

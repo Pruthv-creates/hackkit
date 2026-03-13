@@ -10,32 +10,32 @@ export const CategoryBadge = ({ category, className = '' }: CategoryBadgeProps) 
     switch (cat.toLowerCase()) {
       case 'electronics':
         return {
-          bg: 'bg-blue-100 dark:bg-blue-900/30',
-          text: 'text-blue-700 dark:text-blue-300',
+          bg: 'bg-category-electronics/10',
+          text: 'text-category-electronics',
           icon: Smartphone
         };
       case 'clothing':
         return {
-          bg: 'bg-violet-100 dark:bg-violet-900/30',
-          text: 'text-violet-700 dark:text-violet-300',
+          bg: 'bg-category-clothing/10',
+          text: 'text-category-clothing',
           icon: Shirt
         };
       case 'documents':
         return {
-          bg: 'bg-amber-100 dark:bg-amber-900/30',
-          text: 'text-amber-700 dark:text-amber-300',
+          bg: 'bg-category-documents/10',
+          text: 'text-category-documents',
           icon: Briefcase
         };
       case 'accessories':
         return {
-          bg: 'bg-pink-100 dark:bg-pink-900/30',
-          text: 'text-pink-700 dark:text-pink-300',
+          bg: 'bg-category-accessories/10',
+          text: 'text-category-accessories',
           icon: Watch
         };
       default:
         return {
-          bg: 'bg-gray-100 dark:bg-gray-800',
-          text: 'text-gray-700 dark:text-gray-300',
+          bg: 'bg-muted',
+          text: 'text-muted-foreground',
           icon: Tag
         };
     }

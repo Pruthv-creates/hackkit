@@ -57,14 +57,14 @@ export default function Navbar({
   };
 
   const logoContent = logo || (
-    <div className="flex items-center gap-2 font-bold text-xl text-blue-600 dark:text-blue-400">
+    <div className="flex items-center gap-2 font-bold text-xl text-primary">
       {brandLogo}
       <span>{brandName}</span>
     </div>
   );
 
   return (
-    <nav className={`border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-black sticky top-0 z-50 ${className}`}>
+    <nav className={`border-b border-border bg-background sticky top-0 z-50 ${className}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="mr-8">
           {logoContent}
@@ -75,17 +75,17 @@ export default function Navbar({
             <input
               type="text"
               placeholder="Search..."
-              className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-blue-500 dark:bg-gray-800 dark:border-gray-700 text-sm"
+              className="w-full pl-10 pr-4 py-2 rounded-full border border-input bg-background focus:outline-none focus:ring-1 focus:ring-ring text-sm"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
           </form>
         )}
 
         <div className="flex items-center gap-2">
           {/* Navigation Links */}
-          <div className="hidden md:flex items-center bg-gray-100 dark:bg-gray-900 rounded-full p-1 mr-4 relative">
+          <div className="hidden md:flex items-center bg-secondary rounded-full p-1 mr-4 relative">
             {links.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -94,14 +94,14 @@ export default function Navbar({
                   href={link.href}
                   className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors z-10 ${
                     isActive 
-                      ? 'text-blue-600 dark:text-blue-400' 
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                      ? 'text-primary' 
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-white dark:bg-gray-800 rounded-full shadow-sm z-[-1]"
+                      className="absolute inset-0 bg-background rounded-full shadow-sm z-[-1]"
                       transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     />
                   )}
@@ -115,10 +115,10 @@ export default function Navbar({
             <div className="relative hidden md:block">
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex items-center gap-2 p-1 pl-3 pr-2 rounded-full border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
+                className="flex items-center gap-2 p-1 pl-3 pr-2 rounded-full border border-border hover:bg-accent transition-colors"
               >
                 <span className="text-sm font-medium hidden sm:block">{user.name}</span>
-                <div className="h-8 w-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 overflow-hidden">
+                <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
                   {user.avatar ? (
                     <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
                   ) : (
@@ -130,21 +130,21 @@ export default function Navbar({
               {isProfileOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setIsProfileOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-950 rounded-lg shadow-lg border border-gray-200 dark:border-gray-800 z-50 py-1 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
+                  <div className="absolute right-0 mt-2 w-56 bg-popover rounded-lg shadow-lg border border-border z-50 py-1 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-border">
                       <p className="text-sm font-medium">{user.name}</p>
-                      {user.email && <p className="text-xs text-gray-500 truncate">{user.email}</p>}
+                      {user.email && <p className="text-xs text-muted-foreground truncate">{user.email}</p>}
                     </div>
                     <div className="p-1">
-                      <Link href="/settings" className="block px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md">
+                      <Link href="/settings" className="block px-3 py-2 text-sm text-foreground hover:bg-accent rounded-md">
                         Settings
                       </Link>
                     </div>
                     {onLogout && (
-                      <div className="border-t border-gray-100 dark:border-gray-800 p-1">
+                      <div className="border-t border-border p-1">
                         <button 
                           onClick={onLogout}
-                          className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md"
+                          className="w-full flex items-center gap-2 px-3 py-2 text-sm text-destructive hover:bg-destructive/10 rounded-md"
                         >
                           <LogOut className="w-4 h-4" />
                           Logout
@@ -167,7 +167,7 @@ export default function Navbar({
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 md:hidden rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="p-2 md:hidden rounded-md hover:bg-accent transition-colors"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -175,7 +175,7 @@ export default function Navbar({
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-black p-4 space-y-4 shadow-lg absolute w-full left-0 top-16 z-40">
+        <div className="md:hidden border-t border-border bg-background p-4 space-y-4 shadow-lg absolute w-full left-0 top-16 z-40">
           <div className="flex flex-col gap-2 text-center">
             {links.map((link) => (
               <Link
@@ -184,8 +184,8 @@ export default function Navbar({
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                   pathname === link.href
-                    ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-muted-foreground hover:bg-accent'
                 }`}
               >
                 {link.label}

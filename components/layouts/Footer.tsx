@@ -40,20 +40,20 @@ export default function Footer({
   const brandContent = brand || (
     <div className="space-y-4">
       {(brandLogo || brandName) && (
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl text-blue-600 dark:text-blue-400">
+        <Link href="/" className="flex items-center gap-2 font-bold text-xl text-primary">
           {brandLogo}
           {brandName && <span>{brandName}</span>}
         </Link>
       )}
       {brandDescription && (
-        <div className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-xs">
+        <div className="text-muted-foreground text-sm leading-relaxed max-w-xs">
           {brandDescription}
         </div>
       )}
     </div>
   );
   return (
-    <footer className={`bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 ${className}`}>
+    <footer className={`bg-background border-t border-border ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           
@@ -67,13 +67,13 @@ export default function Footer({
           {/* Dynamic Link Sections */}
           {sections.map((section) => (
             <div key={section.title}>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-4">{section.title}</h3>
+              <h3 className="font-semibold text-foreground mb-4">{section.title}</h3>
               <ul className="space-y-3 text-sm">
                 {section.links.map((link) => (
                   <li key={link.label}>
                     <Link 
                       href={link.href} 
-                      className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                      className="text-muted-foreground hover:text-primary transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -85,9 +85,9 @@ export default function Footer({
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-100 dark:border-gray-800 pt-8 mt-12 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="border-t border-border pt-8 mt-12 flex flex-col md:flex-row justify-between items-center gap-4">
           {effectiveCopyright && (
-            <p className="text-sm text-gray-500 dark:text-gray-400 order-2 md:order-1">
+            <p className="text-sm text-muted-foreground order-2 md:order-1">
               {effectiveCopyright}
             </p>
           )}
@@ -97,7 +97,7 @@ export default function Footer({
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
               </Link>

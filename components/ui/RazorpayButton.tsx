@@ -68,7 +68,7 @@ export const RazorpayButton: React.FC<RazorpayButtonProps> = ({
           contact: "9999999999",
         },
         theme: {
-          color: "#3b82f6", // tailwind blue-500
+          color: "var(--primary)",
         },
       });
     } catch (error: any) {

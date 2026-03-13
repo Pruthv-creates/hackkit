@@ -16,7 +16,7 @@ export function ModeSelector({ currentTheme, toggleTheme }: ModeSelectorProps) {
         }`}
       >
         <Sun className="w-3.5 h-3.5" />
-        <span className="text-[10px] font-bold">Light</span>
+        <span className="text-2xs font-heading">Light</span>
       </button>
       <button
         onClick={() => toggleTheme('dark')}
@@ -25,7 +25,7 @@ export function ModeSelector({ currentTheme, toggleTheme }: ModeSelectorProps) {
         }`}
       >
         <Moon className="w-3.5 h-3.5" />
-        <span className="text-[10px] font-bold">Dark</span>
+        <span className="text-2xs font-heading">Dark</span>
       </button>
       <button
         onClick={() => toggleTheme('system')}
@@ -34,7 +34,7 @@ export function ModeSelector({ currentTheme, toggleTheme }: ModeSelectorProps) {
         }`}
       >
         <Monitor className="w-3.5 h-3.5" />
-        <span className="text-[10px] font-bold">Auto</span>
+        <span className="text-2xs font-heading">Auto</span>
       </button>
     </div>
   );

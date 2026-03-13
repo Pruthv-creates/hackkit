@@ -1,4 +1,63 @@
-import { Theme, AccentColor } from './types';
+import { Theme, AccentColor, TypographyPreset } from './types';
+
+export const FONTS: TypographyPreset[] = [
+  { 
+    id: 'jakarta',
+    name: 'Sans', 
+    family: 'var(--font-jakarta)', 
+    label: 'Plus Jakarta',
+    config: {
+      ls: '-0.025em',
+      fw: { heading: '800', action: '700' },
+      fs: { h1: '6rem' }
+    }
+  },
+  { 
+    id: 'inter',
+    name: 'Modern', 
+    family: 'var(--font-inter)', 
+    label: 'Inter',
+    config: {
+      ls: '-0.011em',
+      fw: { heading: '600', action: '500', body: '400' },
+      fs: { h1: '5rem', base: '0.95rem' }
+    }
+  },
+  { 
+    id: 'outfit',
+    name: 'Outfit', 
+    family: 'var(--font-outfit)', 
+    label: 'Outfit',
+    config: {
+      ls: '0.01em',
+      fw: { heading: '900', action: '600' },
+      fs: { h1: '7rem', h2: '3.5rem' }
+    }
+  },
+  { 
+    id: 'lora',
+    name: 'Serif', 
+    family: 'var(--font-lora)', 
+    label: 'Lora',
+    config: {
+      ls: '0.02em',
+      lh: '1.7',
+      fw: { heading: '500', action: '600', body: '400' },
+      fs: { h1: '4rem', h2: '2.5rem' }
+    }
+  },
+  { 
+    id: 'mono',
+    name: 'Mono', 
+    family: 'var(--font-space-mono)', 
+    label: 'Space Mono',
+    config: {
+      fs: { h1: '4.5rem', h2: '2.5rem', base: '0.9rem', sm: '0.8rem' },
+      ls: '-0.03em',
+      fw: { heading: '700', action: '700' }
+    }
+  },
+];
 
 export const COLORS: AccentColor[] = [
   { name: 'Default', value: '#2563eb', label: 'bg-blue-600' },

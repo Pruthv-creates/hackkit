@@ -27,9 +27,9 @@ export function PalettePreview({ activeVar, setActiveVar }: PalettePreviewProps)
           title={`Edit ${color.var}`}
         >
           <div className={`absolute inset-0 transition-colors flex items-end justify-center pb-1 ${
-            activeVar === color.var ? 'bg-black/10' : 'bg-black/0 group-hover/bar:bg-black/10'
+            activeVar === color.var ? 'bg-foreground/10' : 'bg-foreground/0 group-hover/bar:bg-foreground/10'
           }`}>
-            <span className={`text-[6px] font-black text-white transition-opacity drop-shadow-md uppercase tracking-tighter ${
+            <span className={`text-5xs font-heading text-white transition-opacity drop-shadow-md uppercase tracking-heading ${
               activeVar === color.var ? 'opacity-100' : 'opacity-0 group-hover/bar:opacity-100'
             }`}>
               {color.label}

@@ -29,12 +29,12 @@ export default function ClaimCard({ claim, onEdit, onDelete }: ClaimCardProps) {
             <CardHeader className="pb-2">
                 <div className="flex justify-between items-start">
                     <div>
-                        <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1">
+                        <p className="text-xs font-action uppercase tracking-action mb-1 text-muted-foreground">
                             {claim.item?.type === 'lost' ? 'Retrieval for' : 'Claim for'}
                         </p>
-                        <CardTitle className="text-lg font-bold truncate">{claim.item?.title || 'Unknown Item'}</CardTitle>
+                        <CardTitle className="text-h3 font-heading tracking-heading leading-heading truncate">{claim.item?.title || 'Unknown Item'}</CardTitle>
                     </div>
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium uppercase border ${
+                    <span className={`px-2 py-1 rounded-full text-xs font-action tracking-action uppercase border ${
                         claim.status === 'approved'
                             ? 'bg-success/10 text-success border-success/20'
                             : claim.status === 'rejected'
@@ -53,7 +53,7 @@ export default function ClaimCard({ claim, onEdit, onDelete }: ClaimCardProps) {
                         </div>
                     )}
 
-                    <div className="text-sm bg-accent p-3 rounded text-muted-foreground italic">
+                    <div className="text-sm font-body tracking-body leading-body bg-accent p-3 rounded text-muted-foreground italic">
                         "{claim.message}"
                     </div>
 

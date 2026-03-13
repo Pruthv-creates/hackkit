@@ -57,7 +57,7 @@ export default function Navbar({
   };
 
   const logoContent = logo || (
-    <div className="flex items-center gap-2 font-bold text-xl text-primary">
+    <div className="flex items-center gap-2 font-heading text-h3 tracking-heading text-primary">
       {brandLogo}
       <span>{brandName}</span>
     </div>
@@ -92,7 +92,7 @@ export default function Navbar({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-4 py-1.5 rounded-full text-sm font-medium transition-colors z-10 ${
+                  className={`relative px-4 py-1.5 rounded-full text-sm font-action transition-colors z-10 ${
                     isActive 
                       ? 'text-primary' 
                       : 'text-muted-foreground hover:text-foreground'
@@ -117,7 +117,7 @@ export default function Navbar({
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
                 className="flex items-center gap-2 p-1 pl-3 pr-2 rounded-full border border-border hover:bg-accent transition-colors"
               >
-                <span className="text-sm font-medium hidden sm:block">{user.name}</span>
+                <span className="text-sm font-action hidden sm:block">{user.name}</span>
                 <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
                   {user.avatar ? (
                     <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
@@ -132,7 +132,7 @@ export default function Navbar({
                   <div className="fixed inset-0 z-40" onClick={() => setIsProfileOpen(false)} />
                   <div className="absolute right-0 mt-2 w-56 bg-popover rounded-lg shadow-lg border border-border z-50 py-1 overflow-hidden">
                     <div className="px-4 py-3 border-b border-border">
-                      <p className="text-sm font-medium">{user.name}</p>
+                      <p className="text-sm font-action">{user.name}</p>
                       {user.email && <p className="text-xs text-muted-foreground truncate">{user.email}</p>}
                     </div>
                     <div className="p-1">
@@ -180,7 +180,7 @@ export default function Navbar({
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-4 py-3 rounded-lg text-sm font-action transition-colors ${
                   pathname === link.href
                     ? 'bg-primary/10 text-primary'
                     : 'text-muted-foreground hover:bg-accent'

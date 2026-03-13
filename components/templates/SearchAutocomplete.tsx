@@ -180,7 +180,7 @@ export default function SearchAutocomplete({
             <div className="p-4 flex items-start gap-3 text-sm bg-destructive/10 border-t border-destructive/20">
               <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-destructive">
+                <p className="font-action text-destructive">
                   {error}
                 </p>
               </div>
@@ -215,7 +215,7 @@ export default function SearchAutocomplete({
 
                     {/* Item Details */}
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-semibold text-foreground line-clamp-2">
+                      <h4 className="text-base font-heading tracking-heading text-foreground line-clamp-2">
                         {item.title}
                       </h4>
                       <p className="text-xs text-muted-foreground line-clamp-1 mt-1">
@@ -223,7 +223,7 @@ export default function SearchAutocomplete({
                       </p>
                       <div className="flex items-center gap-2 mt-2">
                         <span
-                          className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                          className={`text-xs font-action tracking-action px-2 py-0.5 rounded-full ${
                             item.type === 'lost'
                               ? 'bg-destructive/10 text-destructive'
                               : 'bg-success/10 text-success'
@@ -231,7 +231,7 @@ export default function SearchAutocomplete({
                         >
                           {item.type}
                         </span>
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs font-body text-muted-foreground">
                           {item.category}
                         </span>
                       </div>

@@ -89,7 +89,7 @@ export const AIChat: React.FC = () => {
                 {msg.role === 'user' ? <User size={12} /> : <Bot size={12} />}
               </div>
               <div className="space-y-1 relative group">
-                <div className={`p-3 rounded-xl text-xs leading-relaxed ${
+                <div className={`p-3 rounded-xl text-xs leading-body ${
                   msg.role === 'user' 
                     ? 'bg-primary/10 border border-primary/20 rounded-tr-none' 
                     : 'bg-muted/50 border border-border rounded-tl-none'
@@ -106,7 +106,7 @@ export const AIChat: React.FC = () => {
                               style={vscDarkPlus}
                               language={match[1]}
                               PreTag="div"
-                              className="rounded-lg !bg-black/80 !p-3 !m-0 border border-white/10 text-[10px]"
+                              className="rounded-lg bg-code-bg/80! p-3! m-0! border border-code-border text-2xs"
                             >
                               {String(children).replace(/\n$/, '')}
                             </SyntaxHighlighter>
@@ -142,7 +142,7 @@ export const AIChat: React.FC = () => {
               <button
                 key={prompt}
                 onClick={() => handleSend(prompt)}
-                className="text-[10px] px-3 py-1.5 rounded-full border border-border bg-background/50 hover:bg-primary/10 hover:border-primary/30 transition-all text-muted-foreground hover:text-primary whitespace-nowrap"
+                className="text-xs px-3 py-1.5 rounded-full border border-border bg-background/50 hover:bg-primary/10 hover:border-primary/30 transition-all text-muted-foreground hover:text-primary whitespace-nowrap font-action"
               >
                 {prompt}
               </button>

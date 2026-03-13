@@ -24,3 +24,16 @@ export interface AccentColor {
   value: string;
   label: string;
 }
+
+export interface TypographyPreset {
+  id: string;
+  name: string;
+  family: string;
+  label: string;
+  config: {
+    fs?: Record<string, string>;
+    fw?: Record<string, string>;
+    ls?: string;
+    lh?: string;
+  };
+}

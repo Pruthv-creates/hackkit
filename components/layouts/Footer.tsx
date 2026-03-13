@@ -40,13 +40,13 @@ export default function Footer({
   const brandContent = brand || (
     <div className="space-y-4">
       {(brandLogo || brandName) && (
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl text-primary">
+        <Link href="/" className="flex items-center gap-2 font-heading text-h3 text-primary">
           {brandLogo}
           {brandName && <span>{brandName}</span>}
         </Link>
       )}
       {brandDescription && (
-        <div className="text-muted-foreground text-sm leading-relaxed max-w-xs">
+        <div className="text-muted-foreground text-sm leading-body max-w-xs">
           {brandDescription}
         </div>
       )}
@@ -67,7 +67,7 @@ export default function Footer({
           {/* Dynamic Link Sections */}
           {sections.map((section) => (
             <div key={section.title}>
-              <h3 className="font-semibold text-foreground mb-4">{section.title}</h3>
+              <h3 className="font-heading text-foreground mb-4">{section.title}</h3>
               <ul className="space-y-3 text-sm">
                 {section.links.map((link) => (
                   <li key={link.label}>

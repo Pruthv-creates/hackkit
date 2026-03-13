@@ -19,7 +19,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-foreground/80 mb-1">
+          <label className="block text-sm font-action text-foreground/80 mb-1">
             {label}
           </label>
         )}

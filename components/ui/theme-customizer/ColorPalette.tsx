@@ -20,12 +20,12 @@ export function ColorPalette({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-          Editing: <span className="text-primary font-bold">{activeVar}</span>
+        <p className="text-2xs font-heading uppercase tracking-action text-muted-foreground">
+          Editing: <span className="text-primary font-heading">{activeVar}</span>
         </p>
         <button 
           onClick={handleRandomColor}
-          className="text-[9px] font-bold text-primary hover:underline transition-all"
+          className="text-3xs font-heading text-primary hover:underline transition-all"
         >
           Shuffle Accent
         </button>
@@ -42,12 +42,12 @@ export function ColorPalette({
               className={`h-9 w-9 rounded-full ${c.label} flex items-center justify-center transition-transform active:scale-95 relative overflow-hidden ring-offset-2 ring-primary group-hover:ring-2`}
             >
               {activeColor === c.value && !isPartyMode && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/10">
+                <div className="absolute inset-0 flex items-center justify-center bg-foreground/10">
                   <Check className="w-4 h-4 text-white" />
                 </div>
               )}
             </div>
-            <span className="text-[8px] font-bold text-muted-foreground truncate w-full text-center">
+            <span className="text-4xs font-heading text-muted-foreground truncate w-full text-center">
               {c.name}
             </span>
           </button>
@@ -62,7 +62,7 @@ export function ColorPalette({
             />
             <Pipette className="w-4 h-4 text-white drop-shadow-md" />
           </label>
-          <span className="text-[8px] font-bold text-muted-foreground">Pick</span>
+          <span className="text-4xs font-heading text-muted-foreground">Pick</span>
         </div>
       </div>
     </div>

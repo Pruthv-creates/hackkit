@@ -31,11 +31,11 @@ export function ThemeLibrary({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Themes</p>
+        <p className="text-2xs font-heading uppercase tracking-action text-muted-foreground">Themes</p>
         {activeTheme === 'custom-coolors' && !isSaving && (
           <button 
             onClick={() => setIsSaving(true)}
-            className="text-[9px] font-bold text-primary hover:underline"
+            className="text-3xs font-heading text-primary hover:underline"
           >
             Save to Library
           </button>
@@ -53,19 +53,19 @@ export function ThemeLibrary({
             placeholder="Theme name..."
             value={newThemeName}
             onChange={(e) => setNewThemeName(e.target.value)}
-            className="w-full text-[10px] px-2 py-1.5 rounded-lg bg-accent border-none focus:ring-1 ring-primary outline-none"
+            className="w-full text-2xs px-2 py-1.5 rounded-lg bg-accent border-none focus:ring-1 ring-primary outline-none"
             autoFocus
           />
           <div className="flex gap-2">
              <button 
                onClick={saveCustomTheme}
-               className="flex-1 text-[9px] font-bold py-1 bg-primary text-primary-foreground rounded-lg"
+               className="flex-1 text-3xs font-heading py-1 bg-primary text-primary-foreground rounded-lg"
              >
                Save Theme
              </button>
              <button 
                onClick={() => setIsSaving(false)}
-               className="px-3 text-[9px] font-bold py-1 bg-accent rounded-lg"
+               className="px-3 text-3xs font-heading py-1 bg-accent rounded-lg"
              >
                Cancel
              </button>
@@ -85,9 +85,9 @@ export function ThemeLibrary({
             <div className="flex items-center gap-2 truncate">
               <div 
                 className="w-3 h-3 rounded-full border border-border shadow-sm shrink-0"
-                style={{ backgroundColor: t.modes[currentMode]?.background || '#000' }}
+                style={{ backgroundColor: t.modes[currentMode]?.background || 'var(--foreground)' }}
               />
-              <span className="text-[10px] font-bold truncate">{t.name}</span>
+              <span className="text-xs font-action tracking-action truncate">{t.name}</span>
             </div>
             {t.id.startsWith('custom-') && (
               <button 

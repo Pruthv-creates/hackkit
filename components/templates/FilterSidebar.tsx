@@ -60,7 +60,7 @@ export default function FilterSidebar({
   return (
     <div className="sticky top-20 space-y-8 max-h-[calc(100vh-6rem)] overflow-y-auto pb-4">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="font-bold text-lg">{title}</h3>
+        <h3 className="font-heading text-h3">{title}</h3>
         <button onClick={clearFilters} className="text-sm text-primary hover:underline">
           Clear all
         </button>
@@ -69,7 +69,7 @@ export default function FilterSidebar({
       {/* Dynamic Filter Groups */}
       {groups.map((group) => (
         <div key={group.id} className="space-y-3">
-          <h4 className="font-bold text-sm">{group.title}</h4>
+          <h4 className="font-heading text-sm">{group.title}</h4>
           <div className="space-y-2">
             {group.options.map((opt) => (
               <label key={opt.id} className="flex items-center space-x-2 cursor-pointer group">
@@ -92,7 +92,7 @@ export default function FilterSidebar({
       {showLocationFilter && (
         <div className="space-y-6 border-t pt-6 border-border">
           <div className="space-y-3">
-            <h4 className="font-bold text-sm">Location</h4>
+            <h4 className="font-heading text-sm">Location</h4>
             
             {/* Country */}
             <select 

@@ -50,15 +50,14 @@ export default function ItemCard({
           )}
         </div>
 
-        {/* Content */}
         <CardContent className="p-4 space-y-2 flex-1 flex flex-col justify-center">
           {typeof title === 'string' ? (
-            <h3 className="text-lg font-semibold line-clamp-1">{title}</h3>
+            <h3 className="text-h3 font-heading tracking-heading line-clamp-1">{title}</h3>
           ) : (
             title
           )}
           {typeof subtitle === 'string' ? (
-            <div className="text-sm text-muted-foreground line-clamp-1">{subtitle}</div>
+            <div className="text-base font-body tracking-body leading-body text-muted-foreground line-clamp-1">{subtitle}</div>
           ) : (
             subtitle
           )}

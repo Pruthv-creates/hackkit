@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono, Inter, Outfit, Lora, Space_Mono } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeManager } from "@/components/providers/ThemeManager";
 import { ThemeCustomizer } from "@/components/ui/ThemeCustomizer";
@@ -10,6 +10,27 @@ import { Toaster } from "sonner";
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+});
+
+const spaceMono = Space_Mono({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-space-mono",
 });
 
 const geistMono = Geist_Mono({
@@ -29,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${jakarta.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${jakarta.variable} ${inter.variable} ${outfit.variable} ${lora.variable} ${spaceMono.variable} ${geistMono.variable} antialiased`}>
         <ThemeManager>
           <Navbar brandName="HACKATHON-KIT" />
           {children}

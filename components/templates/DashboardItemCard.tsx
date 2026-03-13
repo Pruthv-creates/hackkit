@@ -42,7 +42,7 @@ export default function DashboardItemCard({
 
             <CardHeader className="pb-2">
                 <div className="flex justify-between items-start">
-                    <CardTitle className="text-lg font-bold truncate pr-12">
+                    <CardTitle className="text-h3 font-heading truncate pr-12">
                         {typeof title === 'string' ? title : title}
                     </CardTitle>
                     {type}

@@ -36,7 +36,7 @@ const CardTitle = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLHeadingEle
     <h3
       ref={ref}
       className={cn(
-        'text-2xl font-semibold leading-none tracking-tight',
+        'text-h2 font-heading leading-heading tracking-heading',
         className
       )}
       {...props}

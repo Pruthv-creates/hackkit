@@ -2,17 +2,16 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Palette, X, Wand2 } from 'lucide-react';
+import { Palette, X, Wand2, Type } from 'lucide-react';
 import { useThemeEngine } from './theme-customizer/useThemeEngine';
-import { PalettePreview } from './theme-customizer/PalettePreview';
-import { ModeSelector } from './theme-customizer/ModeSelector';
-import { ThemeLibrary } from './theme-customizer/ThemeLibrary';
-import { ColorPalette } from './theme-customizer/ColorPalette';
+import { ColorPanel } from './theme-customizer/ColorPanel';
+import { TypographyPanel } from './theme-customizer/TypographyPanel';
 
 export function ThemeCustomizer() {
   const [isOpen, setIsOpen] = useState(false);
   const [newThemeName, setNewThemeName] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [activeTab, setActiveTab] = useState<'colors' | 'typography'>('colors');
 
   const {
     theme,
@@ -32,6 +31,8 @@ export function ThemeCustomizer() {
     deleteCustomTheme,
     activeVar,
     setActiveVar,
+    activeFont,
+    handleFontChange
   } = useThemeEngine();
 
   // Party mode hue rotation managed in hook, but restoration logic is here
@@ -71,66 +72,89 @@ export function ThemeCustomizer() {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="mb-4 p-4 rounded-2xl bg-popover border border-border shadow-2xl w-72"
+            className="mb-4 p-4 rounded-3xl bg-popover border border-border shadow-2xl w-80 overflow-hidden"
           >
-            <div className="flex justify-end mb-2">
-              <button 
-                onClick={() => setIsOpen(false)}
-                className="p-1 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground"
-                aria-label="Close"
-              >
-                <X className="w-4 h-4" />
-              </button>
+            <div className="flex items-center justify-between mb-6">
+               <div className="flex p-1 bg-muted/50 rounded-xl w-full mr-4">
+                  <button 
+                    onClick={() => setActiveTab('colors')}
+                    className={`flex-1 flex items-center justify-center gap-2 py-1.5 rounded-lg text-xs font-heading transition-all ${
+                      activeTab === 'colors' 
+                        ? 'bg-background text-primary shadow-sm' 
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <Palette className="w-3 h-3" />
+                    Colors
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab('typography')}
+                    className={`flex-1 flex items-center justify-center gap-2 py-1.5 rounded-lg text-xs font-heading transition-all ${
+                      activeTab === 'typography' 
+                        ? 'bg-background text-primary shadow-sm' 
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <Type className="w-3 h-3" />
+                    Typography
+                  </button>
+               </div>
+               <button 
+                 onClick={() => setIsOpen(false)}
+                 className="p-2 hover:bg-accent rounded-full transition-colors text-muted-foreground hover:text-foreground shrink-0"
+                 aria-label="Close"
+               >
+                 <X className="w-4 h-4" />
+               </button>
             </div>
 
-            <PalettePreview activeVar={activeVar} setActiveVar={setActiveVar} />
-
-            <div className="flex gap-2 mb-6">
-              <button
-                onClick={handleCoolorsMode}
-                className="flex-1 py-2 rounded-xl bg-primary text-primary-foreground font-black text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform active:scale-95"
-              >
-                <Wand2 className="w-3.5 h-3.5" />
-                Generate Theme Palette
-              </button>
-            </div>
-
-            <div className="space-y-6">
-              <ModeSelector currentTheme={theme} toggleTheme={toggleTheme} />
-              
-              <ThemeLibrary 
-                allThemes={allThemes}
-                activeTheme={activeTheme}
-                currentMode={currentMode}
-                isSaving={isSaving}
-                newThemeName={newThemeName}
-                setIsSaving={setIsSaving}
-                setNewThemeName={setNewThemeName}
-                saveCustomTheme={onSave}
-                handleThemeChange={handleThemeChange}
-                deleteCustomTheme={(e, id) => deleteCustomTheme(id)}
-              />
-
-              <ColorPalette 
-                activeColor={activeColor}
-                activeVar={activeVar}
-                isPartyMode={isPartyMode}
-                handleColorChange={handleColorChange}
-                handleRandomColor={handleRandomColor}
-              />
-
-              <button
-                onClick={() => setIsPartyMode(!isPartyMode)}
-                className={`w-full py-3 rounded-xl border-2 flex items-center justify-center gap-2 transition-all font-black text-xs uppercase tracking-widest ${
-                  isPartyMode 
-                    ? 'border-primary bg-primary text-primary-foreground shadow-[0_0_20px_-5px_var(--primary)] animate-pulse' 
-                    : 'border-dashed border-border text-muted-foreground hover:border-primary hover:text-foreground'
-                }`}
-              >
-                <div className={`w-3 h-3 rounded-full ${isPartyMode ? 'bg-white' : 'bg-muted'} shadow-sm`} />
-                {isPartyMode ? 'Party On!! 🌈' : 'Start Party Mode'}
-              </button>
-            </div>
+            <AnimatePresence mode="wait">
+              {activeTab === 'colors' ? (
+                <motion.div
+                  key="colors"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ColorPanel 
+                    activeVar={activeVar}
+                    setActiveVar={setActiveVar}
+                    handleCoolorsMode={handleCoolorsMode}
+                    currentThemeMode={theme}
+                    toggleTheme={toggleTheme}
+                    allThemes={allThemes}
+                    activeThemeId={activeTheme}
+                    currentMode={currentMode}
+                    isSaving={isSaving}
+                    newThemeName={newThemeName}
+                    setIsSaving={setIsSaving}
+                    setNewThemeName={setNewThemeName}
+                    saveCustomTheme={onSave}
+                    handleThemeChange={handleThemeChange}
+                    deleteCustomTheme={deleteCustomTheme}
+                    activeColor={activeColor}
+                    isPartyMode={isPartyMode}
+                    setIsPartyMode={setIsPartyMode}
+                    handleColorChange={handleColorChange}
+                    handleRandomColor={handleRandomColor}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="typography"
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <TypographyPanel 
+                    activeFont={activeFont}
+                    handleFontChange={handleFontChange}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         ) : (
           <motion.button

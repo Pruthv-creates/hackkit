@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTheme } from 'next-themes';
-import { APP_THEMES } from './constants';
+import { APP_THEMES, FONTS } from './constants';
 import { Theme } from './types';
+import { toast } from 'sonner';
 
 export function useThemeEngine() {
   const { theme, setTheme, resolvedTheme } = useTheme();
@@ -12,57 +13,102 @@ export function useThemeEngine() {
   const [customThemes, setCustomThemes] = useState<Theme[]>([]);
   const [tempGeneratedTheme, setTempGeneratedTheme] = useState<Theme | null>(null);
   const [activeVar, setActiveVar] = useState<string>('primary');
+  const [activeFont, setActiveFont] = useState<string>('jakarta');
 
   const currentMode = (resolvedTheme === 'dark' ? 'dark' : 'light') as 'light' | 'dark';
   const allThemes = [...APP_THEMES, ...customThemes];
+
+  // Reactive App Theme & Colors Application
+  useEffect(() => {
+    if (!mounted) return;
+
+    let themeData = allThemes.find(t => t.id === activeTheme);
+    if (activeTheme === 'custom-coolors' && tempGeneratedTheme) {
+      themeData = tempGeneratedTheme;
+    }
+
+    if (!themeData) return;
+    
+    const colors = themeData.modes[currentMode];
+    if (!colors) return;
+
+    const root = document.documentElement;
+    Object.entries(colors).forEach(([key, value]) => {
+      root.style.setProperty(`--${key}`, value as string);
+    });
+
+    if (colors.primary && activeTheme !== 'custom-coolors') {
+      setActiveColor(colors.primary as string);
+    }
+  }, [activeTheme, currentMode, mounted, tempGeneratedTheme, allThemes]);
+
+  // Reactive Typography Application
+  useEffect(() => {
+    if (!mounted) return;
+
+    const preset = FONTS.find(f => f.id === activeFont);
+    if (!preset) return;
+
+    const root = document.documentElement;
+    root.style.setProperty('--font-sans', preset.family);
+    
+    // The semantic sizing lists (expanded to include 2xs-5xs)
+    const sizes = ['h1', 'h2', 'h3', 'base', 'sm', 'xs', '2xs', '3xs', '4xs', '5xs'];
+    sizes.forEach(size => root.style.removeProperty(`--fs-${size}`));
+    if (preset.config.fs) {
+      Object.entries(preset.config.fs).forEach(([size, val]) => {
+        root.style.setProperty(`--fs-${size}`, val as string);
+      });
+    }
+
+    // The semantic weight lists
+    const weights = ['heading', 'body', 'action'];
+    weights.forEach(weight => root.style.removeProperty(`--fw-${weight}`));
+    if (preset.config.fw) {
+      Object.entries(preset.config.fw).forEach(([weight, val]) => {
+        root.style.setProperty(`--fw-${weight}`, val as string);
+      });
+    }
+
+    // Spacing and Line Heights
+    if (preset.config.ls) {
+      root.style.setProperty('--ls-heading', preset.config.ls);
+    } else {
+      root.style.removeProperty('--ls-heading');
+    }
+
+    if (preset.config.lh) {
+      root.style.setProperty('--lh-heading', preset.config.lh);
+    } else {
+      root.style.removeProperty('--lh-heading');
+    }
+  }, [activeFont, mounted]);
 
   useEffect(() => {
     setMounted(true);
     const savedColor = localStorage.getItem('pref-primary-color');
     const savedTheme = localStorage.getItem('pref-app-theme');
     const savedCustomThemes = localStorage.getItem('pref-custom-themes');
+    const savedFont = localStorage.getItem('pref-app-font');
     
     if (savedColor) {
       setActiveColor(savedColor);
       document.documentElement.style.setProperty('--primary', savedColor);
     }
     
-    if (savedTheme) {
-      setActiveTheme(savedTheme);
-    }
+    if (savedTheme) setActiveTheme(savedTheme);
+    if (savedFont) setActiveFont(savedFont);
 
     if (savedCustomThemes) {
       setCustomThemes(JSON.parse(savedCustomThemes));
     }
   }, []);
 
-  const applyAppTheme = useCallback((id: string, mode: 'light' | 'dark', tempTheme: Theme | null) => {
-    let themeData = allThemes.find(t => t.id === id);
-    if (id === 'custom-coolors' && tempTheme) themeData = tempTheme;
-
-    if (!themeData || typeof document === 'undefined') return;
-    
-    const colors = themeData.modes[mode];
-    if (!colors) return;
-
-    Object.entries(colors).forEach(([key, value]) => {
-      document.documentElement.style.setProperty(`--${key}`, value as string);
-    });
-
-    if (colors.primary) {
-      setActiveColor(colors.primary as string);
-    }
-  }, [allThemes]);
-
-  useEffect(() => {
-    if (mounted) {
-      applyAppTheme(activeTheme, currentMode, tempGeneratedTheme);
-    }
-  }, [activeTheme, currentMode, mounted, tempGeneratedTheme, applyAppTheme]);
-
   const handleThemeChange = (id: string) => {
     setActiveTheme(id);
     localStorage.setItem('pref-app-theme', id);
+    const themeName = allThemes.find(t => t.id === id)?.name || 'Theme';
+    toast.success(`${themeName} applied`);
   };
 
   const handleColorChange = (color: string) => {
@@ -72,13 +118,22 @@ export function useThemeEngine() {
       localStorage.setItem('pref-primary-color', color);
     }
     document.documentElement.style.setProperty(`--${activeVar}`, color);
-    setActiveTheme('custom-coolors'); // Mark as modified
+    setActiveTheme('custom-coolors');
   };
 
   const handleRandomColor = () => {
     setIsPartyMode(false);
     const randomColor = `#${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}`;
     handleColorChange(randomColor);
+  };
+
+  const handleFontChange = (id: string) => {
+    const preset = FONTS.find(f => f.id === id);
+    if (!preset) return;
+
+    setActiveFont(id);
+    localStorage.setItem('pref-app-font', id);
+    toast.info(`Typography: ${preset.name}`);
   };
 
   const handleCoolorsMode = () => {
@@ -131,6 +186,7 @@ export function useThemeEngine() {
     localStorage.setItem('pref-custom-themes', JSON.stringify(updated));
     setActiveTheme(newTheme.id);
     setTempGeneratedTheme(null);
+    toast.success(`"${name}" saved to library`);
   };
 
   const deleteCustomTheme = (id: string) => {
@@ -140,6 +196,7 @@ export function useThemeEngine() {
     if (activeTheme === id) {
       handleThemeChange('classic');
     }
+    toast.error("Theme deleted");
   };
 
   return {
@@ -161,6 +218,8 @@ export function useThemeEngine() {
     deleteCustomTheme,
     tempGeneratedTheme,
     activeVar,
-    setActiveVar
+    setActiveVar,
+    activeFont,
+    handleFontChange
   };
 }

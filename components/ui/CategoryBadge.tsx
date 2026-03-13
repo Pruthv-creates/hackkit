@@ -44,7 +44,7 @@ export const CategoryBadge = ({ category, className = '' }: CategoryBadgeProps) 
   const { bg, text, icon: Icon } = getCategoryStyles(category);
 
   return (
-    <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${bg} ${text} ${className}`}>
+    <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-action ${bg} ${text} ${className}`}>
       <Icon className="w-3.5 h-3.5" />
       {category}
     </div>

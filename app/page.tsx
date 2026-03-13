@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { RazorpayButton } from "@/components/ui/RazorpayButton";
 import { AIChat } from "@/components/ui/AIChat";
-import { AgentVoiceControl } from "@/components/ui/AgentVoiceControl";
 
 export default function Home() {
   return (
@@ -10,7 +9,6 @@ export default function Home() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="flex flex-col items-center justify-center text-center space-y-8 mb-24">
           <div className="flex flex-col items-center gap-4">
-             <AgentVoiceControl />
              <h1 className="text-h1 font-heading tracking-heading leading-heading">
                Hackathon <span className="text-primary drop-shadow-sm">Starter Kit</span>
              </h1>

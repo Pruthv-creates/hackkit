@@ -4,8 +4,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Send, Bot, User, Copy, Check, Sparkles, Mic, MicOff, 
-  Volume2, Paperclip, Loader2, X, Image as ImageIcon, 
-  FileDown, FileText, Download, Wand2, PlusSquare
+  Volume2, VolumeX, Paperclip, Loader2, X, Image as ImageIcon, 
+  FileDown, FileText, Download, Wand2, PlusSquare, Video
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -19,7 +19,7 @@ import { Document, Packer, Paragraph, TextRun } from "docx";
 import { saveAs } from "file-saver";
 
 interface Message {
-  role: 'user' | 'assistant' | 'image';
+  role: 'user' | 'assistant' | 'image' | 'video';
   content: string;
 }
 
@@ -36,12 +36,14 @@ export const AIChat: React.FC = () => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const [isParsing, setIsParsing] = useState(false);
-  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [isGeneratingMedia, setIsGeneratingMedia] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [fileContext, setFileContext] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [showTools, setShowTools] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [speakingMessageIndex, setSpeakingMessageIndex] = useState<number | null>(null);
   
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -52,34 +54,92 @@ export const AIChat: React.FC = () => {
     }
   }, [messages, isLoading]);
 
-  const speak = (text: string) => {
+  const speak = (text: string, force: boolean = false, index: number | null = null) => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    
+    // If we're already speaking this specific message and click it again, STOP.
+    if (index !== null && speakingMessageIndex === index && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      setSpeakingMessageIndex(null);
+      return;
+    }
+
+    if (isMuted && !force) return;
+    
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 1.1;
+    
+    utterance.onstart = () => {
+      if (index !== null) setSpeakingMessageIndex(index);
+    };
+    
+    utterance.onend = () => {
+      setSpeakingMessageIndex(null);
+    };
+
     window.speechSynthesis.speak(utterance);
   };
 
-  const handleSend = async (text?: string, forceType?: 'chat' | 'image') => {
-    const messageToSend = text || input.trim();
-    if (!messageToSend || isLoading) return;
+  const handleSend = async (text?: string, forceType?: 'chat' | 'image' | 'video') => {
+    const rawMessage = text || input.trim();
+    
+    // Check for media requests
+    const isImageRequest = forceType === 'image' || 
+                        rawMessage.toLowerCase().startsWith('/image') ||
+                        rawMessage.toLowerCase().startsWith('generate image') ||
+                        rawMessage.toLowerCase().startsWith('draw');
+    
+    const isVideoRequest = forceType === 'video' ||
+                        rawMessage.toLowerCase().startsWith('/video') ||
+                        rawMessage.toLowerCase().startsWith('generate video') ||
+                        rawMessage.toLowerCase().startsWith('make a video');
+
+    if (!rawMessage && !isImageRequest && !isVideoRequest) return;
+    if (isLoading) return;
 
     setInput('');
     setShowTools(false);
 
-    // Image logic
-    if (forceType === 'image' || messageToSend.toLowerCase().startsWith('/image')) {
-      await generateImage(messageToSend.replace('/image', '').trim());
+    if (isVideoRequest) {
+      let videoPrompt = rawMessage
+        .replace(/^\/video\s*/i, '')
+        .replace(/^generate video\b\s*/i, '')
+        .replace(/^make a video\b\s*/i, '')
+        .trim();
+      
+      if (!videoPrompt) {
+        toast.error("Please provide a description for the video!");
+        return;
+      }
+      await generateVideo(videoPrompt);
       return;
     }
 
-    setMessages(prev => [...prev, { role: 'user', content: messageToSend }]);
+    if (isImageRequest) {
+      let imagePrompt = rawMessage
+        .replace(/^\/image\s*/i, '')
+        .replace(/^generate image\b\s*/i, '')
+        .replace(/^generate an image\b\s*/i, '')
+        .replace(/^draw\b\s*/i, '')
+        .trim();
+      
+      if (!imagePrompt) {
+        toast.error("Please provide a description for the image!");
+        return;
+      }
+      
+      await generateImage(imagePrompt);
+      return;
+    }
+
+    setMessages(prev => [...prev, { role: 'user', content: rawMessage }]);
     setIsLoading(true);
 
     try {
-      let promptWithContext = messageToSend;
+      let promptWithContext = rawMessage;
       if (fileContext) {
-        promptWithContext = `CONTEXT FROM UPLOADED FILE (${fileName}):\n${fileContext.substring(0, 8000)}\n\nUSER QUESTION: ${messageToSend}`;
+        promptWithContext = `CONTEXT FROM UPLOADED FILE (${fileName}):\n${fileContext.substring(0, 8000)}\n\nUSER QUESTION: ${rawMessage}`;
       }
 
       const response = await api.post<{ message: string }>('/api/chat', {
@@ -99,17 +159,35 @@ export const AIChat: React.FC = () => {
   const generateImage = async (prompt: string) => {
     if (!prompt) return;
     setMessages(prev => [...prev, { role: 'user', content: `Generate image: ${prompt}` }]);
-    setIsGeneratingImage(true);
+    setIsGeneratingMedia(true);
     setIsLoading(true);
 
     try {
       const response = await api.post<{ imageUrl: string }>('/api/image', { prompt });
       setMessages(prev => [...prev, { role: 'image', content: response.imageUrl }]);
       toast.success("Image generated!");
-    } catch (error) {
-      toast.error("Failed to generate image");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to generate image");
     } finally {
-      setIsGeneratingImage(false);
+      setIsGeneratingMedia(false);
+      setIsLoading(false);
+    }
+  };
+
+  const generateVideo = async (prompt: string) => {
+    if (!prompt) return;
+    setMessages(prev => [...prev, { role: 'user', content: `Generate video: ${prompt}` }]);
+    setIsGeneratingMedia(true);
+    setIsLoading(true);
+
+    try {
+      const response = await api.post<{ videoUrl: string }>('/api/video', { prompt });
+      setMessages(prev => [...prev, { role: 'video', content: response.videoUrl }]);
+      toast.success("Video generation started!");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to generate video");
+    } finally {
+      setIsGeneratingMedia(false);
       setIsLoading(false);
     }
   };
@@ -221,8 +299,15 @@ export const AIChat: React.FC = () => {
                 {msg.role === 'image' ? (
                   <div className="rounded-xl overflow-hidden border border-border bg-muted/50 p-2">
                     <img src={msg.content} alt="Generated AI" className="w-full h-auto rounded-lg shadow-sm" />
-                    <Button variant="outline" size="sm" className="w-full mt-2 h-7 text-[10px]" onClick={() => window.open(msg.content, '_blank')}>
+                    <Button variant="outline" size="sm" className="w-full mt-2 h-7 text-[10px]" onClick={() => saveAs(msg.content, 'ai-image.jpg')}>
                       <Download size={12} className="mr-2" /> Download Image
+                    </Button>
+                  </div>
+                ) : msg.role === 'video' ? (
+                  <div className="rounded-xl overflow-hidden border border-border bg-muted/50 p-2">
+                    <video src={msg.content} controls className="w-full h-auto rounded-lg shadow-sm" />
+                    <Button variant="outline" size="sm" className="w-full mt-2 h-7 text-[10px]" onClick={() => window.open(msg.content, '_blank')}>
+                      <Download size={12} className="mr-2" /> Download Video
                     </Button>
                   </div>
                 ) : (
@@ -264,9 +349,9 @@ export const AIChat: React.FC = () => {
                       {copiedIndex === i ? <Check size={11} className="text-green-500" /> : <Copy size={11} />}
                     </button>
                     <button 
-                      onClick={() => speak(msg.content)} 
-                      className="p-1.5 hover:bg-muted rounded-md text-muted-foreground transition-colors"
-                      title="Listen"
+                      onClick={() => speak(msg.content, true, i)} 
+                      className={`p-1.5 rounded-md transition-colors ${speakingMessageIndex === i ? 'bg-primary/20 text-primary' : 'hover:bg-muted text-muted-foreground'}`}
+                      title={speakingMessageIndex === i ? "Stop" : "Listen"}
                     >
                       <Volume2 size={11} />
                     </button>
@@ -275,16 +360,18 @@ export const AIChat: React.FC = () => {
                       <button className="p-1.5 hover:bg-muted rounded-md text-muted-foreground text-primary transition-colors">
                         <Download size={11} />
                       </button>
-                      <div className="absolute left-0 bottom-full mb-2 bg-popover border border-border shadow-2xl rounded-lg overflow-hidden hidden group-hover/export:block z-50 min-w-[80px]">
-                         <button onClick={() => exportToPDF(msg.content)} className="w-full px-3 py-1.5 text-[10px] text-left hover:bg-muted flex items-center gap-2">
-                           <FileText size={10} /> PDF
-                         </button>
-                         <button onClick={() => exportToDocx(msg.content)} className="w-full px-3 py-1.5 text-[10px] text-left hover:bg-muted flex items-center gap-2">
-                           <FileDown size={10} /> DOCX
-                         </button>
-                         <button onClick={() => exportToTxt(msg.content)} className="w-full px-3 py-1.5 text-[10px] text-left hover:bg-muted flex items-center gap-2">
-                           <Download size={10} /> TXT
-                         </button>
+                      <div className="absolute left-0 bottom-full pb-2 hidden group-hover/export:block z-50 min-w-[90px]">
+                        <div className="bg-popover border border-border shadow-2xl rounded-lg overflow-hidden mb-1">
+                           <button onClick={() => exportToPDF(msg.content)} className="w-full px-3 py-1.5 text-[10px] text-left hover:bg-muted flex items-center gap-2 transition-colors">
+                             <FileText size={10} className="text-primary" /> PDF
+                           </button>
+                           <button onClick={() => exportToDocx(msg.content)} className="w-full px-3 py-1.5 text-[10px] text-left hover:bg-muted flex items-center gap-2 transition-colors">
+                             <FileDown size={10} className="text-primary" /> DOCX
+                           </button>
+                           <button onClick={() => exportToTxt(msg.content)} className="w-full px-3 py-1.5 text-[10px] text-left hover:bg-muted flex items-center gap-2 transition-colors">
+                             <Download size={10} className="text-primary" /> TXT
+                           </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -316,7 +403,7 @@ export const AIChat: React.FC = () => {
               </div>
               <div className="p-3 rounded-xl bg-muted/50 border border-border flex items-center gap-2">
                 <Loader2 size={12} className="animate-spin text-primary" />
-                <span className="text-[10px] text-muted-foreground italic">{isGeneratingImage ? "Painting..." : "Synthesizing..."}</span>
+                <span className="text-[10px] text-muted-foreground italic">{isGeneratingMedia ? "Creating magic..." : "Synthesizing..."}</span>
               </div>
             </div>
           </div>
@@ -330,10 +417,13 @@ export const AIChat: React.FC = () => {
           {showTools && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="flex gap-2 pb-2 overflow-x-auto no-scrollbar">
                <button onClick={() => handleSend(input, 'image')} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-all text-[10px] font-bold">
-                 <Wand2 size={12} /> Generate Image
+                 <Wand2 size={12} /> Image
+               </button>
+               <button onClick={() => handleSend(input, 'video')} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-all text-[10px] font-bold">
+                 <Video size={12} /> Video
                </button>
                <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-all text-[10px] font-bold">
-                 <Paperclip size={12} /> Upload PDF
+                 <Paperclip size={12} /> PDF
                </button>
             </motion.div>
           )}
@@ -346,7 +436,12 @@ export const AIChat: React.FC = () => {
             <PlusSquare size={14} />
           </button>
           
-          <button type="button" onClick={startListening} className={`p-1.5 rounded-md transition-colors ${isListening ? 'bg-red-500/10 text-red-500' : 'hover:bg-muted text-muted-foreground'}`}>
+          <button
+            type="button"
+            onClick={startListening}
+            className={`p-1.5 rounded-md transition-colors ${isListening ? 'bg-red-500/10 text-red-500' : 'hover:bg-muted text-muted-foreground'}`}
+            title="Dictate"
+          >
             {isListening ? <MicOff size={14} className="animate-pulse" /> : <Mic size={14} />}
           </button>
 

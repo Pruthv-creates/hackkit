@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, ReactNode } from 'react';
 import { Search, User, LogOut, Menu, X } from 'lucide-react';
-import { WipeToggler } from '../ui/WipeToggler';
+// import { WipeToggler } from '../ui/WipeToggler';
 import { motion } from 'framer-motion';
 
 interface NavLink {
@@ -161,9 +161,7 @@ export default function Navbar({
             </div>
           )}
 
-          <div className="flex items-center">
-            {mounted && showThemeToggle && <WipeToggler />}
-          </div>
+          {/* Theme switcher moved to floating ThemeCustomizer */}
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

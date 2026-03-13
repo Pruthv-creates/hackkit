@@ -9,10 +9,10 @@ export default function Home() {
     <main className="min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="flex flex-col items-center justify-center text-center space-y-8 mb-24">
-          <h1 className="text-6xl md:text-8xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/60">
-            Hackathon <span className="text-primary">Starter Kit</span>
+          <h1 className="text-4xl md:text-6xl lg:text-8xl font-black tracking-tight leading-tight">
+            Hackathon <span className="text-primary drop-shadow-sm">Starter Kit</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed mx-auto">
             A premium collection of components to help you build and scale your next big idea in record time.
           </p>
           <div className="flex gap-4">

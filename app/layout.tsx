@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeManager } from "@/components/providers/ThemeManager";
+import { ThemeCustomizer } from "@/components/ui/ThemeCustomizer";
 import Navbar from "@/components/layouts/Navbar";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -30,6 +31,7 @@ export default function RootLayout({
         <ThemeManager>
           <Navbar brandName="HACKATHON-KIT" />
           {children}
+          <ThemeCustomizer />
         </ThemeManager>
       </body>
     </html>

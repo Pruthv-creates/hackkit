@@ -1,39 +1,24 @@
 @import "tailwindcss";
 
 :root {
-    --background: #ffffff;
-    --foreground: #0f172a;
+    /* Sophisticated Light Base - Creamy/Warm hints */
+    --background: #fafafa;
+    --foreground: #09090b;
     
     --primary: #2563eb;
     --primary-foreground: #ffffff;
     
     --secondary: #f1f5f9;
-    --secondary-foreground: #0f172a;
+    --secondary-foreground: #18181b;
     
-    --muted: #f8fafc;
-    --muted-foreground: #64748b;
+    --muted: #f4f4f5;
+    --muted-foreground: #71717a;
     
-    --accent: #f1f5f9;
-    --accent-foreground: #0f172a;
+    --accent: #f4f4f5;
+    --accent-foreground: #18181b;
     
-    --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
-    
-    --success: #10b981;
-    --success-foreground: #ffffff;
-    
-    --warning: #f59e0b;
-    --warning-foreground: #ffffff;
-    
-    --border: #e2e8f0;
-    --input: #e2e8f0;
-    --ring: #2563eb;
-    
-    --card: #ffffff;
-    --card-foreground: #0f172a;
-    
-    --popover: #ffffff;
-    --popover-foreground: #0f172a;
+    --destructive: #dc2626;
+    --destructive-foreground: #fafafa;
     
     --success: #10b981;
     --success-foreground: #ffffff;
@@ -41,62 +26,65 @@
     --warning: #f59e0b;
     --warning-foreground: #ffffff;
 
-    /* Badge/State Colors */
     --info: #3b82f6;
     --info-foreground: #ffffff;
     
-    --category-electronics: #3b82f6;
-    --category-clothing: #8b5cf6;
-    --category-documents: #f59e0b;
-    --category-accessories: #ec4899;
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+    --ring: #18181b;
     
+    --card: #ffffff;
+    --card-foreground: #09090b;
+    
+    --popover: #ffffff;
+    --popover-foreground: #09090b;
+
     --radius: 0.75rem;
 }
 
 @variant dark (&:where(.dark, .dark *));
 
 .dark {
-    --background: #020617;
-    --foreground: #f8fafc;
+    /* Premium Dark Base - Deep Ocean/Slate Tint */
+    --background: #050507;
+    --foreground: #f2f2f3;
     
     --primary: #3b82f6;
     --primary-foreground: #ffffff;
     
-    --secondary: #1e293b;
-    --secondary-foreground: #f8fafc;
+    /* Secondary and Muted with depth */
+    --secondary: #111116; 
+    --secondary-foreground: #f2f2f3;
     
-    --muted: #0f172a;
-    --muted-foreground: #94a3b8;
+    --muted: #111116;
+    --muted-foreground: #a1a1aa;
     
-    --accent: #1e293b;
-    --accent-foreground: #f8fafc;
+    --accent: #1c1c24;
+    --accent-foreground: #f2f2f3;
     
-    --destructive: #991b1b;
-    --destructive-foreground: #f8fafc;
+    --destructive: #7f1d1d;
+    --destructive-foreground: #f2f2f3;
     
-    --success: #065f46;
-    --success-foreground: #f8fafc;
+    --success: #064e3b;
+    --success-foreground: #f2f2f3;
     
-    --warning: #92400e;
-    --warning-foreground: #f8fafc;
+    --warning: #78350f;
+    --warning-foreground: #f2f2f3;
 
-    --info: #1d4ed8;
-    --info-foreground: #f8fafc;
+    --info: #1e3a8a;
+    --info-foreground: #f2f2f3;
     
-    --category-electronics: #2563eb;
-    --category-clothing: #7c3aed;
-    --category-documents: #d97706;
-    --category-accessories: #db2777;
-    
-    --border: #1e293b;
-    --input: #1e293b;
+    /* Low contrast borders for elegance */
+    --border: #1c1c24;
+    --input: #1c1c24;
     --ring: #3b82f6;
     
-    --card: #020617;
-    --card-foreground: #f8fafc;
+    /* Surface colors slightly elevated */
+    --card: #09090c;
+    --card-foreground: #f2f2f3;
     
-    --popover: #020617;
-    --popover-foreground: #f8fafc;
+    --popover: #09090c;
+    --popover-foreground: #f2f2f3;
 }
 
 @theme inline {

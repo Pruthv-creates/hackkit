@@ -40,7 +40,14 @@
     --popover-foreground: #09090b;
 
     --radius: 0.75rem;
-    --font-sans: var(--font-jakarta);
+    --radius: 0.75rem;
+    
+    /* Font Assignments */
+    --font-heading: var(--font-outfit);
+    --font-body: var(--font-inter);
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-geist-mono);
+    --font-serif: var(--font-lora);
 
     /* Semantic Font Sizes */
     --fs-h1: 6rem;
@@ -65,8 +72,19 @@
     --ls-action: 0.025em;
     
     --lh-heading: 1.1;
-    --lh-body: 1.5;
+    --lh-body: 1.6;
     --lh-action: 1;
+
+    /* Semantic Letter Spacing */
+    --tracking-h1: -0.04em;
+    --tracking-h2: -0.03em;
+    --tracking-h3: -0.02em;
+    --tracking-body: normal;
+    --tracking-tight: -0.01em;
+    --tracking-tighter: -0.02em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
 
     /* Extra Semantic Components */
     --code-bg: #09090b;
@@ -181,11 +199,27 @@
     --radius-md: calc(var(--radius) - 4px);
     --radius-sm: calc(var(--radius) - 8px);
     
-    --font-sans: var(--font-sans);
-    --font-mono: var(--font-geist-mono);
-    --font-heading: var(--font-sans);
-    --font-body: var(--font-sans);
-    --font-action: var(--font-sans);
+    --font-sans: var(--font-body);
+    --font-heading: var(--font-heading);
+    --font-body: var(--font-body);
+    --font-serif: var(--font-serif);
+    --font-mono: var(--font-mono);
+    --font-action: var(--font-body);
+
+    /* Weight Mappings for Tailwind v4 */
+    --font-weight-heading: var(--fw-heading);
+    --font-weight-body: var(--fw-body);
+    --font-weight-action: var(--fw-action);
+
+    /* Tracking Mappings for Tailwind v4 */
+    --tracking-heading: var(--ls-heading);
+    --tracking-body: var(--ls-body);
+    --tracking-action: var(--ls-action);
+    --tracking-h1: var(--tracking-h1);
+    --tracking-h2: var(--tracking-h2);
+    --tracking-h3: var(--tracking-h3);
+    --tracking-tight: var(--tracking-tight);
+    --tracking-tighter: var(--tracking-tighter);
 
     /* Mapped Semantic Font Sizes */
     --text-h1: var(--fs-h1);
@@ -209,15 +243,51 @@
     --letter-spacing-body: var(--ls-body);
     --letter-spacing-action: var(--ls-action);
     
+    /* Specific Tracking for Headings */
+    --tracking-h1: -0.05em;
+    --tracking-h2: -0.04em;
+    --tracking-h3: -0.03em;
+    --tracking-tight: -0.02em;
+    --tracking-tighter: -0.04em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+    
     --line-height-heading: var(--lh-heading);
     --line-height-body: var(--lh-body);
     --line-height-action: var(--lh-action);
 }
 
+/* Base Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), sans-serif;
+    font-weight: var(--fw-heading);
+    letter-spacing: var(--ls-heading);
+    line-height: var(--lh-heading);
+    color: var(--foreground);
+    text-wrap: balance;
+}
+
+p {
+    font-family: var(--font-body), sans-serif;
+    line-height: var(--lh-body);
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+}
+
+button, input, select, textarea {
+    font-family: var(--font-body), sans-serif;
+}
+
+b, strong {
+    font-weight: 700;
+    color: var(--foreground);
+}
+
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans), sans-serif;
+    font-family: var(--font-body), var(--font-sans), sans-serif;
     min-height: 100vh;
     position: relative;
 }

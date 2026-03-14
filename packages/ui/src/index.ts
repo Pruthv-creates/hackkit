@@ -9,6 +9,7 @@ export * from './components/PageTransition';
 
 // Features
 export * from './features/AIChat';
+export * from './features/TeamChat/TeamChat';
 export * from './features/PDFProcessor';
 export * from './features/AgentVoiceControl';
 export * from './features/AIDemo';

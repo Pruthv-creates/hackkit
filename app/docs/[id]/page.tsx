@@ -38,19 +38,19 @@ export default function ComponentPage() {
           <span className="text-foreground font-medium">{component.name}</span>
         </div>
         
-        <div className="flex items-end justify-between gap-4">
-          <div className="space-y-2">
-            <h1 className="text-h1 font-heading tracking-tight flex items-center gap-3">
-              <component.icon className="text-primary" size={32} />
-              {component.name}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2 min-w-0 flex-1">
+            <h1 className="text-h2 md:text-h1 font-heading tracking-tighter flex flex-wrap items-center gap-3 leading-[0.9] break-all">
+              <component.icon className="text-primary shrink-0" size={32} />
+              <span className="truncate md:overflow-visible md:whitespace-normal">{component.name}</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
               {component.description}
             </p>
           </div>
           
-          <div className="flex items-center gap-2">
-             <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${
+          <div className="flex items-center gap-2 shrink-0 self-start md:self-end pb-1">
+             <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border whitespace-nowrap ${
                component.difficulty === 'Advanced' ? 'bg-red-500/10 text-red-500 border-red-500/20' : 
                component.difficulty === 'Modular' ? 'bg-blue-500/10 text-blue-500 border-blue-500/20' : 
                'bg-green-500/10 text-green-500 border-green-500/20'

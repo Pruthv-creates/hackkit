@@ -18,6 +18,7 @@ import { cn } from "../../utils/cn";
 import { motion, AnimatePresence } from "framer-motion";
 import { useVoiceComms } from "@/lib/hooks/useVoiceComms";
 import { PeerAudioPlayer } from "./PeerAudioPlayer";
+import { Button } from "../../components/Button";
 
 interface VoiceCommsProps {
   caseId: string;
@@ -62,15 +63,15 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
     }[networkQuality] || { color: "amber", label: "PROBING ROUTE" });
 
     return (
-        <div className="bg-[#0a0f1c]/40 border border-[#1e3a5f]/30 rounded-2xl p-4 backdrop-blur-xl relative overflow-hidden shadow-lg w-full">
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(30,58,95,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(30,58,95,0.05)_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] pointer-events-none" />
+        <div className="bg-card/40 border border-primary/20 rounded-2xl p-4 backdrop-blur-xl relative overflow-hidden shadow-lg w-full">
+            <div className="absolute inset-0 bg-size-[20px_20px] bg-[linear-gradient(var(--primary)_0.5px,transparent_0.5px),linear-gradient(90deg,var(--primary)_0.5px,transparent_0.5px)] mask-[radial-gradient(ellipse_at_center,black,transparent_75%)] pointer-events-none opacity-5" />
 
             <div className="flex items-center justify-between relative z-10">
                 <div className="flex items-center gap-4">
                     <div
                         className={cn(
                             "w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500",
-                            isActive ? "bg-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.3)] ring-1 ring-blue-400/50" : "bg-white/5 border border-white/10"
+                            isActive ? "bg-primary shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] ring-1 ring-primary/50" : "bg-white/5 border border-white/10"
                         )}
                     >
                         {isActive ? (
@@ -115,7 +116,7 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                                 <>
                                     <div className="flex gap-0.5">
                                         {[1, 2, 3].map((i) => (
-                                            <motion.div key={i} animate={{ height: [4, 8, 4] }} transition={{ repeat: Infinity, duration: 0.5, delay: i * 0.1 }} className="w-0.5 bg-blue-500/60" />
+                                            <motion.div key={i} animate={{ height: [4, 8, 4] }} transition={{ repeat: Infinity, duration: 0.5, delay: i * 0.1 }} className="w-0.5 bg-primary/60" />
                                         ))}
                                     </div>
                                     {totalConnected + 1} Operative{totalConnected + 1 !== 1 ? "s" : ""} Linked
@@ -127,16 +128,13 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
 
                 <div className="flex items-center gap-3">
                     {!isActive ? (
-                        <button
+                        <Button
                             onClick={joinChannel}
                             disabled={!currentUser.id}
-                            className={cn(
-                                "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] transition-all border active:scale-95",
-                                !currentUser.id ? "bg-white/5 border-white/10 text-slate-600 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-900/40 border-blue-400/30"
-                            )}
+                            className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 border-primary/30"
                         >
                             {!currentUser.id ? "Identity Missing" : "Establish Link"}
-                        </button>
+                        </Button>
                     ) : (
                         <div className="flex items-center gap-2 bg-black/40 p-1.5 rounded-xl border border-white/10 shadow-inner">
                             <button
@@ -164,7 +162,7 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                                 <RefreshCw size={18} className={isActive ? "animate-spin" : ""} />
                             </button>
 
-                            <div className="w-[1px] h-6 bg-white/10 mx-1" />
+                            <div className="w-px h-6 bg-white/10 mx-1" />
 
                             <button
                                 onClick={leaveChannel}
@@ -189,16 +187,16 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                 {isActive && (
                     <motion.div initial={{ height: 0, opacity: 0, marginTop: 0 }} animate={{ height: "auto", opacity: 1, marginTop: 24 }} exit={{ height: 0, opacity: 0, marginTop: 0 }} className="flex flex-wrap gap-4 overflow-hidden">
                         <div className="flex flex-col items-center gap-2">
-                            <div className={cn("w-14 h-14 rounded-2xl border flex items-center justify-center relative transition-all duration-300", activeSpeakers[`${currentUser.id}:${sessionId}`] ? "border-blue-500 ring-4 ring-blue-500/20 shadow-[0_0_20px_rgba(37,99,235,0.3)] bg-blue-500/10" : "border-white/10 bg-white/5", isMuted && "opacity-40 grayscale")}>
+                            <div className={cn("w-14 h-14 rounded-2xl border flex items-center justify-center relative transition-all duration-300", activeSpeakers[`${currentUser.id}:${sessionId}`] ? "border-primary ring-4 ring-primary/20 shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] bg-primary/10" : "border-white/10 bg-white/5", isMuted && "opacity-40 grayscale")}>
                                 <div className="text-[12px] font-black text-white uppercase">{currentUser.name.substring(0, 2)}</div>
                                 {activeSpeakers[`${currentUser.id}:${sessionId}`] && !isMuted && (
-                                    <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1 bg-[#0d152a] rounded-md border border-blue-500/30">
-                                        {[0, 100, 200].map((d) => <div key={d} className="w-1 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
+                                    <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1 bg-card rounded-md border border-primary/30">
+                                        {[0, 100, 200].map((d) => <div key={d} className="w-1 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
                                     </div>
                                 )}
-                                {isMuted && <MicOff size={12} className="absolute -top-1 -right-1 text-red-500 bg-[#0d152a] rounded-full p-0.5 border border-red-500/30" />}
+                                {isMuted && <MicOff size={12} className="absolute -top-1 -right-1 text-destructive bg-card rounded-full p-0.5 border border-destructive/30" />}
                             </div>
-                            <span className="text-[8px] font-black text-blue-500 uppercase tracking-[0.2em]">You</span>
+                            <span className="text-[8px] font-black text-primary uppercase tracking-[0.2em]">You</span>
                         </div>
 
                         {peerList.map(([peerKey, peer]) => (
@@ -207,12 +205,12 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                                     <div className="text-[12px] font-black text-white uppercase">{peer.userName.substring(0, 2)}</div>
                                     <PeerAudioPlayer stream={peer.stream} peerKey={peerKey} />
                                     {peer.state === "connecting" && (
-                                        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="absolute -top-1 -right-1 bg-[#0d152a] rounded-full p-0.5 border border-amber-500/30">
+                                        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="absolute -top-1 -right-1 bg-card rounded-full p-0.5 border border-amber-500/30">
                                             <RefreshCw size={8} className="text-amber-400" />
                                         </motion.div>
                                     )}
                                     {peer.state === "connected" && activeSpeakers[peerKey] && (
-                                        <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1 bg-[#0d152a] rounded-md border border-emerald-500/30">
+                                        <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1 bg-card rounded-md border border-emerald-500/30">
                                             {[0, 100, 200].map((d) => <div key={d} className="w-1 h-2 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
                                         </div>
                                     )}
@@ -230,16 +228,16 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                         <ShieldCheck size={12} className="text-emerald-500" />
                         <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">DTLS-SRTP Encrypted</span>
                     </div>
-                    <div className="w-[1px] h-3 bg-white/10" />
+                    <div className="w-px h-3 bg-white/10" />
                     <div className="flex items-center gap-1.5">
-                        <Signal size={12} className="text-blue-500" />
-                        <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">STUN + TURN Mesh</span>
+                        <Signal size={12} className="text-primary" />
+                        <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">STUN + TURN Mesh</span>
                     </div>
                 </div>
                 {isActive && (
                     <div className="flex items-center gap-2">
-                        <Volume2 size={10} className="text-blue-500/60" />
-                        <span className="text-[8px] font-bold text-slate-600 uppercase tabular-nums">CROSS_NET_READY</span>
+                        <Volume2 size={10} className="text-primary/60" />
+                        <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tabular-nums">CROSS_NET_READY</span>
                     </div>
                 )}
             </div>

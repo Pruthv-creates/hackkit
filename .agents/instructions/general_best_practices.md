@@ -16,6 +16,11 @@ General operational rules for AI agents in this environment.
 - Be proactive but informative.
 - Explain the "Why" behind architectural changes.
 
-## 4. Periodic Updating
+## 4. UI Safety (Flexbox & Headings)
+- **Large Headings**: If using `text-h1` (which is exceptionally large in this project at `6rem`), always use `break-all` or `flex-wrap` to prevent it from pushing adjacent elements off-screen.
+- **Flex Containers**: Always use `min-w-0` on flex items that contain text or large headings to allow them to shrink/wrap instead of overflowing the container.
+- **Badge Safety**: Ensure metadata badges (like "Build Status") have `shrink-0` if they are positioned next to long dynamic text.
+
+## 5. Periodic Updating
 - This folder is a "Living Document." 
 - When an agent discovers a new repository-specific "gotcha," it is **mandatory** to record it in one of these files.

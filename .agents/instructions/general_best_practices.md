@@ -20,6 +20,7 @@ General operational rules for AI agents in this environment.
 - **Large Headings**: If using `text-h1` (which is exceptionally large in this project at `6rem`), always use `break-all` or `flex-wrap` to prevent it from pushing adjacent elements off-screen.
 - **Flex Containers**: Always use `min-w-0` on flex items that contain text or large headings to allow them to shrink/wrap instead of overflowing the container.
 - **Badge Safety**: Ensure metadata badges (like "Build Status") have `shrink-0` if they are positioned next to long dynamic text.
+- **No Blinking Dots**: Never use blinking/pulsing dots (e.g., `animate-pulse` on a small circle) for "Live" or "Status" indicators. They are distracting and prohibited.
 
 ## 5. Periodic Updating
 - This folder is a "Living Document." 

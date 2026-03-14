@@ -92,7 +92,7 @@ export function ColorPanel({
         onClick={() => setIsPartyMode(!isPartyMode)}
         className={`w-full py-3 rounded-xl border-2 flex items-center justify-center gap-2 transition-all font-heading text-xs uppercase tracking-action ${
           isPartyMode 
-            ? 'border-primary bg-primary text-primary-foreground shadow-[0_0_20px_-5px_var(--primary)] animate-pulse' 
+            ? 'border-primary bg-primary text-primary-foreground shadow-[0_0_20px_-5px_var(--primary)]' 
             : 'border-dashed border-border text-muted-foreground hover:border-primary hover:text-foreground'
         }`}
       >

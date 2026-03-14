@@ -31,7 +31,7 @@
     
     --border: #e4e4e7;
     --input: #e4e4e7;
-    --ring: #18181b;
+    --ring: var(--primary);
     
     --card: #ffffff;
     --card-foreground: #09090b;
@@ -132,7 +132,7 @@
     /* Low contrast borders for elegance */
     --border: #1c1c24;
     --input: #1c1c24;
-    --ring: #3b82f6;
+    --ring: var(--primary);
     
     /* Surface colors slightly elevated */
     --card: #09090c;

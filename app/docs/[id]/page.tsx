@@ -68,10 +68,6 @@ export default function ComponentPage() {
           <div className="bg-background border border-border rounded-3xl overflow-hidden shadow-2xl shadow-primary/5">
             <div className="px-6 py-3 border-b border-border bg-muted/20 flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Interactive Preview</span>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-primary/40 animate-pulse" />
-                <span className="text-[10px] text-muted-foreground italic">Live environment</span>
-              </div>
             </div>
             <div className="p-8 min-h-[400px] flex items-center justify-center bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat">
               <ComponentPreview id={id} />

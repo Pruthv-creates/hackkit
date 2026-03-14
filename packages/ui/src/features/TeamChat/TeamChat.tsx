@@ -214,7 +214,7 @@ export const TeamChat: React.FC = () => {
         {/* Error State */}
         {error && (
           <div className="mx-6 mb-2 p-2 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-[10px] flex items-center gap-2">
-            <div className="w-1 h-1 rounded-full bg-destructive animate-pulse" />
+            <div className="w-1 h-1 rounded-full bg-destructive" />
             {error}
           </div>
         )}

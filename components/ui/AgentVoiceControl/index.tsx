@@ -25,7 +25,7 @@ export const AgentVoiceControl: React.FC = () => {
         onClick={handleListen}
         className="rounded-xl flex items-center gap-2"
       >
-        {isListening ? <MicOff size={16} className="animate-pulse" /> : <Mic size={16} />}
+        {isListening ? <MicOff size={16} /> : <Mic size={16} />}
         <span className="text-[10px] font-bold uppercase tracking-widest">{isListening ? 'Listening' : 'Voice Command'}</span>
       </Button>
       

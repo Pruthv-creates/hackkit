@@ -97,7 +97,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           className={`p-1.5 rounded-md transition-colors ${isListening ? 'bg-red-500/10 text-red-500' : 'hover:bg-muted text-muted-foreground'}`}
           title="Dictate"
         >
-          {isListening ? <MicOff size={14} className="animate-pulse" /> : <Mic size={14} />}
+          {isListening ? <MicOff size={14} /> : <Mic size={14} />}
         </button>
 
         <input

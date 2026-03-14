@@ -57,6 +57,7 @@ export default function RootLayout({
               { label: 'Showcase', href: '/' },
               { label: 'Documentation', href: '/docs' },
             ]}
+            onSearch={(query) => console.log('Searching for:', query)}
           />
           {children}
           <Footer 

@@ -4,10 +4,11 @@ import React from 'react';
 import { Menu, X } from 'lucide-react';
 import { useNavbar, NavLink, NavbarUser } from './hooks/useNavbar';
 import { NavLogo } from './components/NavLogo';
-import { NavSearch } from './components/NavSearch';
 import { NavLinks } from './components/NavLinks';
-import { UserProfile } from './components/UserProfile';
 import { MobileMenu } from './components/MobileMenu';
+import { ThemeToggler } from '../../components/ThemeToggler';
+import { SearchBar } from '../SearchBar';
+import { UserProfile } from '../../components/UserProfile';
 
 interface NavbarProps {
   logo?: React.ReactNode;
@@ -22,6 +23,8 @@ interface NavbarProps {
   showThemeToggle?: boolean;
   pathname?: string;
   logoHref?: string;
+  layoutId?: string;
+  onLinkClick?: (href: string) => void;
 }
 
 export default function Navbar({
@@ -37,16 +40,15 @@ export default function Navbar({
   showThemeToggle = true,
   pathname: customPathname,
   logoHref = "/",
+  layoutId,
+  onLinkClick,
 }: NavbarProps) {
   const {
     pathname,
-    search,
-    setSearch,
     isProfileOpen,
     setIsProfileOpen,
     isMobileMenuOpen,
     setIsMobileMenuOpen,
-    handleSearch,
     closeMobileMenu
   } = useNavbar(onSearch, customPathname);
 
@@ -56,11 +58,18 @@ export default function Navbar({
         <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
 
         {onSearch && (
-          <NavSearch query={search} setQuery={setSearch} onSubmit={handleSearch} />
+          <div className="hidden md:block flex-1 max-w-sm mr-4">
+            <SearchBar 
+              placeholder="Search components..." 
+              onItemSelect={(item) => {
+                if (onSearch) onSearch(item.title);
+              }}
+            />
+          </div>
         )}
 
         <div className="flex items-center gap-2">
-          <NavLinks links={links} pathname={pathname} />
+          <NavLinks links={links} pathname={pathname} layoutId={layoutId} onLinkClick={onLinkClick} />
 
           {user ? (
             <UserProfile 
@@ -75,6 +84,12 @@ export default function Navbar({
             </div>
           )}
 
+          {showThemeToggle && (
+            <div className="hidden md:flex ml-2">
+              <ThemeToggler />
+            </div>
+          )}
+
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 md:hidden rounded-md hover:bg-accent transition-colors"
@@ -85,7 +100,12 @@ export default function Navbar({
       </div>
 
       {isMobileMenuOpen && (
-        <MobileMenu links={links} pathname={pathname} onClose={closeMobileMenu} />
+        <MobileMenu 
+          links={links} 
+          pathname={pathname} 
+          onClose={closeMobileMenu} 
+          showThemeToggle={showThemeToggle}
+        />
       )}
     </nav>
   );

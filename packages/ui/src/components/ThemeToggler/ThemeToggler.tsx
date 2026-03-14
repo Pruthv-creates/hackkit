@@ -4,7 +4,7 @@ import React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-export function WipeToggler() {
+export function ThemeToggler() {
   const { theme, setTheme } = useTheme();
 
   const toggleTheme = () => {

@@ -18,18 +18,12 @@ export const useNavbar = (onSearch?: (query: string) => void, initialPathname?: 
   const currentPathname = usePathname();
   const pathname = initialPathname ?? currentPathname;
   const [mounted, setMounted] = useState(false);
-  const [search, setSearch] = useState('');
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const handleSearch = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    onSearch?.(search);
-  }, [onSearch, search]);
 
   const toggleProfile = useCallback(() => {
     setIsProfileOpen(prev => !prev);
@@ -46,13 +40,10 @@ export const useNavbar = (onSearch?: (query: string) => void, initialPathname?: 
   return {
     pathname,
     mounted,
-    search,
-    setSearch,
     isProfileOpen,
     setIsProfileOpen,
     isMobileMenuOpen,
     setIsMobileMenuOpen,
-    handleSearch,
     toggleProfile,
     toggleMobileMenu,
     closeMobileMenu

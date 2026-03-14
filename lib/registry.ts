@@ -78,14 +78,26 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     ]
   },
   {
-    id: 'wipe-toggler',
-    name: 'WipeToggler',
+    id: 'theme-toggler',
+    name: 'ThemeToggler',
     description: 'Dark/light mode toggle with a cinematic View Transitions API wipe animation.',
     category: 'Base UI',
     icon: Moon,
     difficulty: 'Simple',
     modularStructure: [
-      { name: 'WipeToggler.tsx', type: 'file', path: 'WipeToggler.tsx' },
+      { name: 'ThemeToggler.tsx', type: 'file', path: 'ThemeToggler.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'user-profile',
+    name: 'UserProfile',
+    description: 'Premium user profile dropdown with animated transitions, sectioned actions, and status badges.',
+    category: 'Base UI',
+    icon: User,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'UserProfile.tsx', type: 'file', path: 'UserProfile.tsx' },
       { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },

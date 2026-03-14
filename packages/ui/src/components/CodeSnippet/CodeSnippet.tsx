@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useTheme } from 'next-themes';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { vscDarkPlus, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { cn } from '../../utils/cn';
 
 export interface CodeSnippetProps {
@@ -18,11 +19,20 @@ export const CodeSnippet: React.FC<CodeSnippetProps> = ({
   inline = false,
   className,
 }) => {
+  const { resolvedTheme, theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted ? (resolvedTheme === 'dark' || theme === 'dark') : true;
+
   if (inline) {
     return (
       <code
         className={cn(
-          'bg-primary/15 px-1 rounded font-mono text-[11px] text-primary',
+          'bg-primary/15 px-1.5 py-0.5 rounded font-mono text-sm text-primary',
           className,
         )}
       >
@@ -33,13 +43,18 @@ export const CodeSnippet: React.FC<CodeSnippetProps> = ({
 
   return (
     <SyntaxHighlighter
-      style={vscDarkPlus}
+      style={isDark ? vscDarkPlus : oneLight}
       language={language}
       PreTag="div"
       className={cn(
-        'rounded-lg bg-code-bg/80 p-3 m-0 border border-code-border text-2xs',
+        'rounded-2xl m-0 border border-border/50 text-sm! font-mono! leading-relaxed! shadow-2xl',
         className,
       )}
+      customStyle={{
+        margin: 0,
+        padding: '2rem',
+        borderRadius: '1rem',
+      }}
     >
       {code.replace(/\n$/, '')}
     </SyntaxHighlighter>

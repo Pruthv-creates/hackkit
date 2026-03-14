@@ -1,18 +1,40 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { COMPONENT_REGISTRY } from '@/lib/registry';
+import { COMPONENT_REGISTRY, ModularFile } from '@/lib/registry';
 import { ModularView } from '../ModularView';
 import { ComponentPreview } from '../ComponentPreview';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Code2, Bot } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, ExternalLink, Code2, Bot, Play } from 'lucide-react';
 import Link from 'next/link';
+import { getFileContent } from '../actions';
+import { CodeSnippet } from '@/ui/components/CodeSnippet/CodeSnippet';
 
 export default function ComponentPage() {
   const params = useParams();
   const id = params.id as string;
   const component = COMPONENT_REGISTRY.find(c => c.id === id);
+
+  const [activeTab, setActiveTab] = useState<'preview' | 'code'>('preview');
+  
+  const defaultFile = component?.modularStructure.find(f => f.name === 'index.tsx' || f.name === 'index.ts' || f.type === 'file') || component?.modularStructure[0];
+  const [selectedFile, setSelectedFile] = useState<ModularFile | undefined>(defaultFile);
+  const [fileContent, setFileContent] = useState<string>('');
+  const [isCodeLoading, setIsCodeLoading] = useState(false);
+
+  useEffect(() => {
+    if (component && selectedFile && selectedFile.type === 'file') {
+      setIsCodeLoading(true);
+      getFileContent(component.name, selectedFile.path)
+        .then(content => {
+          setFileContent(content);
+        })
+        .finally(() => setIsCodeLoading(false));
+    } else {
+      setFileContent(`// Code snippets are only available for files.\n// You selected a directory: ${selectedFile?.path || 'unknown text'}`);
+    }
+  }, [component, selectedFile]);
 
   if (!component) {
     return (
@@ -40,7 +62,7 @@ export default function ComponentPage() {
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 min-w-0 flex-1">
-            <h1 className="text-h2 md:text-h1 font-heading tracking-tighter flex flex-wrap items-center gap-3 leading-[0.9] break-words">
+            <h1 className="text-h2 md:text-h1 font-heading tracking-tighter flex flex-wrap items-center gap-3 leading-[0.9] wrap-break-word">
               <component.icon className="text-primary shrink-0" size={32} />
               <span>{component.name}</span>
             </h1>
@@ -67,16 +89,66 @@ export default function ComponentPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-background border border-border rounded-3xl overflow-hidden shadow-2xl shadow-primary/5">
             <div className="px-6 py-3 border-b border-border bg-muted/20 flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Interactive Preview</span>
+              <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
+                {activeTab === 'preview' ? 'Interactive Preview' : `Code: ${selectedFile?.name || 'Selected File'}`}
+              </span>
             </div>
-            <div className="p-8 min-h-[400px] flex items-center justify-center bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat">
-              <ComponentPreview id={id} />
+            <div className="p-8 min-h-[400px] flex items-center justify-center bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat relative">
+              <AnimatePresence mode="wait">
+                {activeTab === 'preview' ? (
+                  <motion.div
+                    key="preview"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-full flex items-center justify-center p-8"
+                  >
+                    <ComponentPreview id={id} />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="code"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-full"
+                  >
+                    {isCodeLoading ? (
+                      <div className="w-full flex items-center justify-center p-8 text-muted-foreground">
+                        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mr-3" />
+                        Loading...
+                      </div>
+                    ) : (
+                      <div className="w-full">
+                        <CodeSnippet 
+                          code={fileContent} 
+                          language={selectedFile?.name.endsWith('.ts') ? 'typescript' : 'tsx'}
+                          className="max-h-[600px] shadow-2xl" 
+                        />
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
           
           <div className="flex items-center gap-4 text-sm">
-             <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary text-foreground hover:bg-muted transition-colors font-action">
-               <Code2 size={16} /> View Code Snippets
+             <button 
+               onClick={() => setActiveTab(activeTab === 'preview' ? 'code' : 'preview')}
+               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary text-foreground hover:bg-muted transition-colors font-action"
+             >
+               {activeTab === 'preview' ? (
+                 <>
+                   <Code2 size={16} /> View Code Snippets
+                 </>
+               ) : (
+                 <>
+                   <Play size={16} /> Back to Preview
+                 </>
+               )}
              </button>
              <button className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-all">
                <ExternalLink size={16} /> API Reference
@@ -88,7 +160,14 @@ export default function ComponentPage() {
         <div className="space-y-8">
           <div className="space-y-4">
              <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground/80">Architecture</h3>
-             <ModularView component={component} />
+             <ModularView 
+               component={component} 
+               selectedFile={selectedFile}
+               onSelectFile={(file) => {
+                 setSelectedFile(file);
+                 setActiveTab('code');
+               }}
+             />
           </div>
 
           <div className="bg-secondary/30 rounded-2xl p-6 space-y-4 border border-border/50">

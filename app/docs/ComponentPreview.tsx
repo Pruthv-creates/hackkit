@@ -113,19 +113,8 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       );
     case 'logo':
       return (
-        <div className="flex flex-col items-center gap-12 py-12">
-          <div className="space-y-4 text-center">
-            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Default Variant</p>
-            <LogoRaw />
-          </div>
-          <div className="space-y-4 text-center">
-            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Minimal Variant (No text)</p>
-            <LogoRaw showText={false} size={48} />
-          </div>
-          <div className="space-y-4 text-center">
-            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Small Variant</p>
-            <LogoRaw size={20} />
-          </div>
+        <div className="flex justify-center py-12">
+          <LogoRaw />
         </div>
       );
 

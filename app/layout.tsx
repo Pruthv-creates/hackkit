@@ -55,7 +55,7 @@ export default function RootLayout({
             brandName="HACKATHON-KIT" 
             links={[
               { label: 'Showcase', href: '/' },
-              { label: 'Modular Library', href: '/docs' },
+              { label: 'Documentation', href: '/docs' },
             ]}
           />
           {children}

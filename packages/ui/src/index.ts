@@ -18,6 +18,7 @@ export * from './features/RazorpayButton';
 export * from './features/Navbar';
 export * from './features/Footer';
 export * from './features/SearchAutocomplete';
+export * from './features/AuthLogin';
 
 // Utils
 export * from './utils/cn';

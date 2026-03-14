@@ -18,6 +18,10 @@ export function useTeamChat(caseId: string, currentUser: { id: string, name: str
     const channelRef = useRef<any>(null);
 
     const fetchMessages = useCallback(async () => {
+        if (!supabase) {
+            setError("Realtime chat is disabled: Supabase is not configured.");
+            return;
+        }
         try {
             const { data, error: fetchError } = await supabase
                 .from("chat_messages")
@@ -38,7 +42,7 @@ export function useTeamChat(caseId: string, currentUser: { id: string, name: str
     }, [caseId]);
 
     useEffect(() => {
-        if (!caseId) return;
+        if (!caseId || !supabase) return;
 
         const channel = supabase
             .channel(`chat:${caseId}`, {
@@ -91,6 +95,10 @@ export function useTeamChat(caseId: string, currentUser: { id: string, name: str
 
     async function sendMessage(e?: React.FormEvent) {
         if (e) e.preventDefault();
+        if (!supabase) {
+            setError("Realtime chat is disabled: Supabase is not configured.");
+            return;
+        }
         if (!newMessage.trim() || !caseId) return;
 
         setLoading(true);

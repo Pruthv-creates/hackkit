@@ -120,5 +120,17 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'components/', type: 'directory', path: 'components/' },
       { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
+  },
+  {
+    id: 'auth-login',
+    name: 'AuthLogin',
+    description: 'Authentication layout for email/password with optional social sign-in entrypoint.',
+    category: 'Layout',
+    icon: User,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'AuthLogin.tsx', type: 'file', path: 'AuthLogin/AuthLogin.tsx' },
+      { name: 'index.ts', type: 'file', path: 'AuthLogin/index.ts' },
+    ]
   }
 ];

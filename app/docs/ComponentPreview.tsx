@@ -9,6 +9,7 @@ const PDFProcessorRaw = dynamic(() => import('@/ui/features/PDFProcessor').then(
 const ThemeCustomizerRaw = dynamic(() => import('@/ui/features/ThemeCustomizer').then(mod => mod.ThemeCustomizer), { ssr: false });
 const NavbarRaw = dynamic(() => import('@/ui/features/Navbar').then(mod => mod.Navbar), { ssr: false });
 const SearchAutocompleteRaw = dynamic(() => import('@/ui/features/SearchAutocomplete').then(mod => mod.SearchAutocomplete), { ssr: false });
+const AuthLoginRaw = dynamic(() => import('@/ui/features/AuthLogin').then(mod => mod.AuthLogin), { ssr: false });
 const ButtonRaw = dynamic(() => import('@/ui/components/Button').then(mod => mod.Button), { ssr: false });
 const CardRaw = dynamic(() => import('@/ui/components/Card').then(mod => mod.Card), { ssr: false });
 const InputRaw = dynamic(() => import('@/ui/components/Input').then(mod => mod.Input), { ssr: false });
@@ -25,6 +26,12 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       return <div className="flex justify-center p-12 bg-secondary/20 rounded-2xl"><ThemeCustomizerRaw /></div>;
     case 'search-autocomplete':
       return <div className="max-w-lg mx-auto py-12"><SearchAutocompleteRaw placeholder="Search components..." /></div>;
+    case 'auth-login':
+      return (
+        <div className="max-w-md mx-auto py-8">
+          <AuthLoginRaw />
+        </div>
+      );
     case 'button':
       return <div className="flex flex-wrap gap-4 items-center justify-center"><ButtonRaw>Primary</ButtonRaw><ButtonRaw variant="outline">Outline</ButtonRaw><ButtonRaw loading>Loading</ButtonRaw></div>;
     case 'card':

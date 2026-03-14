@@ -26,6 +26,7 @@ const CodeSnippetRaw     = dynamic(() => import('@/ui/components/CodeSnippet').t
 const ThemeTogglerRaw     = dynamic(() => import('@/ui/components/ThemeToggler').then(m => m.ThemeToggler), { ssr: false });
 const UserProfileRaw      = dynamic(() => import('@/ui/components/UserProfile').then(m => m.UserProfile), { ssr: false });
 const PageTransitionRaw  = dynamic(() => import('@/ui/components/PageTransition').then(m => m.PageTransition), { ssr: false });
+const LogoRaw            = dynamic(() => import('@/ui/components/Logo').then(m => m.Logo), { ssr: false });
 
 const DEMO_CODE = `async function askAI(prompt: string) {
   const res = await fetch('/api/ai', {
@@ -109,6 +110,23 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
             <p className="text-sm text-muted-foreground">This content faded &amp; slid in via Framer Motion.</p>
           </div>
         </PageTransitionRaw>
+      );
+    case 'logo':
+      return (
+        <div className="flex flex-col items-center gap-12 py-12">
+          <div className="space-y-4 text-center">
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Default Variant</p>
+            <LogoRaw />
+          </div>
+          <div className="space-y-4 text-center">
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Minimal Variant (No text)</p>
+            <LogoRaw showText={false} size={48} />
+          </div>
+          <div className="space-y-4 text-center">
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Small Variant</p>
+            <LogoRaw size={20} />
+          </div>
+        </div>
       );
 
     // ── Layout ────────────────────────────────────────────────────────────────

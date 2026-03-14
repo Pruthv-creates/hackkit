@@ -3,18 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   User, 
   Settings, 
-  LayoutDashboard, 
-  CreditCard, 
-  Bell, 
+  Users,
   LogOut, 
-  ShieldCheck,
-  ChevronDown
+  ChevronRight,
+  UserCircle
 } from 'lucide-react';
+
 export interface UserProfileData {
   name: string;
   email?: string;
   avatar?: string;
-  status?: string;
+  handle?: string;
 }
 
 interface UserProfileProps {
@@ -22,34 +21,32 @@ interface UserProfileProps {
   isProfileOpen: boolean;
   setIsProfileOpen: (value: boolean) => void;
   onLogout?: () => void;
+  onSwitchAccount?: () => void;
+  onSettings?: () => void;
+  onViewProfile?: () => void;
 }
 
 export const UserProfile: React.FC<UserProfileProps> = ({
   user,
   isProfileOpen,
   setIsProfileOpen,
-  onLogout
+  onLogout,
+  onSwitchAccount,
+  onSettings,
+  onViewProfile
 }) => {
   return (
-    <div className="relative hidden md:block">
+    <div className="relative">
+      {/* Trigger: Just the Avatar */}
       <button
         onClick={() => setIsProfileOpen(!isProfileOpen)}
-        className="flex items-center gap-2 p-1.5 pl-3 pr-2.5 rounded-full border border-border/50 bg-background/50 backdrop-blur-sm hover:bg-accent/50 hover:border-primary/20 transition-all duration-300 group shadow-sm active:scale-95"
+        className="relative h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center text-primary overflow-hidden border border-border/50 hover:border-primary/40 hover:scale-105 transition-all duration-300 active:scale-95 shadow-sm"
       >
-        <div className="flex flex-col items-start mr-1 hidden sm:flex">
-          <span className="text-xs font-bold leading-none mb-0.5">{user.name}</span>
-          <span className="text-[10px] text-muted-foreground leading-none">Pro Member</span>
-        </div>
-        
-        <div className="relative h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary overflow-hidden border border-primary/20 group-hover:border-primary/40 transition-colors">
-          {user.avatar ? (
-            <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
-          ) : (
-            <User className="w-4 h-4" />
-          )}
-        </div>
-        
-        <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-300 ${isProfileOpen ? 'rotate-180' : ''}`} />
+        {user.avatar ? (
+          <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
+        ) : (
+          <User className="w-5 h-5" />
+        )}
       </button>
 
       <AnimatePresence>
@@ -59,65 +56,82 @@ export const UserProfile: React.FC<UserProfileProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/5" 
+              className="fixed inset-0 z-40" 
               onClick={() => setIsProfileOpen(false)} 
             />
             
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10, x: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 10, x: 0 }}
               animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10, x: 20 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10, x: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className="absolute right-0 mt-3 w-64 bg-popover/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-border z-50 overflow-hidden origin-top-right"
-              style={{ boxShadow: '0 20px 50px -12px rgba(0, 0, 0, 0.25)' }}
+              className="absolute right-0 mt-3 w-72 bg-popover rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-border/50 z-50 overflow-hidden origin-top-right select-none"
             >
-              {/* Header */}
-              <div className="px-5 py-4 bg-primary/5 border-b border-border/50">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/20 font-bold">
-                    {user.avatar ? (
-                      <img src={user.avatar} alt={user.name} className="h-full w-full object-cover rounded-xl" />
-                    ) : (
-                      user.name.charAt(0)
-                    )}
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <p className="text-sm font-heading font-bold truncate">{user.name}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
-                  </div>
+              {/* Header: YouTube-style user info */}
+              <div 
+                className="px-5 py-5 flex items-start gap-4 hover:bg-muted/30 transition-colors cursor-pointer"
+                onClick={() => {
+                  onViewProfile?.();
+                  setIsProfileOpen(false);
+                }}
+              >
+                <div className="h-12 w-12 rounded-full border border-border/50 overflow-hidden shrink-0 shadow-inner">
+                  {user.avatar ? (
+                    <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="h-full w-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                      {user.name.charAt(0)}
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col min-w-0 pt-0.5">
+                  <p className="text-base font-heading font-bold truncate leading-tight">{user.name}</p>
+                  <p className="text-sm text-muted-foreground truncate leading-tight">@{user.handle || user.email?.split('@')[0] || 'user'}</p>
                 </div>
               </div>
+
+              <div className="h-px bg-border/50 w-full" />
 
               {/* Menu Items */}
-              <div className="p-2 space-y-0.5">
-                <MenuAction icon={<LayoutDashboard size={14} />} label="Dashboard" onClick={() => setIsProfileOpen(false)} />
-                <MenuAction icon={<User size={14} />} label="Profile Settings" onClick={() => setIsProfileOpen(false)} />
-                <MenuAction icon={<CreditCard size={14} />} label="Billing & Plan" onClick={() => setIsProfileOpen(false)} />
-                <MenuAction icon={<Bell size={14} />} label="Notifications" onClick={() => setIsProfileOpen(false)} badge="3" />
-              </div>
+              <div className="p-2">
+                <MenuOption 
+                  icon={<UserCircle size={18} />} 
+                  label="View your profile" 
+                  onClick={() => {
+                    onViewProfile?.();
+                    setIsProfileOpen(false);
+                  }} 
+                />
+                <MenuOption 
+                  icon={<Settings size={18} />} 
+                  label="Settings" 
+                  onClick={() => {
+                    onSettings?.();
+                    setIsProfileOpen(false);
+                  }} 
+                />
+                <MenuOption 
+                  icon={<Users size={18} />} 
+                  label="Switch account" 
+                  chevron
+                  onClick={() => {
+                    onSwitchAccount?.();
+                    setIsProfileOpen(false);
+                  }} 
+                />
+                
+                <div className="h-px bg-border/30 my-2 mx-1" />
 
-              <div className="px-2 pb-2">
-                <div className="h-px bg-border/50 my-2" />
-                <MenuAction icon={<ShieldCheck size={14} />} label="Security" onClick={() => setIsProfileOpen(false)} />
-                <MenuAction icon={<Settings size={14} />} label="Preferences" onClick={() => setIsProfileOpen(false)} />
+                <MenuOption 
+                  icon={<LogOut size={18} />} 
+                  label="Log out" 
+                  variant="destructive"
+                  onClick={() => {
+                    onLogout?.();
+                    setIsProfileOpen(false);
+                  }} 
+                />
               </div>
-
-              {onLogout && (
-                <div className="p-2 bg-secondary/50 border-t border-border/50">
-                  <button 
-                    onClick={() => {
-                      onLogout();
-                      setIsProfileOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2.5 text-sm text-destructive hover:bg-destructive/10 rounded-xl transition-colors font-action font-medium"
-                  >
-                    <div className="p-1.5 rounded-lg bg-destructive/5 text-destructive">
-                      <LogOut size={14} />
-                    </div>
-                    Logout Account
-                  </button>
-                </div>
-              )}
             </motion.div>
           </>
         )}
@@ -126,28 +140,31 @@ export const UserProfile: React.FC<UserProfileProps> = ({
   );
 };
 
-interface MenuActionProps {
+interface MenuOptionProps {
   icon: React.ReactNode;
   label: string;
   onClick: () => void;
-  badge?: string;
+  chevron?: boolean;
+  variant?: 'default' | 'destructive';
 }
 
-const MenuAction: React.FC<MenuActionProps> = ({ icon, label, onClick, badge }) => (
+const MenuOption: React.FC<MenuOptionProps> = ({ icon, label, onClick, chevron, variant = 'default' }) => (
   <button
     onClick={onClick}
-    className="w-full flex items-center justify-between px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-primary/5 rounded-xl transition-all group"
+    className={`w-full flex items-center justify-between px-3 py-3 rounded-xl transition-all group ${
+      variant === 'destructive' 
+        ? 'text-destructive hover:bg-destructive/10' 
+        : 'text-foreground/90 hover:bg-muted/80'
+    }`}
   >
-    <div className="flex items-center gap-3">
-      <div className="p-1.5 rounded-lg bg-muted group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+    <div className="flex items-center gap-4">
+      <div className={`transition-colors ${variant === 'destructive' ? 'text-destructive' : 'text-muted-foreground group-hover:text-primary'}`}>
         {icon}
       </div>
-      <span className="font-action">{label}</span>
+      <span className="font-action text-[15px] font-medium">{label}</span>
     </div>
-    {badge && (
-      <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-primary text-primary-foreground rounded-full">
-        {badge}
-      </span>
+    {chevron && (
+      <ChevronRight size={16} className="text-muted-foreground/50 group-hover:text-muted-foreground transition-colors" />
     )}
   </button>
 );

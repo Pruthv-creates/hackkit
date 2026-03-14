@@ -7,6 +7,7 @@ export * from './components/Input';
 export * from './components/CodeSnippet';
 export * from './components/ThemeToggler';
 export * from './components/UserProfile';
+export * from './components/Logo';
 export * from './components/PageTransition';
 
 // Features

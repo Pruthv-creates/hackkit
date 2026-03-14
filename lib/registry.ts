@@ -113,6 +113,18 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
+  {
+    id: 'logo',
+    name: 'Logo',
+    description: 'Elite SVG logo with abstract geometric symbols, upward momentum themes, and interactive glow effects.',
+    category: 'Base UI',
+    icon: Zap,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'Logo.tsx', type: 'file', path: 'Logo.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
 
   // ─── LAYOUT ──────────────────────────────────────────────────────────────────
   {

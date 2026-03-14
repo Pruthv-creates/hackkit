@@ -2,141 +2,85 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, BookOpenCheck, Boxes, Palette, Bot, MessageCircle, Share2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BookOpenCheck, Palette, Bot, MessageCircle, Share2, ArrowRight } from 'lucide-react';
+
+const SECTIONS = [
+  {
+    title: 'Architecture',
+    description: 'The foundation of the kit. Modular layout, shared UI primitives, and feature-driven organization.',
+    icon: BookOpenCheck,
+    href: '/docs/button' // Jump to library as a starting point
+  },
+  {
+    title: 'Theming',
+    description: 'Dynamic CSS variables, HSL-based color systems, and reactive typography for deep customization.',
+    icon: Palette,
+    href: '/docs/theme-customizer'
+  },
+  {
+    title: 'AI Utilities',
+    description: 'Advanced chat interfaces, PDF processing, and voice control powered by elite agent hooks.',
+    icon: Bot,
+    href: '/docs/ai-chat'
+  },
+  {
+    title: 'Collaboration',
+    description: 'Real-time multi-user communication and optimistic UI patterns using Supabase.',
+    icon: Share2,
+    href: '/docs/team-chat'
+  },
+  {
+    title: 'Component Library',
+    description: 'Browse the full catalog of atomic components and feature modules with live previews.',
+    icon: MessageCircle,
+    href: '/docs/library'
+  }
+];
 
 export default function DocsOverviewPage() {
   return (
-    <div className="space-y-12 pb-24">
+    <div className="max-w-5xl mx-auto py-12 space-y-20">
       {/* Hero */}
-      <div className="space-y-4 text-center py-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-4">
-          <Sparkles size={12} />
-          Documentation
-        </div>
-        <h1 className="text-h1 font-heading tracking-tighter">
-          Build Elite Hackathon Products <br />
-          <span className="text-primary italic">without boilerplate</span>
+      <div className="space-y-6">
+        <h1 className="text-h2 font-heading tracking-tight leading-tight max-w-3xl">
+          Everything you need to <br />
+          <span className="text-primary italic">ship elite products.</span>
         </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-body leading-relaxed">
-          This guide walks you through the Hackathon Kit: how the layout, theming, AI features, and modular component
-          library fit together so you can ship in hours, not days.
+        <p className="text-lg text-muted-foreground max-w-2xl font-body leading-relaxed">
+          A modular framework designed for high-performance hackathon projects. 
+          Zero boilerplate, pure implementation.
         </p>
-
-        <div className="flex justify-center gap-4 pt-4">
-          <Link
-            href="/docs/library"
-            className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-2 text-sm font-action tracking-action hover:bg-primary/90 transition-colors"
-          >
-            <Boxes size={16} />
-            Open Component Library
-          </Link>
-          <a
-            href="#sections"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-2 text-sm font-action tracking-action text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-          >
-            <BookOpenCheck size={16} />
-            Read the Overview
-          </a>
-        </div>
       </div>
 
-      {/* Sections grid */}
-      <div id="sections" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">
-          <div className="flex items-center gap-3">
-            <BookOpenCheck className="text-primary" size={20} />
-            <h2 className="text-h3 font-heading">Getting Started</h2>
-          </div>
-          <p className="text-sm text-muted-foreground font-body leading-relaxed">
-            Understand the project structure, routing, and how the shared `@/ui` package powers both the landing
-            page and the documentation library.
-          </p>
-          <ul className="text-xs text-muted-foreground/80 space-y-1 list-disc list-inside">
-            <li>App Router pages under `/app`</li>
-            <li>Shared UI primitives in `packages/ui`</li>
-            <li>Feature-level modules for AI, payments, and search</li>
-          </ul>
-        </div>
-
-        <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">
-          <div className="flex items-center gap-3">
-            <Palette className="text-primary" size={20} />
-            <h2 className="text-h3 font-heading">Theming & Typography</h2>
-          </div>
-          <p className="text-sm text-muted-foreground font-body leading-relaxed">
-            Learn how the color themes, HSL engine, and live typography customizer work together using CSS variables
-            instead of hard‑coded styles.
-          </p>
-          <ul className="text-xs text-muted-foreground/80 space-y-1 list-disc list-inside">
-            <li>Global tokens from `styles/globals.css`</li>
-            <li>ThemeCustomizer for colors and fonts</li>
-            <li>Semantic classes like `bg-background`, `font-heading`</li>
-          </ul>
-        </div>
-
-        <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">
-          <div className="flex items-center gap-3">
-            <Bot className="text-primary" size={20} />
-            <h2 className="text-h3 font-heading">AI Utilities</h2>
-          </div>
-          <p className="text-sm text-muted-foreground font-body leading-relaxed">
-            Explore the prebuilt AI experiences like `AIChat`, `AIDemo`, and voice control, plus how they integrate
-            with your own backends.
-          </p>
-          <ul className="text-xs text-muted-foreground/80 space-y-1 list-disc list-inside">
-            <li>Chat UX patterns and streaming states</li>
-            <li>File and PDF processing flows</li>
-            <li>Extending the hooks to your APIs</li>
-          </ul>
-        </div>
-
-        <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">
-          <div className="flex items-center gap-3">
-            <Share2 className="text-primary" size={20} />
-            <h2 className="text-h3 font-heading">Real-time Collaboration</h2>
-          </div>
-          <p className="text-sm text-muted-foreground font-body leading-relaxed">
-            Enable instant multi-user communication and data syncing using Supabase Realtime and persistent database 
-            messaging.
-          </p>
-          <ul className="text-xs text-muted-foreground/80 space-y-1 list-disc list-inside">
-            <li>Group-specific chat channels</li>
-            <li>Optimistic UI for instant feedback</li>
-            <li>Database persistence and history</li>
-          </ul>
-          <div className="pt-2">
-            <Link
-              href="/docs/team-chat"
-              className="inline-flex items-center gap-2 text-xs font-action text-primary hover:underline"
+      {/* Minimalist Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+        {SECTIONS.map((section, idx) => (
+          <motion.div
+            key={section.title}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.1 }}
+          >
+            <Link 
+              href={section.href}
+              className="group block space-y-4"
             >
-              View Collaboration Features <span aria-hidden>→</span>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                  <section.icon size={20} />
+                </div>
+                <h2 className="text-h3 font-heading flex items-center gap-2 group-hover:text-primary transition-colors">
+                  {section.title}
+                  <ArrowRight size={18} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all font-light" />
+                </h2>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed pl-14">
+                {section.description}
+              </p>
             </Link>
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">
-          <div className="flex items-center gap-3">
-            <MessageCircle className="text-primary" size={20} />
-            <h2 className="text-h3 font-heading">Component Library</h2>
-          </div>
-          <p className="text-sm text-muted-foreground font-body leading-relaxed">
-            Every UI primitive and feature module is fully documented in the library browser, with live previews,
-            architecture diagrams, and file references.
-          </p>
-          <ul className="text-xs text-muted-foreground/80 space-y-1 list-disc list-inside">
-            <li>Browse by category: Layout, AI & Tools, Base UI</li>
-            <li>Deep‑dive pages for each component</li>
-            <li>Modular file structure you can copy‑paste</li>
-          </ul>
-          <div className="pt-2">
-            <Link
-              href="/docs/library"
-              className="inline-flex items-center gap-2 text-xs font-action text-primary hover:underline"
-            >
-              Open the component library <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </div>
+          </motion.div>
+        ))}
       </div>
     </div>
   );

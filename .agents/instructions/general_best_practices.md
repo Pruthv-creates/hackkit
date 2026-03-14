@@ -3,7 +3,7 @@
 General operational rules for AI agents in this environment.
 
 ## 1. Safety & Terminal
-- **Wait for Output**: Always check the status of async commands before proceeding.
+- **Wait for Output**: Always check the status of async commands before proceeding, (IF antigravity, never run chrome browser checks unless explicitly asked)
 - **Port Management**: If `3000` is in use, verify which port the dev server actually started on.
 - **Error Handling**: Don't ignore lint errors or TypeScript warnings; fix them as they occur.
 

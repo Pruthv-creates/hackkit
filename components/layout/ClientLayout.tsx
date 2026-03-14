@@ -8,7 +8,6 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
     <ThemeManager>
       <Navbar 
-        brandName="HACKATHON-KIT" 
         links={[
           { label: 'Showcase', href: '/' },
           { label: 'Documentation', href: '/docs' },
@@ -17,7 +16,6 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       />
       {children}
       <Footer 
-        brandName="HACKATHON-KIT" 
         brandDescription="The premium starter kit for elite hackathon projects."
         sections={[
           {

@@ -37,6 +37,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Hackathon Starter Kit",
   description: "Built for speed and aesthetics",
+  icons: {
+    icon: [
+      { url: "/logo_favicon.png", media: "(prefers-color-scheme: light)" },
+      { url: "/logo_favicon_white.png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({

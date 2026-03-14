@@ -134,27 +134,15 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
 
   // ─── AUTH ────────────────────────────────────────────────────────────────────
   {
-    id: 'auth-login',
-    name: 'AuthLogin',
-    description: 'Authentication layout for email/password login with optional Google sign-in.',
+    id: 'log-in',
+    name: 'LogIn',
+    description: 'Unified auth card that toggles between login & register modes with animated transitions and a switch link.',
     category: 'Auth',
     icon: User,
     difficulty: 'Modular',
     modularStructure: [
-      { name: 'AuthLogin.tsx', type: 'file', path: 'AuthLogin/AuthLogin.tsx' },
-      { name: 'index.ts', type: 'file', path: 'AuthLogin/index.ts' },
-    ]
-  },
-  {
-    id: 'auth-register',
-    name: 'AuthRegister',
-    description: 'Registration form with name, email, password, optional Google sign-up, and extensible extra fields.',
-    category: 'Auth',
-    icon: CheckSquare,
-    difficulty: 'Modular',
-    modularStructure: [
-      { name: 'AuthRegister.tsx', type: 'file', path: 'AuthRegister/AuthRegister.tsx' },
-      { name: 'index.ts', type: 'file', path: 'AuthRegister/index.ts' },
+      { name: 'LogIn.tsx', type: 'file', path: 'LogIn/LogIn.tsx' },
+      { name: 'index.ts',  type: 'file', path: 'LogIn/index.ts'  },
     ]
   },
 

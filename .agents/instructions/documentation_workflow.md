@@ -27,13 +27,13 @@ Add a metadata entry:
 ### 4. Verify export from index (`packages/ui/src/index.ts`)
 Ensure the component is re-exported from the root barrel file.
 
-## Current Component Catalog (20 components)
+## Current Component Catalog (19 components)
 
 | Category | Components |
 |---|---|
 | Base UI | Button, Card, Input, CodeSnippet, WipeToggler, PageTransition |
 | Layout | Navbar, Footer |
-| Auth | AuthLogin, AuthRegister |
+| Auth | LogIn |
 | AI & Tools | AIChat, AIDemo, AgentVoiceControl, PDFProcessor, TeamChat, VoiceComms, ThemeCustomizer |
 | Search & Data | SearchBar |
 | Payment | RazorpayButton |

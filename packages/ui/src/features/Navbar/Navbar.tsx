@@ -20,6 +20,8 @@ interface NavbarProps {
   actions?: React.ReactNode;
   className?: string;
   showThemeToggle?: boolean;
+  pathname?: string;
+  logoHref?: string;
 }
 
 export default function Navbar({
@@ -33,6 +35,8 @@ export default function Navbar({
   actions,
   className = "",
   showThemeToggle = true,
+  pathname: customPathname,
+  logoHref = "/",
 }: NavbarProps) {
   const {
     pathname,
@@ -44,12 +48,12 @@ export default function Navbar({
     setIsMobileMenuOpen,
     handleSearch,
     closeMobileMenu
-  } = useNavbar(onSearch);
+  } = useNavbar(onSearch, customPathname);
 
   return (
     <nav className={`border-b border-border bg-background sticky top-0 z-50 ${className}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} />
+        <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
 
         {onSearch && (
           <NavSearch query={search} setQuery={setSearch} onSubmit={handleSearch} />

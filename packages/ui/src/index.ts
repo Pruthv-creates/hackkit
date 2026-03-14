@@ -20,8 +20,7 @@ export * from './features/RazorpayButton';
 export * from './features/Navbar';
 export * from './features/Footer';
 export * from './features/SearchBar';
-export * from './features/AuthLogin';
-export * from './features/AuthRegister';
+export * from './features/LogIn';
 
 // Utils
 export * from './utils/cn';

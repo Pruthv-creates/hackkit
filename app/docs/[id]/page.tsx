@@ -40,9 +40,9 @@ export default function ComponentPage() {
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 min-w-0 flex-1">
-            <h1 className="text-h2 md:text-h1 font-heading tracking-tighter flex flex-wrap items-center gap-3 leading-[0.9] break-all">
+            <h1 className="text-h2 md:text-h1 font-heading tracking-tighter flex flex-wrap items-center gap-3 leading-[0.9] break-words">
               <component.icon className="text-primary shrink-0" size={32} />
-              <span className="truncate md:overflow-visible md:whitespace-normal">{component.name}</span>
+              <span>{component.name}</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
               {component.description}

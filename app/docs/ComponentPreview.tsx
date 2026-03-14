@@ -12,8 +12,7 @@ const ThemeCustomizerRaw = dynamic(() => import('@/ui/features/ThemeCustomizer')
 const NavbarRaw          = dynamic(() => import('@/ui/features/Navbar').then(m => m.Navbar), { ssr: false });
 const FooterRaw          = dynamic(() => import('@/ui/features/Footer').then(m => m.Footer), { ssr: false });
 const SearchBarRaw       = dynamic(() => import('@/ui/features/SearchBar').then(m => m.SearchBar), { ssr: false });
-const AuthLoginRaw       = dynamic(() => import('@/ui/features/AuthLogin').then(m => m.AuthLogin), { ssr: false });
-const AuthRegisterRaw    = dynamic(() => import('@/ui/features/AuthRegister').then(m => m.AuthRegister), { ssr: false });
+const LogInRaw           = dynamic(() => import('@/ui/features/LogIn').then(m => m.LogIn), { ssr: false });
 const TeamChatRaw        = dynamic(() => import('@/ui/features/TeamChat/TeamChat').then(m => m.TeamChat), { ssr: false });
 const VoiceCommsRaw      = dynamic(() => import('@/ui/features/VoiceComms/VoiceComms').then(m => m.VoiceComms), { ssr: false });
 const RazorpayRaw        = dynamic(() => import('@/ui/features/RazorpayButton').then(m => m.RazorpayButton), { ssr: false });
@@ -95,11 +94,13 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       return (
         <div className="border border-border rounded-xl overflow-hidden w-full">
           <NavbarRaw
-            brandName="PREVIEW-NAV"
+            brandName="HACKATHON-KIT"
+            logoHref="#"
+            pathname="#"
             links={[
               { label: 'Home', href: '#' },
-              { label: 'Docs', href: '#' },
-              { label: 'Blog', href: '#' },
+              { label: 'Docs', href: '/docs' },
+              { label: 'Blog', href: '/blog' },
             ]}
           />
         </div>
@@ -131,16 +132,10 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       );
 
     // ── Auth ──────────────────────────────────────────────────────────────────
-    case 'auth-login':
+    case 'log-in':
       return (
         <div className="max-w-md mx-auto w-full py-4">
-          <AuthLoginRaw />
-        </div>
-      );
-    case 'auth-register':
-      return (
-        <div className="max-w-md mx-auto w-full py-4">
-          <AuthRegisterRaw />
+          <LogInRaw />
         </div>
       );
 

@@ -1,0 +1,221 @@
+'use client';
+
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Button } from '../../components/Button';
+import { Input } from '../../components/Input';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '../../components/Card/Card';
+import { cn } from '../../utils/cn';
+
+// ─────────────────────────────────────────── Types ────────────────────────────
+
+export interface LogInLoginValues  { email: string; password: string; }
+export interface LogInRegisterValues { name: string; email: string; password: string; }
+
+export interface LogInProps {
+  /** Initial mode — defaults to 'login' */
+  defaultMode?: 'login' | 'register';
+  loading?: boolean;
+  className?: string;
+
+  // Login handlers
+  onLoginSubmit?:   (values: LogInLoginValues)    => Promise<void> | void;
+  onGoogleSignIn?:  ()                            => Promise<void> | void;
+
+  // Register handlers
+  onRegisterSubmit?: (values: LogInRegisterValues) => Promise<void> | void;
+  onGoogleSignUp?:   ()                            => Promise<void> | void;
+
+  /** Render extra fields inside the active form */
+  extraFields?: React.ReactNode;
+}
+
+// ─────────────────────────────────── Google SVG icon ─────────────────────────
+
+const GoogleIcon = () => (
+  <svg className="mr-2 h-4 w-4" aria-hidden="true" viewBox="0 0 488 512" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+  </svg>
+);
+
+// ─────────────────────────────── Divider  "Or continue with" ─────────────────
+
+const OrDivider = () => (
+  <div className="relative my-1">
+    <div className="absolute inset-0 flex items-center">
+      <span className="w-full border-t border-border/70" />
+    </div>
+    <div className="relative flex justify-center text-[10px] uppercase tracking-[0.21em]">
+      <span className="bg-card px-3 text-muted-foreground/60 font-black">Or continue with</span>
+    </div>
+  </div>
+);
+
+// ─────────────────────────────────── Main component ──────────────────────────
+
+export const LogIn: React.FC<LogInProps> = ({
+  defaultMode = 'login',
+  loading = false,
+  className,
+  onLoginSubmit,
+  onGoogleSignIn,
+  onRegisterSubmit,
+  onGoogleSignUp,
+  extraFields,
+}) => {
+  const [mode, setMode]           = useState<'login' | 'register'>(defaultMode);
+  const [name, setName]           = useState('');
+  const [email, setEmail]         = useState('');
+  const [password, setPassword]   = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const isBusy   = loading || submitting;
+  const isLogin  = mode === 'login';
+
+  const withBusy = async (fn: () => Promise<void> | void) => {
+    setSubmitting(true);
+    try { await fn(); } finally { setSubmitting(false); }
+  };
+
+  const handleSwitch = () => {
+    setMode(m => m === 'login' ? 'register' : 'login');
+    // Reset fields on switch to avoid confusion
+    setName(''); setEmail(''); setPassword('');
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isLogin) {
+      if (onLoginSubmit)    withBusy(() => onLoginSubmit!({ email, password }));
+    } else {
+      if (onRegisterSubmit) withBusy(() => onRegisterSubmit!({ name, email, password }));
+    }
+  };
+
+  const handleGoogle = () => {
+    const fn = isLogin ? onGoogleSignIn : onGoogleSignUp;
+    if (fn) withBusy(fn);
+  };
+
+  const showGoogle = isLogin ? !!onGoogleSignIn : !!onGoogleSignUp;
+
+  return (
+    <div className={cn('flex items-center justify-center p-4', className)}>
+      <Card className="w-full max-w-md border-border/70 bg-background/80 backdrop-blur-xl shadow-2xl shadow-primary/5 overflow-hidden">
+
+        {/* ── Header ── */}
+        <CardHeader className="space-y-1 text-center pb-2">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.2 }}
+            >
+              <CardTitle className="text-h3 font-heading tracking-tight">
+                {isLogin ? 'Welcome Back' : 'Create Account'}
+              </CardTitle>
+              <CardDescription className="text-xs text-muted-foreground font-body leading-relaxed mt-1">
+                {isLogin
+                  ? 'Sign in to continue where you left off.'
+                  : 'Join us and start your journey today.'}
+              </CardDescription>
+            </motion.div>
+          </AnimatePresence>
+        </CardHeader>
+
+        {/* ── Form ── */}
+        <CardContent className="space-y-5 pt-4">
+          <form className="space-y-4" onSubmit={handleSubmit}>
+            <AnimatePresence initial={false}>
+              {!isLogin && (
+                <motion.div
+                  key="name-field"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <Input
+                    label="Full Name"
+                    type="text"
+                    placeholder="John Doe"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    required
+                    disabled={isBusy}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <Input
+              label="Email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+              disabled={isBusy}
+            />
+
+            <Input
+              label="Password"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+              minLength={isLogin ? undefined : 8}
+              disabled={isBusy}
+            />
+
+            {extraFields}
+
+            <Button
+              type="submit"
+              className="w-full h-11 font-semibold tracking-wide"
+              loading={isBusy}
+            >
+              {isBusy
+                ? (isLogin ? 'Signing in…' : 'Creating account…')
+                : (isLogin ? 'Sign In' : 'Create Account')}
+            </Button>
+          </form>
+
+          {showGoogle && (
+            <>
+              <OrDivider />
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full h-11 bg-muted/30 hover:bg-muted border-border/50 text-foreground"
+                disabled={isBusy}
+                onClick={handleGoogle}
+              >
+                <GoogleIcon />
+                {isLogin ? 'Continue with Google' : 'Sign up with Google'}
+              </Button>
+            </>
+          )}
+        </CardContent>
+
+        {/* ── Footer toggle ── */}
+        <CardFooter className="flex flex-wrap justify-center text-xs text-muted-foreground border-t border-border/40 bg-muted/5 py-4">
+          {isLogin ? "Don't have an account?" : 'Already have an account?'}
+          {' '}
+          <button
+            type="button"
+            onClick={handleSwitch}
+            className="ml-1 text-primary hover:underline font-bold transition-colors"
+          >
+            {isLogin ? 'Sign Up' : 'Log In'}
+          </button>
+        </CardFooter>
+
+      </Card>
+    </div>
+  );
+};

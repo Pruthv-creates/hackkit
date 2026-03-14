@@ -4,7 +4,10 @@ export const FONTS: TypographyPreset[] = [
   { 
     id: 'jakarta',
     name: 'Sans', 
-    family: 'var(--font-jakarta)', 
+    family: 'var(--font-jakarta)',
+    familyHeading: 'var(--font-jakarta)',
+    familyBody: 'var(--font-jakarta)',
+    familyAction: 'var(--font-jakarta)',
     label: 'Plus Jakarta',
     config: {
       ls: '-0.025em',
@@ -15,7 +18,10 @@ export const FONTS: TypographyPreset[] = [
   { 
     id: 'inter',
     name: 'Modern', 
-    family: 'var(--font-inter)', 
+    family: 'var(--font-inter)',
+    familyHeading: 'var(--font-outfit)',
+    familyBody: 'var(--font-inter)',
+    familyAction: 'var(--font-inter)',
     label: 'Inter',
     config: {
       ls: '-0.011em',
@@ -26,7 +32,10 @@ export const FONTS: TypographyPreset[] = [
   { 
     id: 'outfit',
     name: 'Outfit', 
-    family: 'var(--font-outfit)', 
+    family: 'var(--font-outfit)',
+    familyHeading: 'var(--font-outfit)',
+    familyBody: 'var(--font-jakarta)',
+    familyAction: 'var(--font-outfit)',
     label: 'Outfit',
     config: {
       ls: '0.01em',
@@ -37,7 +46,10 @@ export const FONTS: TypographyPreset[] = [
   { 
     id: 'lora',
     name: 'Serif', 
-    family: 'var(--font-lora)', 
+    family: 'var(--font-lora)',
+    familyHeading: 'var(--font-lora)',
+    familyBody: 'var(--font-jakarta)',
+    familyAction: 'var(--font-outfit)',
     label: 'Lora',
     config: {
       ls: '0.02em',
@@ -49,7 +61,10 @@ export const FONTS: TypographyPreset[] = [
   { 
     id: 'mono',
     name: 'Mono', 
-    family: 'var(--font-space-mono)', 
+    family: 'var(--font-space-mono)',
+    familyHeading: 'var(--font-space-mono)',
+    familyBody: 'var(--font-space-mono)',
+    familyAction: 'var(--font-space-mono)',
     label: 'Space Mono',
     config: {
       fs: { h1: '4.5rem', h2: '2.5rem', base: '0.9rem', sm: '0.8rem' },

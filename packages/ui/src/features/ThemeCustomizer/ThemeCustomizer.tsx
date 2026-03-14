@@ -37,7 +37,13 @@ export function ThemeCustomizer() {
     activeVar,
     setActiveVar,
     activeFont,
-    handleFontChange
+    handleFontChange,
+    headingFont,
+    bodyFont,
+    actionFont,
+    handleHeadingFontChange,
+    handleBodyFontChange,
+    handleActionFontChange
   } = useThemeEngine();
 
   // Handle local theme transitions and saving
@@ -120,7 +126,12 @@ export function ThemeCustomizer() {
                   >
                     <TypographyPanel 
                       activeFont={activeFont}
-                      handleFontChange={handleFontChange}
+                      headingFont={headingFont}
+                      bodyFont={bodyFont}
+                      actionFont={actionFont}
+                      handleHeadingFontChange={handleHeadingFontChange}
+                      handleBodyFontChange={handleBodyFontChange}
+                      handleActionFontChange={handleActionFontChange}
                     />
                   </motion.div>
                 )}

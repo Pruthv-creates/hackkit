@@ -16,6 +16,9 @@ export function useThemeEngine() {
   const [tempGeneratedTheme, setTempGeneratedTheme] = useState<Theme | null>(null);
   const [activeVar, setActiveVar] = useState<string>('primary');
   const [activeFont, setActiveFont] = useState<string>('jakarta');
+  const [headingFont, setHeadingFont] = useState<string>('jakarta');
+  const [bodyFont, setBodyFont] = useState<string>('jakarta');
+  const [actionFont, setActionFont] = useState<string>('jakarta');
 
   const currentMode = (resolvedTheme === 'dark' ? 'dark' : 'light') as 'light' | 'dark';
   const allThemes = [...APP_THEMES, ...customThemes];
@@ -44,7 +47,7 @@ export function useThemeEngine() {
     }
   }, [activeTheme, currentMode, mounted, tempGeneratedTheme, allThemes]);
 
-  // Reactive Typography Application
+  // Reactive Typography Application for scale / weights
   useEffect(() => {
     if (!mounted) return;
 
@@ -52,8 +55,6 @@ export function useThemeEngine() {
     if (!preset) return;
 
     const root = document.documentElement;
-    root.style.setProperty('--font-sans', preset.family);
-    
     // The semantic sizing lists (expanded to include 2xs-5xs)
     const sizes = ['h1', 'h2', 'h3', 'base', 'sm', 'xs', '2xs', '3xs', '4xs', '5xs'];
     sizes.forEach(size => root.style.removeProperty(`--fs-${size}`));
@@ -86,12 +87,37 @@ export function useThemeEngine() {
     }
   }, [activeFont, mounted]);
 
+  // Reactive font-family application per role
+  useEffect(() => {
+    if (!mounted) return;
+
+    const root = document.documentElement;
+    const headingPreset = FONTS.find(f => f.id === headingFont);
+    const bodyPreset = FONTS.find(f => f.id === bodyFont);
+    const actionPreset = FONTS.find(f => f.id === actionFont);
+
+    if (headingPreset) {
+      root.style.setProperty('--font-heading', headingPreset.familyHeading ?? headingPreset.family);
+    }
+    if (bodyPreset) {
+      root.style.setProperty('--font-body', bodyPreset.familyBody ?? bodyPreset.family);
+      // Use body font as global sans fallback so paragraphs etc. follow it
+      root.style.setProperty('--font-sans', bodyPreset.familyBody ?? bodyPreset.family);
+    }
+    if (actionPreset) {
+      root.style.setProperty('--font-action', actionPreset.familyAction ?? actionPreset.family);
+    }
+  }, [headingFont, bodyFont, actionFont, mounted]);
+
   useEffect(() => {
     setMounted(true);
     const savedColor = localStorage.getItem('pref-primary-color');
     const savedTheme = localStorage.getItem('pref-app-theme');
     const savedCustomThemes = localStorage.getItem('pref-custom-themes');
     const savedFont = localStorage.getItem('pref-app-font');
+    const savedHeadingFont = localStorage.getItem('pref-font-heading');
+    const savedBodyFont = localStorage.getItem('pref-font-body');
+    const savedActionFont = localStorage.getItem('pref-font-action');
     
     if (savedColor) {
       setActiveColor(savedColor);
@@ -100,6 +126,9 @@ export function useThemeEngine() {
     
     if (savedTheme) setActiveTheme(savedTheme);
     if (savedFont) setActiveFont(savedFont);
+    if (savedHeadingFont) setHeadingFont(savedHeadingFont);
+    if (savedBodyFont) setBodyFont(savedBodyFont);
+    if (savedActionFont) setActionFont(savedActionFont);
 
     if (savedCustomThemes) {
       setCustomThemes(JSON.parse(savedCustomThemes));
@@ -136,6 +165,23 @@ export function useThemeEngine() {
     setActiveFont(id);
     localStorage.setItem('pref-app-font', id);
     toast.info(`Typography: ${preset.name}`);
+  };
+
+  const handleHeadingFontChange = (id: string) => {
+    setHeadingFont(id);
+    localStorage.setItem('pref-font-heading', id);
+    // also drive global preset for scale/weights from heading choice
+    handleFontChange(id);
+  };
+
+  const handleBodyFontChange = (id: string) => {
+    setBodyFont(id);
+    localStorage.setItem('pref-font-body', id);
+  };
+
+  const handleActionFontChange = (id: string) => {
+    setActionFont(id);
+    localStorage.setItem('pref-font-action', id);
   };
 
   const handleCoolorsMode = () => {
@@ -222,6 +268,12 @@ export function useThemeEngine() {
     activeVar,
     setActiveVar,
     activeFont,
-    handleFontChange
+    handleFontChange,
+    headingFont,
+    bodyFont,
+    actionFont,
+    handleHeadingFontChange,
+    handleBodyFontChange,
+    handleActionFontChange
   };
 }

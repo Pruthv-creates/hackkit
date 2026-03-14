@@ -1,18 +1,34 @@
 import React from 'react';
 import { FontSelector } from './FontSelector';
+import { FONTS } from '../constants';
 
 interface TypographyPanelProps {
   activeFont: string;
-  handleFontChange: (id: string) => void;
+  headingFont: string;
+  bodyFont: string;
+  actionFont: string;
+  handleHeadingFontChange: (id: string) => void;
+  handleBodyFontChange: (id: string) => void;
+  handleActionFontChange: (id: string) => void;
 }
 
 export function TypographyPanel({
   activeFont,
-  handleFontChange,
+  headingFont,
+  bodyFont,
+  actionFont,
+  handleHeadingFontChange,
+  handleBodyFontChange,
+  handleActionFontChange,
 }: TypographyPanelProps) {
+  const activePreset = FONTS.find((font) => font.id === activeFont);
+
   return (
     <div className="space-y-6">
-      <div className="p-4 rounded-xl bg-accent/50 border border-border/50">
+      <div
+        className="p-4 rounded-xl bg-accent/50 border border-border/50"
+        style={activePreset ? { fontFamily: activePreset.family } : undefined}
+      >
         <p className="text-2xs font-heading text-muted-foreground uppercase tracking-widest mb-3 text-center">Preview</p>
         <div className="space-y-2 text-center">
           <h1 className="text-h3 font-heading leading-tight">Ag</h1>
@@ -22,10 +38,23 @@ export function TypographyPanel({
         </div>
       </div>
       
-      <FontSelector 
-        activeFont={activeFont} 
-        handleFontChange={handleFontChange} 
-      />
+      <div className="space-y-4">
+        <FontSelector 
+          title="Headings"
+          activeFont={headingFont} 
+          handleFontChange={handleHeadingFontChange} 
+        />
+        <FontSelector 
+          title="Body Text"
+          activeFont={bodyFont} 
+          handleFontChange={handleBodyFontChange} 
+        />
+        <FontSelector 
+          title="UI & Actions"
+          activeFont={actionFont} 
+          handleFontChange={handleActionFontChange} 
+        />
+      </div>
       
       <div className="space-y-3">
          <p className="text-2xs font-heading uppercase tracking-action text-muted-foreground">Scale & Weight</p>

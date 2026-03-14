@@ -28,7 +28,14 @@ export interface AccentColor {
 export interface TypographyPreset {
   id: string;
   name: string;
+  /**
+   * Base family used for preview and as a fallback.
+   * Individual roles can override this via familyHeading/familyBody/familyAction.
+   */
   family: string;
+  familyHeading?: string;
+  familyBody?: string;
+  familyAction?: string;
   label: string;
   config: {
     fs?: Record<string, string>;

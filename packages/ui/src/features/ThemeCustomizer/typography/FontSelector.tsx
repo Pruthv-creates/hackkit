@@ -4,14 +4,15 @@ import { FONTS } from '../constants';
 
 interface FontSelectorProps {
   activeFont: string;
-  handleFontChange: (variable: string) => void;
+  handleFontChange: (id: string) => void;
+  title?: string;
 }
 
-export function FontSelector({ activeFont, handleFontChange }: FontSelectorProps) {
+export function FontSelector({ activeFont, handleFontChange, title = 'Typography' }: FontSelectorProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-2xs font-heading uppercase tracking-action text-muted-foreground">Typography</p>
+        <p className="text-2xs font-heading uppercase tracking-action text-muted-foreground">{title}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {FONTS.map((font) => (

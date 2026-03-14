@@ -48,8 +48,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${jakarta.variable} ${inter.variable} ${outfit.variable} ${lora.variable} ${spaceMono.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${jakarta.variable} ${inter.variable} ${outfit.variable} ${lora.variable} ${spaceMono.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body className="antialiased">
         <ThemeManager>
           <Navbar 
             brandName="HACKATHON-KIT" 

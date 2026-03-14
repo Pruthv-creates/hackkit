@@ -50,7 +50,10 @@ export function useThemeEngine() {
     if (!preset) return;
 
     const root = document.documentElement;
-    root.style.setProperty('--font-sans', preset.family);
+    // Set the runtime vars that base CSS rules read from
+    root.style.setProperty('--font-heading', preset.familyHeading ?? preset.family);
+    root.style.setProperty('--font-body',    preset.familyBody    ?? preset.family);
+    root.style.setProperty('--font-action',  preset.familyAction  ?? preset.family);
     
     // The semantic sizing lists (expanded to include 2xs-5xs)
     const sizes = ['h1', 'h2', 'h3', 'base', 'sm', 'xs', '2xs', '3xs', '4xs', '5xs'];

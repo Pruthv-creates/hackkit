@@ -29,6 +29,9 @@ export interface TypographyPreset {
   id: string;
   name: string;
   family: string;
+  familyHeading?: string;
+  familyBody?: string;
+  familyAction?: string;
   label: string;
   config: {
     fs?: Record<string, string>;

@@ -87,26 +87,16 @@ export function useThemeEngine() {
     }
   }, [activeFont, mounted]);
 
-  // Reactive font-family application per role
+  // Reactive: apply font-family for each role directly to html element
   useEffect(() => {
     if (!mounted) return;
-
     const root = document.documentElement;
     const headingPreset = FONTS.find(f => f.id === headingFont);
-    const bodyPreset = FONTS.find(f => f.id === bodyFont);
-    const actionPreset = FONTS.find(f => f.id === actionFont);
-
-    if (headingPreset) {
-      root.style.setProperty('--font-heading', headingPreset.familyHeading ?? headingPreset.family);
-    }
-    if (bodyPreset) {
-      root.style.setProperty('--font-body', bodyPreset.familyBody ?? bodyPreset.family);
-      // Use body font as global sans fallback so paragraphs etc. follow it
-      root.style.setProperty('--font-sans', bodyPreset.familyBody ?? bodyPreset.family);
-    }
-    if (actionPreset) {
-      root.style.setProperty('--font-action', actionPreset.familyAction ?? actionPreset.family);
-    }
+    const bodyPreset    = FONTS.find(f => f.id === bodyFont);
+    const actionPreset  = FONTS.find(f => f.id === actionFont);
+    if (headingPreset) root.style.setProperty('--font-heading', headingPreset.familyHeading ?? headingPreset.family);
+    if (bodyPreset)    root.style.setProperty('--font-body',    bodyPreset.familyBody    ?? bodyPreset.family);
+    if (actionPreset)  root.style.setProperty('--font-action',  actionPreset.familyAction ?? actionPreset.family);
   }, [headingFont, bodyFont, actionFont, mounted]);
 
   useEffect(() => {
@@ -168,20 +158,27 @@ export function useThemeEngine() {
   };
 
   const handleHeadingFontChange = (id: string) => {
+    const preset = FONTS.find(f => f.id === id);
     setHeadingFont(id);
     localStorage.setItem('pref-font-heading', id);
-    // also drive global preset for scale/weights from heading choice
-    handleFontChange(id);
+    toast.success(`Headings → ${preset?.label ?? id}`);
+    // heading choice also drives global scale/weights
+    setActiveFont(id);
+    localStorage.setItem('pref-app-font', id);
   };
 
   const handleBodyFontChange = (id: string) => {
+    const preset = FONTS.find(f => f.id === id);
     setBodyFont(id);
     localStorage.setItem('pref-font-body', id);
+    toast.success(`Body → ${preset?.label ?? id}`);
   };
 
   const handleActionFontChange = (id: string) => {
+    const preset = FONTS.find(f => f.id === id);
     setActionFont(id);
     localStorage.setItem('pref-font-action', id);
+    toast.success(`UI & Actions → ${preset?.label ?? id}`);
   };
 
   const handleCoolorsMode = () => {

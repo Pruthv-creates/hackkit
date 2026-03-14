@@ -37,8 +37,6 @@ export function ThemeCustomizer() {
     deleteCustomTheme,
     activeVar,
     setActiveVar,
-    activeFont,
-    handleFontChange,
     headingFont,
     bodyFont,
     actionFont,
@@ -144,7 +142,6 @@ export function ThemeCustomizer() {
                     transition={{ duration: 0.2 }}
                   >
                     <TypographyPanel 
-                      activeFont={activeFont}
                       headingFont={headingFont}
                       bodyFont={bodyFont}
                       actionFont={actionFont}

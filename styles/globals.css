@@ -42,12 +42,12 @@
     --radius: 0.75rem;
     --radius: 0.75rem;
     
-    /* Font Assignments */
+    /* Runtime font vars — JS overwrites these inline on <html> to change fonts live */
     --font-heading: var(--font-outfit);
     --font-body: var(--font-inter);
-    --font-sans: var(--font-inter);
-    --font-mono: var(--font-geist-mono);
+    --font-action: var(--font-inter);
     --font-serif: var(--font-lora);
+    --font-mono-fixed: var(--font-geist-mono);
 
     /* Semantic Font Sizes */
     --fs-h1: 6rem;
@@ -200,11 +200,6 @@
     --radius-sm: calc(var(--radius) - 8px);
     
     --font-sans: var(--font-body);
-    --font-heading: var(--font-heading);
-    --font-body: var(--font-body);
-    --font-serif: var(--font-serif);
-    --font-mono: var(--font-mono);
-    --font-action: var(--font-body);
 
     /* Weight Mappings for Tailwind v4 */
     --font-weight-heading: var(--fw-heading);
@@ -276,7 +271,7 @@ p {
 }
 
 button, input, select, textarea {
-    font-family: var(--font-body), sans-serif;
+    font-family: var(--font-action), sans-serif;
 }
 
 b, strong {

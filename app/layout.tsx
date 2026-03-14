@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono, Inter, Outfit, Lora, Space_Mono } from "next/font/google";
 import "../styles/globals.css";
-import { ThemeManager } from "@/components/providers/ThemeManager";
-import { Navbar, Footer, ThemeCustomizer } from "@/ui";
-
-import { Toaster } from "sonner";
+import { ClientLayout } from "@/components/layout/ClientLayout";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -50,41 +47,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.variable} ${outfit.variable} ${lora.variable} ${spaceMono.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="antialiased">
-        <ThemeManager>
-          <Navbar 
-            brandName="HACKATHON-KIT" 
-            links={[
-              { label: 'Showcase', href: '/' },
-              { label: 'Documentation', href: '/docs' },
-            ]}
-            onSearch={(query) => console.log('Searching for:', query)}
-          />
+        <ClientLayout>
           {children}
-          <Footer 
-            brandName="HACKATHON-KIT" 
-            brandDescription="The premium starter kit for elite hackathon projects."
-            sections={[
-              {
-                title: "Product",
-                links: [
-                  { label: "Features", href: "#" },
-                  { label: "Components", href: "#" },
-                  { label: "Templates", href: "#" }
-                ]
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About", href: "#" },
-                  { label: "Privacy", href: "#" },
-                  { label: "Terms", href: "#" }
-                ]
-              }
-            ]}
-          />
-          <Toaster position="top-right" richColors />
-          <ThemeCustomizer />
-        </ThemeManager>
+        </ClientLayout>
       </body>
     </html>
   );

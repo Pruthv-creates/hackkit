@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, BookOpenCheck, Boxes, Palette, Bot, MessageCircle } from 'lucide-react';
+import { Sparkles, BookOpenCheck, Boxes, Palette, Bot, MessageCircle, Share2 } from 'lucide-react';
 
 export default function DocsOverviewPage() {
   return (
@@ -88,6 +88,30 @@ export default function DocsOverviewPage() {
             <li>File and PDF processing flows</li>
             <li>Extending the hooks to your APIs</li>
           </ul>
+        </div>
+
+        <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">
+          <div className="flex items-center gap-3">
+            <Share2 className="text-primary" size={20} />
+            <h2 className="text-h3 font-heading">Real-time Collaboration</h2>
+          </div>
+          <p className="text-sm text-muted-foreground font-body leading-relaxed">
+            Enable instant multi-user communication and data syncing using Supabase Realtime and persistent database 
+            messaging.
+          </p>
+          <ul className="text-xs text-muted-foreground/80 space-y-1 list-disc list-inside">
+            <li>Group-specific chat channels</li>
+            <li>Optimistic UI for instant feedback</li>
+            <li>Database persistence and history</li>
+          </ul>
+          <div className="pt-2">
+            <Link
+              href="/docs/team-chat"
+              className="inline-flex items-center gap-2 text-xs font-action text-primary hover:underline"
+            >
+              View Collaboration Features <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
 
         <div className="rounded-3xl border border-border bg-muted/20 p-6 space-y-3">

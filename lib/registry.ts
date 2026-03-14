@@ -132,5 +132,31 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'AuthLogin.tsx', type: 'file', path: 'AuthLogin/AuthLogin.tsx' },
       { name: 'index.ts', type: 'file', path: 'AuthLogin/index.ts' },
     ]
+  },
+  {
+    id: 'team-chat',
+    name: 'TeamChat',
+    description: 'Real-time collaborative chat with group channels and instant message broadcasting.',
+    category: 'AI & Tools',
+    icon: MessageSquare,
+    difficulty: 'Advanced',
+    modularStructure: [
+      { name: 'TeamChat.tsx', type: 'file', path: 'TeamChat/TeamChat.tsx' },
+      { name: 'lib/hooks/useTeamChat.ts', type: 'file', path: 'lib/hooks/useTeamChat.ts' },
+      { name: 'lib/supabase.ts', type: 'file', path: 'lib/supabase.ts' },
+    ]
+  },
+  {
+    id: 'voice-comms',
+    name: 'VoiceComms',
+    description: 'High-fidelity WebRTC voice communication layer with P2P mesh networking and encryption.',
+    category: 'AI & Tools',
+    icon: Mic,
+    difficulty: 'Advanced',
+    modularStructure: [
+      { name: 'VoiceComms.tsx', type: 'file', path: 'VoiceComms/VoiceComms.tsx' },
+      { name: 'PeerAudioPlayer.tsx', type: 'file', path: 'VoiceComms/PeerAudioPlayer.tsx' },
+      { name: 'lib/hooks/useVoiceComms.ts', type: 'file', path: 'lib/hooks/useVoiceComms.ts' },
+    ]
   }
 ];

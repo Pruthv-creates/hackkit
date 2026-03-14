@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Card, RazorpayButton, AIChat, TeamChat } from "@/ui";
-import { X, MessageSquare } from "lucide-react";
+import { Button, Card, RazorpayButton, AIChat } from "@/ui";
+import { X } from "lucide-react";
 
 export default function Home() {
   const [isAIHubOpen, setIsAIHubOpen] = useState(false);
@@ -81,22 +81,8 @@ export default function Home() {
               </div>
             </Card>
           )}
-        </div>
-
-        {!isAIHubOpen && (
-          <div className="mt-24 space-y-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-            <div className="text-center space-y-4">
-              <h2 className="text-h2 font-heading tracking-heading leading-heading">Real-time Collaboration</h2>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Connect with your team in real-time with group-specific chat rooms and instant notifications.
-              </p>
-            </div>
-            <div className="max-w-5xl mx-auto">
-              <TeamChat />
-            </div>
-          </div>
-        )}
       </div>
-    </main>
+    </div>
+  </main>
   );
 }

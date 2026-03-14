@@ -13,6 +13,8 @@ const AuthLoginRaw = dynamic(() => import('@/ui/features/AuthLogin').then(mod =>
 const ButtonRaw = dynamic(() => import('@/ui/components/Button').then(mod => mod.Button), { ssr: false });
 const CardRaw = dynamic(() => import('@/ui/components/Card').then(mod => mod.Card), { ssr: false });
 const InputRaw = dynamic(() => import('@/ui/components/Input').then(mod => mod.Input), { ssr: false });
+const TeamChatRaw = dynamic(() => import('@/ui/features/TeamChat/TeamChat').then(mod => mod.TeamChat), { ssr: false });
+const VoiceCommsRaw = dynamic(() => import('@/ui/features/VoiceComms/VoiceComms').then(mod => mod.VoiceComms), { ssr: false });
 
 export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
   switch (id) {
@@ -38,6 +40,17 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       return <CardRaw className="max-w-sm"><div className="p-6">This is a card primitive.</div></CardRaw>;
     case 'input':
       return <div className="max-w-sm mx-auto"><InputRaw label="Email" placeholder="Enter your email" /></div>;
+    case 'team-chat':
+      return <div className="w-full max-w-4xl mx-auto"><TeamChatRaw /></div>;
+    case 'voice-comms':
+      return (
+        <div className="w-full max-w-2xl mx-auto">
+          <VoiceCommsRaw 
+            caseId="demo-case" 
+            currentUser={{ id: 'user-1', name: 'Commander PR' }} 
+          />
+        </div>
+      );
     default:
       return (
         <div className="p-12 text-center bg-muted/20 border border-dashed border-border rounded-2xl">

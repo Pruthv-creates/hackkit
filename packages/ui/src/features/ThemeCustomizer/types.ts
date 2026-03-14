@@ -25,18 +25,20 @@ export interface AccentColor {
   label: string;
 }
 
+export type FontCategory = 'sans' | 'serif' | 'mono' | 'display';
+
 export interface TypographyPreset {
   id: string;
   name: string;
-  /**
-   * Base family used for preview and as a fallback.
-   * Individual roles can override this via familyHeading/familyBody/familyAction.
-   */
+  label: string;
+  /** CSS font-family value — either var(--font-*) for preloaded or a quoted name for dynamic fonts */
   family: string;
   familyHeading?: string;
   familyBody?: string;
   familyAction?: string;
-  label: string;
+  /** If set, font is loaded dynamically via Google Fonts on first use */
+  googleFont?: string;
+  category: FontCategory;
   config: {
     fs?: Record<string, string>;
     fw?: Record<string, string>;

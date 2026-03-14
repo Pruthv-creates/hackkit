@@ -1,76 +1,115 @@
 import { Theme, AccentColor, TypographyPreset } from './types';
 
 export const FONTS: TypographyPreset[] = [
-  { 
-    id: 'jakarta',
-    name: 'Sans', 
+  // ─── Sans-serif (preloaded via Next.js) ─────────────────────────────────────
+  {
+    id: 'jakarta', name: 'Jakarta', label: 'Plus Jakarta Sans', category: 'sans',
     family: 'var(--font-jakarta)',
-    familyHeading: 'var(--font-jakarta)',
-    familyBody: 'var(--font-jakarta)',
-    familyAction: 'var(--font-jakarta)',
-    label: 'Plus Jakarta',
-    config: {
-      ls: '-0.025em',
-      fw: { heading: '800', action: '700' },
-      fs: { h1: '6rem' }
-    }
+    familyHeading: 'var(--font-jakarta)', familyBody: 'var(--font-jakarta)', familyAction: 'var(--font-jakarta)',
+    config: { ls: '-0.025em', fw: { heading: '800', action: '700' }, fs: { h1: '6rem' } }
   },
-  { 
-    id: 'inter',
-    name: 'Modern', 
+  {
+    id: 'inter', name: 'Inter', label: 'Inter', category: 'sans',
     family: 'var(--font-inter)',
-    familyHeading: 'var(--font-outfit)',
-    familyBody: 'var(--font-inter)',
-    familyAction: 'var(--font-inter)',
-    label: 'Inter',
-    config: {
-      ls: '-0.011em',
-      fw: { heading: '600', action: '500', body: '400' },
-      fs: { h1: '5rem', base: '0.95rem' }
-    }
+    familyHeading: 'var(--font-outfit)', familyBody: 'var(--font-inter)', familyAction: 'var(--font-inter)',
+    config: { ls: '-0.011em', fw: { heading: '600', action: '500', body: '400' }, fs: { h1: '5rem', base: '0.95rem' } }
   },
-  { 
-    id: 'outfit',
-    name: 'Outfit', 
+  {
+    id: 'outfit', name: 'Outfit', label: 'Outfit', category: 'sans',
     family: 'var(--font-outfit)',
-    familyHeading: 'var(--font-outfit)',
-    familyBody: 'var(--font-jakarta)',
-    familyAction: 'var(--font-outfit)',
-    label: 'Outfit',
-    config: {
-      ls: '0.01em',
-      fw: { heading: '900', action: '600' },
-      fs: { h1: '7rem', h2: '3.5rem' }
-    }
+    familyHeading: 'var(--font-outfit)', familyBody: 'var(--font-jakarta)', familyAction: 'var(--font-outfit)',
+    config: { ls: '0.01em', fw: { heading: '900', action: '600' }, fs: { h1: '7rem', h2: '3.5rem' } }
   },
-  { 
-    id: 'lora',
-    name: 'Serif', 
+  // ─── Sans-serif (dynamic Google Fonts) ──────────────────────────────────────
+  {
+    id: 'poppins', name: 'Poppins', label: 'Poppins', category: 'sans',
+    family: "'Poppins', sans-serif", googleFont: 'Poppins',
+    config: { ls: '-0.01em', fw: { heading: '700', action: '600' } }
+  },
+  {
+    id: 'dm-sans', name: 'DM Sans', label: 'DM Sans', category: 'sans',
+    family: "'DM Sans', sans-serif", googleFont: 'DM+Sans',
+    config: { fw: { heading: '700', action: '500' } }
+  },
+  {
+    id: 'nunito', name: 'Nunito', label: 'Nunito', category: 'sans',
+    family: "'Nunito', sans-serif", googleFont: 'Nunito',
+    config: { fw: { heading: '800', action: '700' }, fs: { h1: '5.5rem' } }
+  },
+  {
+    id: 'raleway', name: 'Raleway', label: 'Raleway', category: 'sans',
+    family: "'Raleway', sans-serif", googleFont: 'Raleway',
+    config: { ls: '0.02em', fw: { heading: '700', action: '600' } }
+  },
+  {
+    id: 'sora', name: 'Sora', label: 'Sora', category: 'sans',
+    family: "'Sora', sans-serif", googleFont: 'Sora',
+    config: { fw: { heading: '700', action: '600' } }
+  },
+  {
+    id: 'figtree', name: 'Figtree', label: 'Figtree', category: 'sans',
+    family: "'Figtree', sans-serif", googleFont: 'Figtree',
+    config: { fw: { heading: '800', action: '600' } }
+  },
+  // ─── Serif ──────────────────────────────────────────────────────────────────
+  {
+    id: 'lora', name: 'Lora', label: 'Lora', category: 'serif',
     family: 'var(--font-lora)',
-    familyHeading: 'var(--font-lora)',
-    familyBody: 'var(--font-jakarta)',
-    familyAction: 'var(--font-outfit)',
-    label: 'Lora',
-    config: {
-      ls: '0.02em',
-      lh: '1.7',
-      fw: { heading: '500', action: '600', body: '400' },
-      fs: { h1: '4rem', h2: '2.5rem' }
-    }
+    familyHeading: 'var(--font-lora)', familyBody: 'var(--font-jakarta)', familyAction: 'var(--font-outfit)',
+    config: { ls: '0.02em', lh: '1.7', fw: { heading: '500', action: '600', body: '400' }, fs: { h1: '4rem', h2: '2.5rem' } }
   },
-  { 
-    id: 'mono',
-    name: 'Mono', 
+  {
+    id: 'playfair', name: 'Playfair', label: 'Playfair Display', category: 'serif',
+    family: "'Playfair Display', serif", googleFont: 'Playfair+Display',
+    config: { ls: '0.01em', lh: '1.3', fw: { heading: '700' }, fs: { h1: '4.5rem', h2: '2.5rem' } }
+  },
+  {
+    id: 'merriweather', name: 'Merriweather', label: 'Merriweather', category: 'serif',
+    family: "'Merriweather', serif", googleFont: 'Merriweather',
+    config: { lh: '1.7', fw: { heading: '700', body: '300' }, fs: { h1: '4rem' } }
+  },
+  {
+    id: 'cormorant', name: 'Cormorant', label: 'Cormorant Garamond', category: 'serif',
+    family: "'Cormorant Garamond', serif", googleFont: 'Cormorant+Garamond',
+    config: { ls: '0.03em', lh: '1.5', fw: { heading: '600' }, fs: { h1: '5.5rem', h2: '3rem' } }
+  },
+  // ─── Monospace ───────────────────────────────────────────────────────────────
+  {
+    id: 'mono', name: 'Space Mono', label: 'Space Mono', category: 'mono',
     family: 'var(--font-space-mono)',
-    familyHeading: 'var(--font-space-mono)',
-    familyBody: 'var(--font-space-mono)',
-    familyAction: 'var(--font-space-mono)',
-    label: 'Space Mono',
-    config: {
-      fs: { h1: '4.5rem', h2: '2.5rem', base: '0.9rem', sm: '0.8rem' },
-      ls: '-0.03em',
-      fw: { heading: '700', action: '700' }
-    }
+    familyHeading: 'var(--font-space-mono)', familyBody: 'var(--font-space-mono)', familyAction: 'var(--font-space-mono)',
+    config: { fs: { h1: '4.5rem', h2: '2.5rem', base: '0.9rem', sm: '0.8rem' }, ls: '-0.03em', fw: { heading: '700', action: '700' } }
+  },
+  {
+    id: 'jetbrains', name: 'JetBrains', label: 'JetBrains Mono', category: 'mono',
+    family: "'JetBrains Mono', monospace", googleFont: 'JetBrains+Mono',
+    config: { ls: '-0.02em', fw: { heading: '700', action: '500' } }
+  },
+  {
+    id: 'fira-code', name: 'Fira Code', label: 'Fira Code', category: 'mono',
+    family: "'Fira Code', monospace", googleFont: 'Fira+Code',
+    config: { ls: '0.01em', fw: { heading: '600' } }
+  },
+  {
+    id: 'ibm-plex', name: 'IBM Plex', label: 'IBM Plex Mono', category: 'mono',
+    family: "'IBM Plex Mono', monospace", googleFont: 'IBM+Plex+Mono',
+    config: { fw: { heading: '700', action: '500' } }
+  },
+  // ─── Display ────────────────────────────────────────────────────────────────
+  {
+    id: 'space-grotesk', name: 'Space Grotesk', label: 'Space Grotesk', category: 'display',
+    family: "'Space Grotesk', sans-serif", googleFont: 'Space+Grotesk',
+    config: { ls: '-0.03em', fw: { heading: '700', action: '600' }, fs: { h1: '6.5rem' } }
+  },
+  {
+    id: 'dm-serif', name: 'DM Serif', label: 'DM Serif Display', category: 'display',
+    family: "'DM Serif Display', serif", googleFont: 'DM+Serif+Display',
+    config: { ls: '0.01em', lh: '1.2', fw: { heading: '400' }, fs: { h1: '5rem' } }
+  },
+  {
+    id: 'bebas', name: 'Bebas Neue', label: 'Bebas Neue', category: 'display',
+    family: "'Bebas Neue', display", googleFont: 'Bebas+Neue',
+    config: { ls: '0.08em', fw: { heading: '400' }, fs: { h1: '8rem', h2: '4rem' } }
   },
 ];
 

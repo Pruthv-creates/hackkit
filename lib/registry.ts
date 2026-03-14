@@ -2,11 +2,12 @@ import {
   Bot, Layout, Search, Mail, Type, 
   Palette, MousePointer2, FileText, 
   Settings, CreditCard, MessageSquare, 
-  Mic, User, CheckSquare 
+  Mic, User, CheckSquare, Navigation,
+  Code2, Moon, Sparkles, Zap, ChevronsUpDown
 } from 'lucide-react';
 import React from 'react';
 
-export type ComponentCategory = 'Layout' | 'AI & Tools' | 'Search & Data' | 'Base UI';
+export type ComponentCategory = 'Layout' | 'AI & Tools' | 'Search & Data' | 'Base UI' | 'Auth' | 'Payment';
 
 export interface ModularFile {
   name: string;
@@ -25,7 +26,7 @@ export interface ComponentMetadata {
 }
 
 export const COMPONENT_REGISTRY: ComponentMetadata[] = [
-  // --- BASE UI ---
+  // ─── BASE UI ─────────────────────────────────────────────────────────────────
   {
     id: 'button',
     name: 'Button',
@@ -64,12 +65,104 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
+  {
+    id: 'code-snippet',
+    name: 'CodeSnippet',
+    description: 'Syntax-highlighted code block with inline variant. Powered by react-syntax-highlighter.',
+    category: 'Base UI',
+    icon: Code2,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'CodeSnippet.tsx', type: 'file', path: 'CodeSnippet.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'wipe-toggler',
+    name: 'WipeToggler',
+    description: 'Dark/light mode toggle with a cinematic View Transitions API wipe animation.',
+    category: 'Base UI',
+    icon: Moon,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'WipeToggler.tsx', type: 'file', path: 'WipeToggler.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'page-transition',
+    name: 'PageTransition',
+    description: 'Framer Motion wrapper that adds a smooth fade-slide animation to any page or section.',
+    category: 'Base UI',
+    icon: ChevronsUpDown,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'PageTransition.tsx', type: 'file', path: 'PageTransition.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
 
-  // --- FEATURES & AGENTS ---
+  // ─── LAYOUT ──────────────────────────────────────────────────────────────────
+  {
+    id: 'navbar',
+    name: 'Navbar',
+    description: 'Responsive navigation bar with search, user profile, mobile menu, and theme toggle.',
+    category: 'Layout',
+    icon: Navigation,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'Navbar.tsx', type: 'file', path: 'Navbar.tsx' },
+      { name: 'hooks/useNavbar.ts', type: 'file', path: 'hooks/useNavbar.ts' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'footer',
+    name: 'Footer',
+    description: 'Composable footer with brand section, multi-column link groups, and copyright.',
+    category: 'Layout',
+    icon: Layout,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'Footer.tsx', type: 'file', path: 'Footer.tsx' },
+      { name: 'hooks/useFooter.ts', type: 'file', path: 'hooks/useFooter.ts' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+
+  // ─── AUTH ────────────────────────────────────────────────────────────────────
+  {
+    id: 'auth-login',
+    name: 'AuthLogin',
+    description: 'Authentication layout for email/password login with optional Google sign-in.',
+    category: 'Auth',
+    icon: User,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'AuthLogin.tsx', type: 'file', path: 'AuthLogin/AuthLogin.tsx' },
+      { name: 'index.ts', type: 'file', path: 'AuthLogin/index.ts' },
+    ]
+  },
+  {
+    id: 'auth-register',
+    name: 'AuthRegister',
+    description: 'Registration form with name, email, password, optional Google sign-up, and extensible extra fields.',
+    category: 'Auth',
+    icon: CheckSquare,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'AuthRegister.tsx', type: 'file', path: 'AuthRegister/AuthRegister.tsx' },
+      { name: 'index.ts', type: 'file', path: 'AuthRegister/index.ts' },
+    ]
+  },
+
+  // ─── AI & TOOLS ──────────────────────────────────────────────────────────────
   {
     id: 'ai-chat',
     name: 'AIChat',
-    description: 'A comprehensive AI chat interface with file support, voice, and media generation.',
+    description: 'Comprehensive AI chat interface with file upload, voice dictation, and media generation.',
     category: 'AI & Tools',
     icon: MessageSquare,
     difficulty: 'Advanced',
@@ -77,6 +170,33 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'AIChat.tsx', type: 'file', path: 'AIChat.tsx' },
       { name: 'hooks/useAIChat.ts', type: 'file', path: 'hooks/useAIChat.ts' },
       { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'ai-demo',
+    name: 'AIDemo',
+    description: 'Minimal prompt-response widget for quickly testing AI model integrations.',
+    category: 'AI & Tools',
+    icon: Sparkles,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'AIDemo.tsx', type: 'file', path: 'AIDemo.tsx' },
+      { name: 'hooks/useAIDemo.ts', type: 'file', path: 'hooks/useAIDemo.ts' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'agent-voice-control',
+    name: 'AgentVoiceControl',
+    description: 'Voice-input and text-to-speech widget for AI agents using Web Speech API.',
+    category: 'AI & Tools',
+    icon: Mic,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'AgentVoiceControl.tsx', type: 'file', path: 'AgentVoiceControl.tsx' },
+      { name: 'hooks/useAgentVoice.ts', type: 'file', path: 'hooks/useAgentVoice.ts' },
       { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
@@ -92,45 +212,6 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'hooks/usePDFProcessor.ts', type: 'file', path: 'hooks/usePDFProcessor.ts' },
       { name: 'components/', type: 'directory', path: 'components/' },
       { name: 'index.ts', type: 'file', path: 'index.ts' },
-    ]
-  },
-  {
-    id: 'search-bar',
-    name: 'SearchBar',
-    description: 'Fuzzy search system with real-time results dropdown and keyboard navigation.',
-    category: 'Search & Data',
-    icon: Search,
-    difficulty: 'Modular',
-    modularStructure: [
-      { name: 'SearchBar.tsx', type: 'file', path: 'SearchBar.tsx' },
-      { name: 'hooks/useSearch.ts', type: 'file', path: 'hooks/useSearch.ts' },
-      { name: 'components/', type: 'directory', path: 'components/' },
-      { name: 'index.ts', type: 'file', path: 'index.ts' },
-    ]
-  },
-  {
-    id: 'theme-customizer',
-    name: 'ThemeCustomizer',
-    description: 'Advanced real-time theme engine for controlling HSL colors and typography tokens.',
-    category: 'AI & Tools',
-    icon: Palette,
-    difficulty: 'Advanced',
-    modularStructure: [
-      { name: 'ThemeCustomizer.tsx', type: 'file', path: 'ThemeCustomizer.tsx' },
-      { name: 'components/', type: 'directory', path: 'components/' },
-      { name: 'index.ts', type: 'file', path: 'index.ts' },
-    ]
-  },
-  {
-    id: 'auth-login',
-    name: 'AuthLogin',
-    description: 'Authentication layout for email/password with optional social sign-in entrypoint.',
-    category: 'Layout',
-    icon: User,
-    difficulty: 'Modular',
-    modularStructure: [
-      { name: 'AuthLogin.tsx', type: 'file', path: 'AuthLogin/AuthLogin.tsx' },
-      { name: 'index.ts', type: 'file', path: 'AuthLogin/index.ts' },
     ]
   },
   {
@@ -158,5 +239,51 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'PeerAudioPlayer.tsx', type: 'file', path: 'VoiceComms/PeerAudioPlayer.tsx' },
       { name: 'lib/hooks/useVoiceComms.ts', type: 'file', path: 'lib/hooks/useVoiceComms.ts' },
     ]
-  }
+  },
+  {
+    id: 'theme-customizer',
+    name: 'ThemeCustomizer',
+    description: 'Real-time theme engine for controlling HSL colors, typography, and custom theme generation.',
+    category: 'AI & Tools',
+    icon: Palette,
+    difficulty: 'Advanced',
+    modularStructure: [
+      { name: 'ThemeCustomizer.tsx', type: 'file', path: 'ThemeCustomizer.tsx' },
+      { name: 'useThemeEngine.ts', type: 'file', path: 'useThemeEngine.ts' },
+      { name: 'typography/', type: 'directory', path: 'typography/' },
+      { name: 'colors/', type: 'directory', path: 'colors/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+
+  // ─── SEARCH & DATA ────────────────────────────────────────────────────────────
+  {
+    id: 'search-bar',
+    name: 'SearchBar',
+    description: 'Fuzzy search system with real-time results dropdown and keyboard navigation.',
+    category: 'Search & Data',
+    icon: Search,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'SearchBar.tsx', type: 'file', path: 'SearchBar.tsx' },
+      { name: 'hooks/useSearch.ts', type: 'file', path: 'hooks/useSearch.ts' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+
+  // ─── PAYMENT ─────────────────────────────────────────────────────────────────
+  {
+    id: 'razorpay-button',
+    name: 'RazorpayButton',
+    description: 'One-click Razorpay payment button with server-side order creation and signature verification.',
+    category: 'Payment',
+    icon: CreditCard,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'RazorpayButton.tsx', type: 'file', path: 'RazorpayButton.tsx' },
+      { name: 'hooks/useRazorpay.ts', type: 'file', path: 'hooks/useRazorpay.ts' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
 ];

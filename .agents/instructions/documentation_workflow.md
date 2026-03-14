@@ -4,27 +4,42 @@ This project is a component template library. Any new component or major update 
 
 ## Mandatory Steps for New Components
 
-Whenever you create a new component (or rename an existing one), you MUST perform these three steps:
+Whenever you create a new component (or rename an existing one), you MUST perform these steps:
 
-### 1. Register in COMPONENT_REGISTRY
-Add a metadata entry for the component in `lib/registry.ts`.
-- **id**: A unique slug (e.g., `search-bar`).
-- **name**: Human-readable name (e.g., `SearchBar`).
-- **description**: A concise, premium-sounding description of what the component does.
-- **difficulty**: `Simple`, `Modular`, or `Advanced`.
-- **modularStructure**: List the key files and directories that make up the component. This is used by the `ModularView` to show the component's architecture.
+### 1. Register in COMPONENT_REGISTRY (`lib/registry.ts`)
+Add a metadata entry:
+- **id**: A unique kebab-case slug (e.g., `search-bar`)
+- **name**: Human-readable name (e.g., `SearchBar`)
+- **description**: A concise, premium-sounding one-liner
+- **category**: Must be one of: `Base UI` | `Layout` | `Auth` | `AI & Tools` | `Search & Data` | `Payment`
+- **difficulty**: `Simple` | `Modular` | `Advanced`
+- **modularStructure**: List the key files and directories
 
-### 2. Add to ComponentPreview
-Register the component in `app/docs/ComponentPreview.tsx`.
-- Add a `dynamic` import for the component.
-- Add a case in the `switch (id)` block to render a working demonstration.
-- **Tip**: Wrap the component in a container that provides appropriate spacing and constraints (e.g., `<div className="max-w-md mx-auto">`).
+### 2. Add to ComponentPreview (`app/docs/ComponentPreview.tsx`)
+- Add a `dynamic()` import for the component (always `{ ssr: false }`)
+- Add a `case` in the `switch (id)` block with a working, realistic demo
+- Wrap the component in a sensible container with `max-w-*` and `mx-auto`
 
-### 3. Verify in UI
-Ensure the component is exported from `packages/ui/src/index.ts`.
+### 3. Update Sidebar if adding a NEW category (`app/docs/Sidebar.tsx`)
+- The `CATEGORIES` array in `Sidebar.tsx` controls what appears in the sidebar nav
+- Add the new category name to the array in a logical position
+
+### 4. Verify export from index (`packages/ui/src/index.ts`)
+Ensure the component is re-exported from the root barrel file.
+
+## Current Component Catalog (20 components)
+
+| Category | Components |
+|---|---|
+| Base UI | Button, Card, Input, CodeSnippet, WipeToggler, PageTransition |
+| Layout | Navbar, Footer |
+| Auth | AuthLogin, AuthRegister |
+| AI & Tools | AIChat, AIDemo, AgentVoiceControl, PDFProcessor, TeamChat, VoiceComms, ThemeCustomizer |
+| Search & Data | SearchBar |
+| Payment | RazorpayButton |
 
 ## Why This Matters
 The `app/docs` route dynamically generates pages for components based on the registry. If you don't update the registry, the component essentially doesn't exist for the end-user browsing the library.
 
 > [!IMPORTANT]
-> If a component is modularized, ensure you mention the hook usage in the component description or documentation so users know how to interact with its state.
+> Always run the dev server after adding a component to verify the preview renders correctly before committing.

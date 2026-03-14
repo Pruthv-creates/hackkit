@@ -49,6 +49,9 @@
     --font-serif: var(--font-lora);
     --font-mono-fixed: var(--font-geist-mono);
 
+    /* Default action font size (overridden by action size slider) */
+    --fs-action: 0.875rem;
+
     /* Semantic Font Sizes */
     --fs-h1: 6rem;
     --fs-h2: 3rem;
@@ -265,6 +268,8 @@ h1, h2, h3, h4, h5, h6 {
 
 p {
     font-family: var(--font-body), sans-serif;
+    font-weight: var(--fw-body);
+    font-size: var(--fs-base);
     line-height: var(--lh-body);
     color: var(--muted-foreground);
     text-wrap: pretty;
@@ -272,6 +277,8 @@ p {
 
 button, input, select, textarea {
     font-family: var(--font-action), sans-serif;
+    font-size: var(--fs-action);
+    font-weight: var(--fw-action);
 }
 
 b, strong {
@@ -283,6 +290,8 @@ body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-body), var(--font-sans), sans-serif;
+    font-weight: var(--fw-body);
+    font-size: var(--fs-base);
     min-height: 100vh;
     position: relative;
 }

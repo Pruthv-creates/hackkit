@@ -37,12 +37,12 @@ export function ThemeCustomizer() {
     deleteCustomTheme,
     activeVar,
     setActiveVar,
-    headingFont,
-    bodyFont,
-    actionFont,
-    handleHeadingFontChange,
-    handleBodyFontChange,
-    handleActionFontChange
+    headingFont, bodyFont, actionFont,
+    handleHeadingFontChange, handleBodyFontChange, handleActionFontChange,
+    headingWeight, bodyWeight, actionWeight,
+    handleHeadingWeightChange, handleBodyWeightChange, handleActionWeightChange,
+    headingSize, bodySize, actionSize,
+    handleHeadingSizeChange, handleBodySizeChange, handleActionSizeChange,
   } = useThemeEngine();
 
   // Click outside to close implementation
@@ -148,6 +148,18 @@ export function ThemeCustomizer() {
                       handleHeadingFontChange={handleHeadingFontChange}
                       handleBodyFontChange={handleBodyFontChange}
                       handleActionFontChange={handleActionFontChange}
+                      headingWeight={headingWeight}
+                      bodyWeight={bodyWeight}
+                      actionWeight={actionWeight}
+                      onHeadingWeightChange={handleHeadingWeightChange}
+                      onBodyWeightChange={handleBodyWeightChange}
+                      onActionWeightChange={handleActionWeightChange}
+                      headingSize={headingSize}
+                      bodySize={bodySize}
+                      actionSize={actionSize}
+                      onHeadingSizeChange={handleHeadingSizeChange}
+                      onBodySizeChange={handleBodySizeChange}
+                      onActionSizeChange={handleActionSizeChange}
                     />
                   </motion.div>
                 )}

@@ -19,6 +19,14 @@ export function useThemeEngine() {
   const [headingFont, setHeadingFont] = useState<string>('jakarta');
   const [bodyFont, setBodyFont] = useState<string>('jakarta');
   const [actionFont, setActionFont] = useState<string>('jakarta');
+  // Per-role weight (font-weight value: 100-900)
+  const [headingWeight, setHeadingWeight] = useState<number>(700);
+  const [bodyWeight, setBodyWeight] = useState<number>(400);
+  const [actionWeight, setActionWeight] = useState<number>(600);
+  // Per-role size scale (% of baseline: 70-140)
+  const [headingSize, setHeadingSize] = useState<number>(100);
+  const [bodySize, setBodySize] = useState<number>(100);
+  const [actionSize, setActionSize] = useState<number>(100);
 
   const currentMode = (resolvedTheme === 'dark' ? 'dark' : 'light') as 'light' | 'dark';
   const allThemes = [...APP_THEMES, ...customThemes];
@@ -99,6 +107,27 @@ export function useThemeEngine() {
     if (actionPreset)  root.style.setProperty('--font-action',  actionPreset.familyAction ?? actionPreset.family);
   }, [headingFont, bodyFont, actionFont, mounted]);
 
+  // Reactive: apply per-role weight
+  useEffect(() => {
+    if (!mounted) return;
+    const root = document.documentElement;
+    root.style.setProperty('--fw-heading', String(headingWeight));
+    root.style.setProperty('--fw-body',    String(bodyWeight));
+    root.style.setProperty('--fw-action',  String(actionWeight));
+  }, [headingWeight, bodyWeight, actionWeight, mounted]);
+
+  // Reactive: apply per-role size
+  // Heading baseline = 6rem (h1), Body baseline = 1rem, Action baseline = 0.875rem
+  useEffect(() => {
+    if (!mounted) return;
+    const root = document.documentElement;
+    root.style.setProperty('--fs-h1',     `${(headingSize / 100) * 6}rem`);
+    root.style.setProperty('--fs-h2',     `${(headingSize / 100) * 3}rem`);
+    root.style.setProperty('--fs-h3',     `${(headingSize / 100) * 1.5}rem`);
+    root.style.setProperty('--fs-base',   `${(bodySize    / 100) * 1}rem`);
+    root.style.setProperty('--fs-action', `${(actionSize  / 100) * 0.875}rem`);
+  }, [headingSize, bodySize, actionSize, mounted]);
+
   useEffect(() => {
     setMounted(true);
     const savedColor = localStorage.getItem('pref-primary-color');
@@ -109,20 +138,29 @@ export function useThemeEngine() {
     const savedBodyFont = localStorage.getItem('pref-font-body');
     const savedActionFont = localStorage.getItem('pref-font-action');
     
+    const savedHeadingWeight = localStorage.getItem('pref-fw-heading');
+    const savedBodyWeight    = localStorage.getItem('pref-fw-body');
+    const savedActionWeight  = localStorage.getItem('pref-fw-action');
+    const savedHeadingSize   = localStorage.getItem('pref-fs-heading');
+    const savedBodySize      = localStorage.getItem('pref-fs-body');
+    const savedActionSize    = localStorage.getItem('pref-fs-action');
+
     if (savedColor) {
       setActiveColor(savedColor);
       document.documentElement.style.setProperty('--primary', savedColor);
     }
-    
     if (savedTheme) setActiveTheme(savedTheme);
     if (savedFont) setActiveFont(savedFont);
     if (savedHeadingFont) setHeadingFont(savedHeadingFont);
-    if (savedBodyFont) setBodyFont(savedBodyFont);
-    if (savedActionFont) setActionFont(savedActionFont);
-
-    if (savedCustomThemes) {
-      setCustomThemes(JSON.parse(savedCustomThemes));
-    }
+    if (savedBodyFont)    setBodyFont(savedBodyFont);
+    if (savedActionFont)  setActionFont(savedActionFont);
+    if (savedHeadingWeight) setHeadingWeight(Number(savedHeadingWeight));
+    if (savedBodyWeight)    setBodyWeight(Number(savedBodyWeight));
+    if (savedActionWeight)  setActionWeight(Number(savedActionWeight));
+    if (savedHeadingSize)   setHeadingSize(Number(savedHeadingSize));
+    if (savedBodySize)      setBodySize(Number(savedBodySize));
+    if (savedActionSize)    setActionSize(Number(savedActionSize));
+    if (savedCustomThemes) setCustomThemes(JSON.parse(savedCustomThemes));
   }, []);
 
   const handleThemeChange = (id: string) => {
@@ -151,35 +189,69 @@ export function useThemeEngine() {
   const handleFontChange = (id: string) => {
     const preset = FONTS.find(f => f.id === id);
     if (!preset) return;
-
     setActiveFont(id);
     localStorage.setItem('pref-app-font', id);
-    toast.info(`Typography: ${preset.name}`);
+  };
+
+  /** Inject a Google Fonts <link> tag on first use */
+  const loadGoogleFont = (googleFont: string) => {
+    const id = `gfont-${googleFont}`;
+    if (document.getElementById(id)) return;
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${googleFont}:wght@300;400;500;600;700;800&display=swap`;
+    document.head.appendChild(link);
   };
 
   const handleHeadingFontChange = (id: string) => {
     const preset = FONTS.find(f => f.id === id);
+    if (preset?.googleFont) loadGoogleFont(preset.googleFont);
     setHeadingFont(id);
     localStorage.setItem('pref-font-heading', id);
+    // Sync weight from preset default
+    if (preset?.config.fw?.heading) {
+      const w = parseInt(preset.config.fw.heading);
+      setHeadingWeight(w);
+      localStorage.setItem('pref-fw-heading', String(w));
+    }
     toast.success(`Headings → ${preset?.label ?? id}`);
-    // heading choice also drives global scale/weights
     setActiveFont(id);
     localStorage.setItem('pref-app-font', id);
   };
 
   const handleBodyFontChange = (id: string) => {
     const preset = FONTS.find(f => f.id === id);
+    if (preset?.googleFont) loadGoogleFont(preset.googleFont);
     setBodyFont(id);
     localStorage.setItem('pref-font-body', id);
+    if (preset?.config.fw?.body) {
+      const w = parseInt(preset.config.fw.body);
+      setBodyWeight(w);
+      localStorage.setItem('pref-fw-body', String(w));
+    }
     toast.success(`Body → ${preset?.label ?? id}`);
   };
 
   const handleActionFontChange = (id: string) => {
     const preset = FONTS.find(f => f.id === id);
+    if (preset?.googleFont) loadGoogleFont(preset.googleFont);
     setActionFont(id);
     localStorage.setItem('pref-font-action', id);
+    if (preset?.config.fw?.action) {
+      const w = parseInt(preset.config.fw.action);
+      setActionWeight(w);
+      localStorage.setItem('pref-fw-action', String(w));
+    }
     toast.success(`UI & Actions → ${preset?.label ?? id}`);
   };
+
+  const handleHeadingWeightChange = (w: number) => { setHeadingWeight(w); localStorage.setItem('pref-fw-heading', String(w)); };
+  const handleBodyWeightChange    = (w: number) => { setBodyWeight(w);    localStorage.setItem('pref-fw-body',    String(w)); };
+  const handleActionWeightChange  = (w: number) => { setActionWeight(w);  localStorage.setItem('pref-fw-action',  String(w)); };
+  const handleHeadingSizeChange   = (s: number) => { setHeadingSize(s);   localStorage.setItem('pref-fs-heading', String(s)); };
+  const handleBodySizeChange      = (s: number) => { setBodySize(s);      localStorage.setItem('pref-fs-body',    String(s)); };
+  const handleActionSizeChange    = (s: number) => { setActionSize(s);    localStorage.setItem('pref-fs-action',  String(s)); };
 
   const handleCoolorsMode = () => {
     setIsPartyMode(false);
@@ -245,32 +317,18 @@ export function useThemeEngine() {
   };
 
   return {
-    theme,
-    setTheme,
-    resolvedTheme,
-    mounted,
-    activeColor,
-    activeTheme,
-    isPartyMode,
-    setIsPartyMode,
-    currentMode,
-    allThemes,
-    handleThemeChange,
-    handleColorChange,
-    handleRandomColor,
-    handleCoolorsMode,
-    saveCustomTheme,
-    deleteCustomTheme,
-    tempGeneratedTheme,
-    activeVar,
-    setActiveVar,
-    activeFont,
-    handleFontChange,
-    headingFont,
-    bodyFont,
-    actionFont,
-    handleHeadingFontChange,
-    handleBodyFontChange,
-    handleActionFontChange
+    theme, setTheme, resolvedTheme, mounted,
+    activeColor, activeTheme, isPartyMode, setIsPartyMode,
+    currentMode, allThemes,
+    handleThemeChange, handleColorChange, handleRandomColor,
+    handleCoolorsMode, saveCustomTheme, deleteCustomTheme,
+    tempGeneratedTheme, activeVar, setActiveVar,
+    activeFont, handleFontChange,
+    headingFont, bodyFont, actionFont,
+    handleHeadingFontChange, handleBodyFontChange, handleActionFontChange,
+    headingWeight, bodyWeight, actionWeight,
+    handleHeadingWeightChange, handleBodyWeightChange, handleActionWeightChange,
+    headingSize, bodySize, actionSize,
+    handleHeadingSizeChange, handleBodySizeChange, handleActionSizeChange,
   };
 }

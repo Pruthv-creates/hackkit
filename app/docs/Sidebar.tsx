@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { COMPONENT_REGISTRY, ComponentCategory } from '@/lib/registry';
 import { motion } from 'framer-motion';
 
-const CATEGORIES: ComponentCategory[] = ['Layout', 'AI & Tools', 'Search & Data', 'Base UI'];
+const CATEGORIES: ComponentCategory[] = ['Base UI', 'Layout', 'Auth', 'AI & Tools', 'Search & Data', 'Payment'];
 
 export const LibrarySidebar: React.FC = () => {
   const pathname = usePathname();

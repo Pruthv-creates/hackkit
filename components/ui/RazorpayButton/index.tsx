@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRazorpay } from '@/hooks/useRazorpay';
-import { Button } from './Button';
+import { Button } from '../Button';
 import { api } from '@/lib/api/fetcher';
 
 interface RazorpayButtonProps {

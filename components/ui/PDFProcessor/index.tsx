@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/Button';
-import { Card } from './Card';
+import { Card } from '../Card';
 import { FileText } from 'lucide-react';
 import { usePDFProcessor } from './hooks/usePDFProcessor';
 import { FileUpload } from './FileUpload';

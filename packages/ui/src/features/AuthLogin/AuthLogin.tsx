@@ -18,6 +18,8 @@ export interface AuthLoginProps {
   onEmailPasswordSubmit?: (values: AuthLoginValues) => Promise<void> | void;
   onGoogleSignIn?: () => Promise<void> | void;
   className?: string;
+  showRegisterLink?: boolean;
+  onRegisterClick?: () => void;
 }
 
 export const AuthLogin: React.FC<AuthLoginProps> = ({
@@ -27,6 +29,8 @@ export const AuthLogin: React.FC<AuthLoginProps> = ({
   onEmailPasswordSubmit,
   onGoogleSignIn,
   className,
+  showRegisterLink = true,
+  onRegisterClick,
 }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -114,6 +118,19 @@ export const AuthLogin: React.FC<AuthLoginProps> = ({
                 Continue with Google
               </Button>
             </>
+          )}
+
+          {showRegisterLink && onRegisterClick && (
+            <div className="text-center text-xs text-muted-foreground">
+              Don&apos;t have an account?{' '}
+              <button
+                type="button"
+                onClick={onRegisterClick}
+                className="text-primary hover:underline font-bold"
+              >
+                Register
+              </button>
+            </div>
           )}
         </div>
       </Card>

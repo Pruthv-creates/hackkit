@@ -4,6 +4,7 @@
 export * from './components/Button';
 export * from './components/Card';
 export * from './components/Input';
+export * from './components/CodeSnippet';
 export * from './components/WipeToggler';
 export * from './components/PageTransition';
 

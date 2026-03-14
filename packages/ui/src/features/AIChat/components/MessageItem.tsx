@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Bot, User, Copy, Check, Volume2, Download, 
-  Wand2, FileText, FileDown, Paperclip 
+import {
+  Bot, User, Copy, Check, Volume2, Download,
+  Wand2, FileText, FileDown, Paperclip,
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Button } from '@/components/ui/Button';
+import { Button, CodeSnippet } from '@/ui';
 import { Message } from './types';
 import { toast } from 'sonner';
-import { saveAs } from "file-saver";
+import { saveAs } from 'file-saver';
 
 interface MessageItemProps {
   message: Message;
@@ -74,24 +72,32 @@ export const MessageItem: React.FC<MessageItemProps> = ({
               message.role === 'user' ? 'bg-primary/10 border border-primary/20 rounded-tr-none' : 'bg-muted/50 border border-border rounded-tl-none'
             }`}>
               <div className="prose prose-xs dark:prose-invert max-w-none wrap-break-word">
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-                  code({node, inline, className, children, ...props}: any) {
-                    const match = /language-(\w+)/.exec(className || '')
-                    return !inline && match ? (
-                      <SyntaxHighlighter 
-                        {...props} 
-                        style={vscDarkPlus} 
-                        language={match[1]} 
-                        PreTag="div" 
-                        className="rounded-lg bg-code-bg/80! p-3! m-0! border border-code-border text-2xs"
-                      >
-                        {String(children).replace(/\n$/, '')}
-                      </SyntaxHighlighter>
-                    ) : (
-                      <code className={`${className} bg-primary/20 px-1 rounded text-primary font-mono`} {...props}>{children}</code>
-                    )
-                  }
-                }}>
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    code({ inline, className, children, ...props }: any) {
+                      const match = /language-(\w+)/.exec(className || '');
+                      const code = String(children ?? '');
+                      if (!inline && match) {
+                        return (
+                          <CodeSnippet
+                            {...props}
+                            code={code}
+                            language={match[1]}
+                          />
+                        );
+                      }
+                      return (
+                        <CodeSnippet
+                          {...props}
+                          code={code}
+                          inline
+                          className={className}
+                        />
+                      );
+                    },
+                  }}
+                >
                   {message.content}
                 </ReactMarkdown>
               </div>

@@ -234,10 +234,18 @@ export const AIChat: React.FC = () => {
       const formData = new FormData();
       formData.append('file', file);
       const response = await fetch('/api/pdf', { method: 'POST', body: formData });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || "Failed to parse");
-      setFileContext(data.text);
-      toast.success(`${file.name} context linked!`);
+      
+      const contentType = response.headers.get("content-type");
+      if (contentType && contentType.indexOf("application/json") !== -1) {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Failed to parse");
+        setFileContext(data.text);
+        toast.success(`${file.name} context linked!`);
+      } else {
+        const text = await response.text();
+        console.error("Server returned non-JSON response:", text.substring(0, 100));
+        throw new Error(`Server error (${response.status}). Please check console.`);
+      }
     } catch (error: any) {
       toast.error(error.message);
       setFileName(null);

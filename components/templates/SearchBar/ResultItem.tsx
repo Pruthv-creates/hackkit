@@ -1,5 +1,5 @@
 import React from 'react';
-import { Item } from './hooks/useSearch';
+import { Item } from './hooks/useSearchBar';
 
 interface ResultItemProps {
   item: Item;
@@ -15,7 +15,7 @@ export const ResultItem: React.FC<ResultItemProps> = ({ item, onClick }) => {
       <div className="flex gap-3">
         {/* Thumbnail */}
         <div className="shrink-0 w-16 h-16 rounded-md overflow-hidden bg-secondary">
-          {item.images.length > 0 ? (
+          {item.images && item.images.length > 0 ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={item.images[0]}

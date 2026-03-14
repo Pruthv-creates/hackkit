@@ -14,3 +14,4 @@ To ensure consistency, high-quality aesthetics, and maintainability across the a
 ## Directory Index
 - [styling_and_themes.md](./styling_and_themes.md): Rules for CSS, colors, and the theme engine.
 - [component_structure.md](./component_structure.md): Best practices for React components.
+- [documentation_workflow.md](./documentation_workflow.md): Mandatory steps to register components in the library.

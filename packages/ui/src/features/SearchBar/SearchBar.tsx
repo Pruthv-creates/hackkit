@@ -5,17 +5,17 @@ import { useSearch, Item } from './hooks/useSearch';
 import { SearchInput } from './components/SearchInput';
 import { ResultsDropdown } from './components/ResultsDropdown';
 
-interface SearchAutocompleteProps {
+interface SearchBarProps {
   onItemSelect?: (item: Item) => void;
   placeholder?: string;
   maxResults?: number;
 }
 
-export function SearchAutocomplete({
+export function SearchBar({
   onItemSelect,
   placeholder = 'Search for items...',
   maxResults = 6,
-}: SearchAutocompleteProps) {
+}: SearchBarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const {
     query,

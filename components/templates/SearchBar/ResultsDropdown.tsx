@@ -1,7 +1,7 @@
 import React from 'react';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { ResultItem } from './ResultItem';
-import { Item } from './hooks/useSearch';
+import { Item } from './hooks/useSearchBar';
 
 interface ResultsDropdownProps {
   loading: boolean;

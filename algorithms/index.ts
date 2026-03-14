@@ -64,3 +64,46 @@ export const sortBy = <T>(array: T[], key: keyof T, order: 'asc' | 'desc' = 'asc
     return 0;
   });
 };
+
+/**
+ * Fuzzy search algorithm that returns a score representing how well a target matches a query.
+ */
+export const fuzzySearch = (query: string, target: string): number => {
+  const q = query.toLowerCase();
+  const t = target.toLowerCase();
+  
+  if (q === t) return 100;
+  if (t.includes(q)) return 80 + (q.length / t.length) * 20;
+  
+  let score = 0;
+  let lastIndex = -1;
+  let consecutiveMatches = 0;
+  
+  for (let i = 0; i < q.length; i++) {
+    const char = q[i];
+    const index = t.indexOf(char, lastIndex + 1);
+    
+    if (index === -1) return 0; // Not a fuzzy match
+    
+    // Penalize distance
+    const distance = index - lastIndex - 1;
+    score -= distance;
+    
+    // Reward consecutive matches
+    if (distance === 0) {
+      consecutiveMatches++;
+      score += consecutiveMatches * 2;
+    } else {
+      consecutiveMatches = 0;
+    }
+    
+    // Reward matching at start of words
+    if (index === 0 || t[index - 1] === ' ') {
+      score += 10;
+    }
+    
+    lastIndex = index;
+  }
+  
+  return Math.max(1, score + q.length * 5);
+};

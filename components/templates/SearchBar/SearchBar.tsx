@@ -1,21 +1,21 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useSearch, Item } from './hooks/useSearch';
+import { useSearch, Item } from './hooks/useSearchBar';
 import { SearchInput } from './SearchInput';
 import { ResultsDropdown } from './ResultsDropdown';
 
-interface SearchAutocompleteProps {
+interface SearchBarProps {
   onItemSelect?: (item: Item) => void;
   placeholder?: string;
   maxResults?: number;
 }
 
-export default function SearchAutocomplete({
+export default function SearchBar({
   onItemSelect,
   placeholder = 'Search for items...',
   maxResults = 6,
-}: SearchAutocompleteProps) {
+}: SearchBarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const {
     query,

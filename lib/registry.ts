@@ -95,14 +95,14 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     ]
   },
   {
-    id: 'search-autocomplete',
-    name: 'SearchAutocomplete',
-    description: 'Debounced search system with real-time results dropdown and keyboard navigation.',
+    id: 'search-bar',
+    name: 'SearchBar',
+    description: 'Fuzzy search system with real-time results dropdown and keyboard navigation.',
     category: 'Search & Data',
     icon: Search,
     difficulty: 'Modular',
     modularStructure: [
-      { name: 'SearchAutocomplete.tsx', type: 'file', path: 'SearchAutocomplete.tsx' },
+      { name: 'SearchBar.tsx', type: 'file', path: 'SearchBar.tsx' },
       { name: 'hooks/useSearch.ts', type: 'file', path: 'hooks/useSearch.ts' },
       { name: 'components/', type: 'directory', path: 'components/' },
       { name: 'index.ts', type: 'file', path: 'index.ts' },

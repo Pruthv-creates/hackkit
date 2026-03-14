@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeEngine } from './useThemeEngine';
 import { ColorPanel } from './colors/ColorPanel';
@@ -17,6 +17,7 @@ export function ThemeCustomizer() {
   const [newThemeName, setNewThemeName] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<'colors' | 'typography'>('colors');
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const {
     theme,
@@ -46,6 +47,24 @@ export function ThemeCustomizer() {
     handleActionFontChange
   } = useThemeEngine();
 
+  // Click outside to close implementation
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (isOpen && containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+
+    // Add listener when the panel is open
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
   // Handle local theme transitions and saving
   const toggleTheme = (newTheme: string) => {
     if (typeof document !== 'undefined' && 'startViewTransition' in document) {
@@ -65,7 +84,7 @@ export function ThemeCustomizer() {
   if (!mounted) return null;
 
   return (
-    <div className="fixed top-24 right-6 z-50">
+    <div ref={containerRef} className="fixed top-19 right-3 z-50">
       <AnimatePresence mode="wait">
         {isOpen ? (
           <motion.div

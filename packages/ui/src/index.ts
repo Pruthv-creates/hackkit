@@ -19,7 +19,7 @@ export * from './features/ThemeCustomizer';
 export * from './features/RazorpayButton';
 export * from './features/Navbar';
 export * from './features/Footer';
-export * from './features/SearchAutocomplete';
+export * from './features/SearchBar';
 export * from './features/AuthLogin';
 export * from './features/AuthRegister';
 

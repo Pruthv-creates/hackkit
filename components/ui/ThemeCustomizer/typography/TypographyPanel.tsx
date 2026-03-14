@@ -26,13 +26,6 @@ export function TypographyPanel({
         activeFont={activeFont} 
         handleFontChange={handleFontChange} 
       />
-      
-      <div className="space-y-3">
-         <p className="text-2xs font-heading uppercase tracking-action text-muted-foreground">Scale & Weight</p>
-         <div className="p-3 rounded-lg bg-accent/30 border border-dashed border-border text-[10px] text-muted-foreground text-center italic">
-            Adaptive scales are automatically applied based on the selected font preset.
-         </div>
-      </div>
     </div>
   );
 }

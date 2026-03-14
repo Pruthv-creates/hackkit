@@ -25,11 +25,11 @@ export const LibrarySidebar: React.FC = () => {
               </h3>
               <div className="space-y-1">
                 {components.map((comp) => {
-                  const isActive = pathname === `/library/${comp.id}`;
+                  const isActive = pathname === `/docs/${comp.id}`;
                   return (
                     <Link
                       key={comp.id}
-                      href={`/library/${comp.id}`}
+                      href={`/docs/${comp.id}`}
                       className={`group flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-all duration-300 relative ${
                         isActive 
                           ? 'text-primary font-bold bg-primary/5' 

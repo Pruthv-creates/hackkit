@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono, Inter, Outfit, Lora, Space_Mono } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeManager } from "@/components/providers/ThemeManager";
-import { ThemeCustomizer } from "@/components/ui/ThemeCustomizer";
-import Navbar from "@/components/layouts/Navbar";
-import Footer from "@/components/layouts/Footer";
+import { Navbar, Footer, ThemeCustomizer } from "@/ui";
 
 import { Toaster } from "sonner";
 
@@ -53,7 +51,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${jakarta.variable} ${inter.variable} ${outfit.variable} ${lora.variable} ${spaceMono.variable} ${geistMono.variable} antialiased`}>
         <ThemeManager>
-          <Navbar brandName="HACKATHON-KIT" />
+          <Navbar 
+            brandName="HACKATHON-KIT" 
+            links={[
+              { label: 'Showcase', href: '/' },
+              { label: 'Modular Library', href: '/docs' },
+              { label: 'Documentation', href: '/docs' },
+            ]}
+          />
           {children}
           <Footer 
             brandName="HACKATHON-KIT" 

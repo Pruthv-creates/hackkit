@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { RazorpayButton } from "@/components/ui/RazorpayButton";
-import { AIChat } from "@/components/ui/AIChat";
+import { Button, Card, RazorpayButton, AIChat } from "@/ui";
 import { X } from "lucide-react";
 
 export default function Home() {
@@ -23,8 +20,12 @@ export default function Home() {
             A premium collection of components to help you build and scale your next big idea in record time.
           </p>
           <div className="flex gap-4">
-            <Button size="lg" className="rounded-full px-8">Get Started</Button>
-            <Button variant="outline" size="lg" className="rounded-full px-8">View Docs</Button>
+            <Button size="lg" className="rounded-full px-8" onClick={() => window.location.href='/docs'}>
+              Explore Library
+            </Button>
+            <Button variant="outline" size="lg" className="rounded-full px-8" onClick={() => window.location.href='/docs/ai-chat'}>
+              View AI Chat
+            </Button>
           </div>
         </div>
 

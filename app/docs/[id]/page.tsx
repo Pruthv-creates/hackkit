@@ -6,7 +6,7 @@ import { COMPONENT_REGISTRY } from '@/lib/registry';
 import { ModularView } from '../ModularView';
 import { ComponentPreview } from '../ComponentPreview';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Code2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Code2, Bot } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ComponentPage() {
@@ -18,7 +18,7 @@ export default function ComponentPage() {
     return (
       <div className="flex flex-col items-center justify-center h-full space-y-4">
         <h1 className="text-h2 font-heading">Component not found</h1>
-        <Link href="/library" className="text-primary hover:underline">Return to Library</Link>
+        <Link href="/docs" className="text-primary hover:underline">Return to Library</Link>
       </div>
     );
   }
@@ -33,7 +33,7 @@ export default function ComponentPage() {
       {/* Header */}
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-          <Link href="/library" className="hover:text-primary transition-colors">Library</Link>
+          <Link href="/docs" className="hover:text-primary transition-colors">Library</Link>
           <span>/</span>
           <span className="text-foreground font-medium">{component.name}</span>
         </div>
@@ -109,6 +109,3 @@ export default function ComponentPage() {
     </motion.div>
   );
 }
-
-// Sub-component for Bot icon if needed (import from Lucide instead)
-import { Bot as BotIcon } from 'lucide-react';

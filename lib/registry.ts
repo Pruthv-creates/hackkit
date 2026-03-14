@@ -25,6 +25,47 @@ export interface ComponentMetadata {
 }
 
 export const COMPONENT_REGISTRY: ComponentMetadata[] = [
+  // --- BASE UI ---
+  {
+    id: 'button',
+    name: 'Button',
+    description: 'Animated primitive with multiple variants, sizes, and loading states.',
+    category: 'Base UI',
+    icon: MousePointer2,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'Button.tsx', type: 'file', path: 'Button.tsx' },
+      { name: 'Button.types.ts', type: 'file', path: 'Button.types.ts' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'card',
+    name: 'Card',
+    description: 'Structural container for grouping related content and actions.',
+    category: 'Base UI',
+    icon: Layout,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'Card.tsx', type: 'file', path: 'Card.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'input',
+    name: 'Input',
+    description: 'Form primitive with label support, error states, and focus animations.',
+    category: 'Base UI',
+    icon: Type,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'Input.tsx', type: 'file', path: 'Input.tsx' },
+      { name: 'Input.types.ts', type: 'file', path: 'Input.types.ts' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+
+  // --- FEATURES & AGENTS ---
   {
     id: 'ai-chat',
     name: 'AIChat',
@@ -33,11 +74,10 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     icon: MessageSquare,
     difficulty: 'Advanced',
     modularStructure: [
+      { name: 'AIChat.tsx', type: 'file', path: 'AIChat.tsx' },
       { name: 'hooks/useAIChat.ts', type: 'file', path: 'hooks/useAIChat.ts' },
-      { name: 'MessageList.tsx', type: 'file', path: 'MessageList.tsx' },
-      { name: 'MessageItem.tsx', type: 'file', path: 'MessageItem.tsx' },
-      { name: 'ChatInput.tsx', type: 'file', path: 'ChatInput.tsx' },
-      { name: 'index.tsx', type: 'file', path: 'index.tsx' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
   {
@@ -48,24 +88,10 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     icon: FileText,
     difficulty: 'Modular',
     modularStructure: [
+      { name: 'PDFProcessor.tsx', type: 'file', path: 'PDFProcessor.tsx' },
       { name: 'hooks/usePDFProcessor.ts', type: 'file', path: 'hooks/usePDFProcessor.ts' },
-      { name: 'FileUpload.tsx', type: 'file', path: 'FileUpload.tsx' },
-      { name: 'QueryInput.tsx', type: 'file', path: 'QueryInput.tsx' },
-      { name: 'index.tsx', type: 'file', path: 'index.tsx' },
-    ]
-  },
-  {
-    id: 'navbar',
-    name: 'Navbar',
-    description: 'Modular enterprise-level navigation with search, user profiles, and mobile support.',
-    category: 'Layout',
-    icon: Layout,
-    difficulty: 'Modular',
-    modularStructure: [
-      { name: 'hooks/useNavbar.ts', type: 'file', path: 'hooks/useNavbar.ts' },
-      { name: 'components/NavLogo.tsx', type: 'file', path: 'components/NavLogo.tsx' },
-      { name: 'components/UserProfile.tsx', type: 'file', path: 'components/UserProfile.tsx' },
-      { name: 'index.tsx', type: 'file', path: 'index.tsx' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
   {
@@ -76,10 +102,10 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     icon: Search,
     difficulty: 'Modular',
     modularStructure: [
+      { name: 'SearchAutocomplete.tsx', type: 'file', path: 'SearchAutocomplete.tsx' },
       { name: 'hooks/useSearch.ts', type: 'file', path: 'hooks/useSearch.ts' },
-      { name: 'SearchInput.tsx', type: 'file', path: 'SearchInput.tsx' },
-      { name: 'ResultsDropdown.tsx', type: 'file', path: 'ResultsDropdown.tsx' },
-      { name: 'index.tsx', type: 'file', path: 'index.tsx' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
   {
@@ -90,10 +116,9 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     icon: Palette,
     difficulty: 'Advanced',
     modularStructure: [
-      { name: 'useThemeEngine.ts', type: 'file', path: 'useThemeEngine.ts' },
-      { name: 'colors/', type: 'directory', path: 'colors/' },
-      { name: 'typography/', type: 'directory', path: 'typography/' },
-      { name: 'index.tsx', type: 'file', path: 'index.tsx' },
+      { name: 'ThemeCustomizer.tsx', type: 'file', path: 'ThemeCustomizer.tsx' },
+      { name: 'components/', type: 'directory', path: 'components/' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   }
 ];

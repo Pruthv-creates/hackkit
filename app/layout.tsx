@@ -4,6 +4,7 @@ import "../styles/globals.css";
 import { ThemeManager } from "@/components/providers/ThemeManager";
 import { ThemeCustomizer } from "@/components/ui/ThemeCustomizer";
 import Navbar from "@/components/layouts/Navbar";
+import Footer from "@/components/layouts/Footer";
 
 import { Toaster } from "sonner";
 
@@ -54,6 +55,28 @@ export default function RootLayout({
         <ThemeManager>
           <Navbar brandName="HACKATHON-KIT" />
           {children}
+          <Footer 
+            brandName="HACKATHON-KIT" 
+            brandDescription="The premium starter kit for elite hackathon projects."
+            sections={[
+              {
+                title: "Product",
+                links: [
+                  { label: "Features", href: "#" },
+                  { label: "Components", href: "#" },
+                  { label: "Templates", href: "#" }
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "#" },
+                  { label: "Privacy", href: "#" },
+                  { label: "Terms", href: "#" }
+                ]
+              }
+            ]}
+          />
           <Toaster position="top-right" richColors />
           <ThemeCustomizer />
         </ThemeManager>

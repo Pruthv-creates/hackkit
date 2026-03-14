@@ -56,7 +56,6 @@ export default function RootLayout({
             links={[
               { label: 'Showcase', href: '/' },
               { label: 'Modular Library', href: '/docs' },
-              { label: 'Documentation', href: '/docs' },
             ]}
           />
           {children}

@@ -22,15 +22,41 @@ Always use the following semantic variables:
 For deeper UI consistency, use these specific variables:
 
 ### Typography Scale
-- `text-h1` to `text-h3`: Hero and Section headings.
+- `text-h1` to `text-h3`: Hero and section headings.
 - `text-base`, `text-sm`, `text-xs`: Standard body text.
 - `text-2xs` (10px), `text-3xs` (9px), `text-4xs` (8px), `text-5xs` (6px): Micro-copy and metadata.
 
-### Typography Aliases
-Always use these aliases instead of specific font names to ensure dynamic updates:
-- `font-heading`: Bold, high-stature font for titles.
-- `font-body`: Readable font for paragraphs.
-- `font-action`: Clean font for buttons and interactive elements.
+### Typography Aliases & Global Font Variables
+The whole app is driven by CSS variables that are controlled by the `ThemeCustomizer`:
+
+- **Role-based font families (what you should target in components)**  
+  - `font-heading` → uses `--font-heading`  
+  - `font-body` → uses `--font-body`  
+  - `font-action` → uses `--font-action`
+
+- **Base variables on `:root` (do not hardcode against these; just know they exist)**  
+  - `--font-sans`: global fallback for body text  
+  - `--font-heading`: main heading family  
+  - `--font-body`: main body/paragraph family  
+  - `--font-action`: buttons, chips, small UI text  
+  - `--font-mono`: code/mono (driven by Geist Mono)
+
+The theme engine currently wires **6 actual font families** into those roles via Next.js fonts:
+
+- `--font-jakarta` (Plus Jakarta Sans)
+- `--font-inter` (Inter)
+- `--font-outfit` (Outfit)
+- `--font-lora` (Lora)
+- `--font-space-mono` (Space Mono)
+- `--font-geist-mono` (Geist Mono → mapped to `--font-mono`)
+
+The typography tab in the `ThemeCustomizer` lets the user independently set:
+
+- Heading font family (writes to `--font-heading`)
+- Body font family (writes to `--font-body` and `--font-sans`)
+- UI/Action font family (writes to `--font-action`)
+
+**Rule**: In components, always use `font-heading`, `font-body`, or `font-action` classes instead of hardcoding any of the above families. This guarantees the whole site responds correctly when the user changes typography.
 
 ### Specialized Components
 - `--code-bg`, `--code-border`: Specific variables for syntax highlighting and code blocks.

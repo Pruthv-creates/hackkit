@@ -12,7 +12,9 @@ export const NavLinks: React.FC<NavLinksProps> = ({ links, pathname }) => {
   return (
     <div className="hidden md:flex items-center bg-secondary rounded-full p-1 mr-4 relative">
       {links.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive =
+          pathname === link.href ||
+          (link.href !== '/' && pathname.startsWith(`${link.href}/`));
         return (
           <Link
             key={`${link.href}-${link.label}`}

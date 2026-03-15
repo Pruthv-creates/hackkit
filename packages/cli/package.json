@@ -3,8 +3,12 @@
   "version": "0.0.1",
   "description": "HackKit CLI",
   "bin": {
-    "hackkit": "src/index.ts"
+    "hackkit": "bin/cli.js"
   },
+  "files": [
+    "bin",
+    "src"
+  ],
   "dependencies": {
     "commander": "^14.0.3",
     "fs-extra": "^11.3.4",

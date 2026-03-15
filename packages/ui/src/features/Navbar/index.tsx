@@ -28,7 +28,7 @@ interface NavbarProps {
   onLinkClick?: (href: string) => void;
 }
 
-export default function Navbar({
+export function Navbar({
   logo,
   brandName = "",
   brandLogo,
@@ -108,3 +108,5 @@ export default function Navbar({
     </nav>
   );
 }
+
+export * from './hooks/useNavbar';

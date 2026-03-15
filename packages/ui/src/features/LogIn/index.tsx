@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '../../components/Card/Card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '../../components/Card';
 import { cn } from '../../utils/cn';
 import { Mail } from 'lucide-react';
 

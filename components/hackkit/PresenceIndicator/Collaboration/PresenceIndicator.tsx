@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "../../utils/cn";
+import { cn } from "@/ui/utils/cn";
 import { User } from "lucide-react";
 
 interface PresenceIndicatorProps {

@@ -14,11 +14,11 @@ import {
   Wifi,
   RefreshCw,
 } from "lucide-react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/ui/utils/cn";
 import { motion, AnimatePresence } from "framer-motion";
 import { useVoiceComms } from "@/lib/hooks/useVoiceComms";
 import { PeerAudioPlayer } from "./PeerAudioPlayer";
-import { Button } from "../../components/Button";
+import { Button } from "@/ui/components/Button";
 
 interface VoiceCommsProps {
   caseId: string;

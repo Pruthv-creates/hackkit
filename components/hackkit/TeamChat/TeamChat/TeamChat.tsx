@@ -22,11 +22,11 @@ import {
   File,
   Download
 } from 'lucide-react';
-import { Button } from '../../components/Button';
-import { Input } from '../../components/Input';
-import { Card } from '../../components/Card';
-import { cn } from '../../utils/cn';
-import { TypingIndicator } from '../Collaboration/TypingIndicator';
+import { Button } from '@/ui/components/Button';
+import { Input } from '@/ui/components/Input';
+import { Card } from '@/ui/components/Card';
+import { cn } from '@/ui/utils/cn';
+import { TypingIndicator } from '@/ui/features/Collaboration/TypingIndicator';
 
 interface Group {
   id: string;

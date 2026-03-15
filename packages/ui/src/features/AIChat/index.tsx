@@ -66,3 +66,5 @@ export const AIChat: React.FC = () => {
     </div>
   );
 };
+
+export * from './types';

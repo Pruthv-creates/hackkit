@@ -17,7 +17,7 @@ interface FooterProps {
   bottomLinks?: FooterLink[];
 }
 
-export default function Footer({
+export function Footer({
   brand,
   brandName = "",
   brandDescription = "",
@@ -54,3 +54,5 @@ export default function Footer({
     </footer>
   );
 }
+
+export * from './hooks/useFooter';

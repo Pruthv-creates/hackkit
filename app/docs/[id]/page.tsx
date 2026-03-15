@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Code2, Play, HelpCircle, BookOpen, Table2, Terminal } from 'lucide-react';
 import Link from 'next/link';
 import { getFileContent } from '../actions';
-import { CodeSnippet } from '@/ui/components/CodeSnippet/CodeSnippet';
+import { CodeSnippet } from '@/ui/components/CodeSnippet';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { toast } from 'sonner';
 import { Lock } from 'lucide-react';
@@ -186,7 +186,7 @@ export default function ComponentPage() {
         >
           <div className="flex items-center gap-2">
             <Table2 size={18} className="text-primary" />
-            <h2 className="text-lg font-heading font-black tracking-tight">Prop Usage</h2>
+            <h2 className="text-lg font-heading tracking-tight">Prop Usage</h2>
           </div>
 
           <div className="rounded-2xl border border-border overflow-hidden">
@@ -241,7 +241,7 @@ export default function ComponentPage() {
         >
           <div className="flex items-center gap-2">
             <Terminal size={18} className="text-primary" />
-            <h2 className="text-lg font-heading font-black tracking-tight">Usage</h2>
+            <h2 className="text-lg font-heading tracking-tight">Usage</h2>
           </div>
           <CodeSnippet
             code={component.usage}

@@ -299,3 +299,5 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
 }
 
 export default VoiceComms;
+
+export * from './PeerAudioPlayer';

@@ -10,7 +10,7 @@ Best practices for creating and maintaining React components in this project.
 
 ## 2. Folder Structure for Complex Components
 - Use a dedicated folder for complex components:
-    - `index.tsx` (or `MainComponent.tsx` if exported from `index.ts`)
+    - **`index.tsx`**: (The main component logic goes directly here. **Avoid forming a `ThingName.tsx` just to re-export it from `index.ts`**.)
     - `types.ts`
     - `constants.ts`
     - `utils.ts` or `hooks.ts`

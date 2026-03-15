@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Activity, UserPlus, FileEdit, Trash2, ArrowRight } from "lucide-react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/ui/utils/cn";
 
 export interface ActivityEvent {
   id: string;

@@ -47,3 +47,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </motion.aside>
   );
 };
+
+export * from './components/SidebarItem';
+export * from './components/SidebarGroup';

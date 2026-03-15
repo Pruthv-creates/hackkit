@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-export default function PageTransition({
+export function PageTransition({
   children,
 }: {
   children: React.ReactNode;

@@ -24,8 +24,8 @@ const SidebarGroupRaw    = dynamic(() => import('@/ui/features/Sidebar').then(m 
 const FooterRaw          = dynamic(() => import('@/ui/features/Footer').then(m => m.Footer), { ssr: false });
 const SearchBarRaw       = dynamic(() => import('@/ui/features/SearchBar').then(m => m.SearchBar), { ssr: false });
 const LogInRaw           = dynamic(() => import('@/ui/features/LogIn').then(m => m.LogIn), { ssr: false });
-const TeamChatRaw        = dynamic(() => import('@/ui/features/TeamChat/TeamChat').then(m => m.TeamChat), { ssr: false });
-const VoiceCommsRaw      = dynamic(() => import('@/ui/features/VoiceComms/VoiceComms').then(m => m.VoiceComms), { ssr: false });
+const TeamChatRaw        = dynamic(() => import('@/ui/features/TeamChat').then(m => m.TeamChat), { ssr: false });
+const VoiceCommsRaw      = dynamic(() => import('@/ui/features/VoiceComms').then(m => m.VoiceComms), { ssr: false });
 const RazorpayRaw        = dynamic(() => import('@/ui/features/RazorpayButton').then(m => m.RazorpayButton), { ssr: false });
 const ScraperServiceRaw  = dynamic(() => import('@/ui/features/ScraperService').then(m => m.ScraperService), { ssr: false });
 

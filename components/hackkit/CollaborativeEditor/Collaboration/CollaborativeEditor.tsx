@@ -4,8 +4,8 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import { useCollaborativeText, RemoteUser, TextOperation } from "@/lib/hooks/useCollaborativeText";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileEdit, Sparkles, Users, MousePointer2 } from "lucide-react";
-import { cn } from "../../utils/cn";
-import { TypingIndicator } from "./TypingIndicator";
+import { cn } from "@/ui/utils/cn";
+import { TypingIndicator } from "@/ui/features/Collaboration/TypingIndicator";
 
 interface CollaborativeEditorProps {
   docId: string;

@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, X, Info, CheckCircle, AlertTriangle } from "lucide-react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/ui/utils/cn";
 
 export interface Notification {
   id: string;

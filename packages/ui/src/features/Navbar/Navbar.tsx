@@ -56,40 +56,44 @@ export default function Navbar({
 
   return (
     <nav className={`border-b border-border bg-background sticky top-0 z-50 ${className}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
+      <div className="w-full grid h-16 grid-cols-[auto_1fr_auto] items-center px-4 sm:px-6 lg:px-8">
+        {/* Left — Logo */}
+        <div className="flex items-center">
+          <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
+        </div>
 
-        {onSearch && (
-          <div className="hidden md:block flex-1 max-w-sm mr-4">
-            <SearchBar 
-              placeholder="Search components..." 
+        {/* Center — Search + NavLinks */}
+        <div className="hidden md:flex items-center gap-3">
+          {onSearch && (
+            <SearchBar
+              placeholder="Search components..."
               onItemSelect={(item) => {
                 if (onSearch) onSearch(item.title);
               }}
             />
-          </div>
-        )}
-
-        <div className="flex items-center gap-2">
+          )}
           <NavLinks links={links} pathname={pathname} layoutId={layoutId} onLinkClick={onLinkClick} />
+        </div>
 
-          {user ? (
-            <UserProfile 
-              user={user} 
-              isProfileOpen={isProfileOpen} 
-              setIsProfileOpen={setIsProfileOpen} 
-              onLogout={onLogout} 
-              onSwitchAccount={onSwitchAccount}
-            />
-          ) : (
-            <div className="flex items-center gap-2 mr-2">
-              {actions}
+        {/* Right — ThemeToggler + UserProfile/actions + mobile hamburger */}
+        <div className="flex items-center justify-end gap-2">
+          {showThemeToggle && (
+            <div className="hidden md:flex">
+              <ThemeToggler />
             </div>
           )}
 
-          {showThemeToggle && (
-            <div className="hidden md:flex ml-2">
-              <ThemeToggler />
+          {user ? (
+            <UserProfile
+              user={user}
+              isProfileOpen={isProfileOpen}
+              setIsProfileOpen={setIsProfileOpen}
+              onLogout={onLogout}
+              onSwitchAccount={onSwitchAccount}
+            />
+          ) : (
+            <div className="hidden md:flex items-center gap-2">
+              {actions}
             </div>
           )}
 

@@ -42,7 +42,7 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
         leaveChannel,
         toggleMute,
         sessionId,
-        getAudioContext
+        resumeAudio
     } = useVoiceComms(caseId, currentUser, onActiveChange);
 
     const [isSecure, setIsSecure] = useState(false);
@@ -152,9 +152,7 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                                 onClick={() => {
                                     const audioTags = document.querySelectorAll('audio');
                                     audioTags.forEach(tag => tag.play().catch(()=>{}));
-                                    if (getAudioContext) {
-                                        getAudioContext().resume().catch(()=>{});
-                                    }
+                                    resumeAudio();
                                 }}
                                 className="w-10 h-10 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-all"
                                 title="Force Audio Resume (Click if you can't hear)"

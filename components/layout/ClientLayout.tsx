@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/ui";
+import { Github } from "lucide-react";
 
 export function AppNavbar() {
   const { user, signOut } = useAuth();
@@ -32,13 +33,23 @@ export function AppNavbar() {
         router.push("/auth");
       }}
       actions={
-        !user && (
-          <Link href="/auth">
-            <Button variant="outline" size="sm" className="font-bold uppercase tracking-wider">
-              Login
-            </Button>
-          </Link>
-        )
+        <div className="flex items-center gap-3">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="text-zinc-400 hover:text-white"
+            onClick={() => window.open('https://github.com/Pruthv-creates/hackathon-starter-kit', '_blank')}
+          >
+            <Github size={20} />
+          </Button>
+          {!user && (
+            <Link href="/auth">
+              <Button variant="outline" size="sm" className="font-bold uppercase tracking-wider">
+                Login
+              </Button>
+            </Link>
+          )}
+        </div>
       }
     />
   );

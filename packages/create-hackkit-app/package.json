@@ -1,9 +1,9 @@
 {
   "name": "create-hackkit-app",
-  "version": "1.0.0",
-  "description": "Create a new Next.js project preconfigured with HackKit",
+  "version": "0.0.1",
+  "description": "Create a new HackKit project",
   "bin": {
-    "create-hackkit-app": "./node_modules/.bin/jiti src/index.ts"
+    "create-hackkit-app": "src/index.ts"
   },
   "dependencies": {
     "commander": "^11.0.0",

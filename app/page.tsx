@@ -27,7 +27,8 @@ import {
   FileText,
   ShieldCheck,
   CreditCard,
-  ChevronRight
+  ChevronRight,
+  Github
 } from "lucide-react";
 import { Button, Card, RazorpayButton, AIChat } from "@/ui";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
@@ -78,11 +79,14 @@ npx hackkit add ai-chat`;
           <p className="text-xl md:text-2xl font-body leading-relaxed text-zinc-400 max-w-3xl mx-auto">
             Not just a component library. HackKit is a <span className="text-white font-medium">developer framework</span> with a CLI ecosystem that installs production-ready full-stack features directly into your codebase.
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <Button size="lg" className="rounded-full px-10 h-14 text-lg bg-primary hover:bg-primary/90 text-black font-bold" onClick={scrollToTerminal}>
               Get Started
             </Button>
-            <Button variant="outline" size="lg" className="rounded-full px-10 h-14 text-lg border-zinc-800 hover:bg-zinc-900" onClick={() => window.location.href='/docs'}>
+            <Button variant="outline" size="lg" className="rounded-full px-10 h-14 text-lg border-zinc-800 hover:bg-zinc-900 text-white" onClick={() => window.open('https://github.com/Pruthv-creates/hackathon-starter-kit', '_blank')}>
+              <Github size={20} className="mr-2" /> GitHub
+            </Button>
+            <Button variant="ghost" size="lg" className="rounded-full px-10 h-14 text-lg text-zinc-400 hover:text-white hover:bg-zinc-900" onClick={() => window.location.href='/docs'}>
               View Docs
             </Button>
           </div>
@@ -349,7 +353,7 @@ npx hackkit add ai-chat`;
             whileInView={{ opacity: 1 }}
             className="p-12 md:p-20 rounded-[3rem] bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px]"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px] pointer-events-none"></div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-8">
@@ -404,7 +408,7 @@ npx hackkit add ai-chat`;
             whileHover={{ scale: 1.01 }}
             className="p-16 rounded-[2.5rem] bg-zinc-900/50 border border-zinc-800 text-center space-y-10 relative overflow-hidden group"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
             <div className="space-y-4">
               <h2 className="text-5xl font-heading font-bold tracking-tight">Ready to build faster?</h2>
               <p className="text-xl text-zinc-400">Install HackKit today and dominate the next hackathon.</p>
@@ -413,8 +417,8 @@ npx hackkit add ai-chat`;
                <Button size="lg" className="rounded-full px-12 h-16 text-xl bg-primary hover:bg-primary/90 text-black font-bold shadow-2xl shadow-primary/20" onClick={scrollToTerminal}>
                  Get Started
                </Button>
-               <Button variant="outline" size="lg" className="rounded-full px-12 h-16 text-xl border-zinc-800 hover:bg-zinc-900 text-white font-medium" onClick={() => window.location.href='https://github.com/Pruthv-creates/website-template'}>
-                 Star on GitHub
+               <Button variant="outline" size="lg" className="rounded-full px-12 h-16 text-xl border-zinc-800 hover:bg-zinc-900 text-white font-medium flex items-center gap-3" onClick={() => window.open('https://github.com/Pruthv-creates/hackathon-starter-kit', '_blank')}>
+                 <Github size={24} /> Star on GitHub
                </Button>
             </div>
             <div className="pt-10 flex items-center justify-center gap-12 text-zinc-600 text-sm font-medium">

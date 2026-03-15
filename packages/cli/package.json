@@ -1,0 +1,17 @@
+{
+  "name": "hackkit",
+  "version": "0.0.1",
+  "description": "HackKit CLI",
+  "bin": {
+    "hackkit": "src/index.ts"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "fs-extra": "^11.3.4",
+    "chalk": "^5.6.2",
+    "execa": "^9.6.1",
+    "node-fetch": "^3.3.2",
+    "adm-zip": "^0.5.16",
+    "jiti": "^2.6.1"
+  }
+}

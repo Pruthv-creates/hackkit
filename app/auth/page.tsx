@@ -64,7 +64,7 @@ export default function AuthPage() {
         toast.error("Registration Failed", { description: error.message });
       } else {
         toast.success("Account Created", {
-          description: "Check your email for the confirmation link!"
+          description: "A 6-digit verification code has been sent to your email."
         });
       }
     } catch (err: any) {
@@ -145,6 +145,7 @@ export default function AuthPage() {
         className="w-full max-w-md"
       >
         <LogIn
+          registrationMode="otp"
           onLoginSubmit={handleLogin}
           onRegisterSubmit={handleRegister}
           onSendOtp={handleSendOtp}

@@ -6,6 +6,7 @@ import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '../../components/Card/Card';
 import { cn } from '../../utils/cn';
+import { Mail } from 'lucide-react';
 
 // ─────────────────────────────────────────── Types ────────────────────────────
 
@@ -18,6 +19,16 @@ export interface LogInProps {
   defaultMode?: 'login' | 'register';
   loading?: boolean;
   className?: string;
+
+  /**
+   * Controls what happens after a successful registration.
+   *
+   * - `'otp'`               — Supabase sends a 6-digit OTP; the form advances
+   *                           to the verify-otp step automatically. (default)
+   * - `'confirmation-link'` — Supabase sends a magic-link email; a "check your
+   *                           inbox" screen is shown instead.
+   */
+  registrationMode?: 'otp' | 'confirmation-link';
 
   // Login handlers
   onLoginSubmit?:   (values: LogInLoginValues)    => Promise<void> | void;
@@ -56,12 +67,51 @@ const OrDivider = () => (
   </div>
 );
 
+// ──────────────────────── "Check your inbox" screen ──────────────────────────
+
+const CheckInboxScreen: React.FC<{ email: string; onBack: () => void }> = ({ email, onBack }) => (
+  <motion.div
+    key="check-inbox"
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -12 }}
+    transition={{ duration: 0.25 }}
+    className="flex flex-col items-center text-center space-y-6 py-8 px-2"
+  >
+    <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-xl shadow-primary/5">
+      <Mail className="text-primary" size={28} />
+    </div>
+
+    <div className="space-y-2">
+      <h3 className="text-h3 font-heading tracking-tight">Check your inbox</h3>
+      <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
+        We sent a confirmation link to{' '}
+        <span className="text-primary font-semibold">{email}</span>.
+        Click it to activate your account.
+      </p>
+    </div>
+
+    <p className="text-xs text-muted-foreground/60">
+      Didn't receive it? Check your spam folder.
+    </p>
+
+    <button
+      type="button"
+      onClick={onBack}
+      className="text-xs text-primary hover:underline font-bold transition-colors"
+    >
+      ← Back to login
+    </button>
+  </motion.div>
+);
+
 // ─────────────────────────────────── Main component ──────────────────────────
 
 export const LogIn: React.FC<LogInProps> = ({
   defaultMode = 'login',
   loading = false,
   className,
+  registrationMode = 'otp',
   onLoginSubmit,
   onGoogleSignIn,
   onRegisterSubmit,
@@ -70,7 +120,7 @@ export const LogIn: React.FC<LogInProps> = ({
   onVerifyOtp,
   extraFields,
 }) => {
-  const [mode, setMode]           = useState<'login' | 'register' | 'otp' | 'verify-otp'>(defaultMode);
+  const [mode, setMode] = useState<'login' | 'register' | 'otp' | 'verify-otp' | 'check-inbox'>(defaultMode);
   const [name, setName]           = useState('');
   const [email, setEmail]         = useState('');
   const [password, setPassword]   = useState('');
@@ -81,6 +131,7 @@ export const LogIn: React.FC<LogInProps> = ({
   const isLogin  = mode === 'login';
   const isOtp    = mode === 'otp';
   const isVerify = mode === 'verify-otp';
+  const isCheckInbox = mode === 'check-inbox';
 
   const withBusy = async (fn: () => Promise<void> | void) => {
     setSubmitting(true);
@@ -93,14 +144,13 @@ export const LogIn: React.FC<LogInProps> = ({
       if (m === 'register') return 'otp';
       return 'login';
     });
-    // Reset fields on switch to avoid confusion
     setName(''); setEmail(''); setPassword(''); setToken('');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isLogin) {
-      if (onLoginSubmit)    withBusy(() => onLoginSubmit!({ email, password }));
+      if (onLoginSubmit) withBusy(() => onLoginSubmit!({ email, password }));
     } else if (isOtp) {
       if (onSendOtp) {
         withBusy(async () => {
@@ -111,7 +161,18 @@ export const LogIn: React.FC<LogInProps> = ({
     } else if (isVerify) {
       if (onVerifyOtp) withBusy(() => onVerifyOtp!(email, token));
     } else {
-      if (onRegisterSubmit) withBusy(() => onRegisterSubmit!({ name, email, password }));
+      // Register mode
+      if (onRegisterSubmit) {
+        withBusy(async () => {
+          await onRegisterSubmit!({ name, email, password });
+          // Advance to the correct post-registration screen
+          if (registrationMode === 'otp') {
+            setMode('verify-otp');
+          } else {
+            setMode('check-inbox');
+          }
+        });
+      }
     }
   };
 
@@ -121,6 +182,21 @@ export const LogIn: React.FC<LogInProps> = ({
   };
 
   const showGoogle = isLogin ? !!onGoogleSignIn : !!onGoogleSignUp;
+
+  // ── Render the "check inbox" screen separately (no card form)
+  if (isCheckInbox) {
+    return (
+      <div className={cn('flex items-center justify-center p-4', className)}>
+        <Card className="w-full max-w-md border-border/70 bg-background/80 backdrop-blur-xl shadow-2xl shadow-primary/5 overflow-hidden">
+          <CardContent className="pt-6">
+            <AnimatePresence mode="wait">
+              <CheckInboxScreen email={email} onBack={() => { setMode('login'); setEmail(''); setPassword(''); setName(''); }} />
+            </AnimatePresence>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className={cn('flex items-center justify-center p-4', className)}>
@@ -142,7 +218,7 @@ export const LogIn: React.FC<LogInProps> = ({
               <CardDescription className="text-xs text-muted-foreground font-body leading-relaxed mt-1">
                 {isLogin
                   ? 'Sign in to continue where you left off.'
-                  : isOtp 
+                  : isOtp
                     ? 'Enter your email to receive a 6-digit code.'
                     : isVerify
                       ? `Enter the code sent to ${email}`

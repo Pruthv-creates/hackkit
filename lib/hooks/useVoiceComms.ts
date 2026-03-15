@@ -67,6 +67,9 @@ export function useVoiceComms(caseId: string, currentUser: any, onActiveChange?:
             const ctx = getAudioContext();
             if (!ctx) return;
             
+            // Ensure context is running
+            if (ctx.state === 'suspended') ctx.resume();
+
             const source = ctx.createMediaStreamSource(stream);
             const analyser = ctx.createAnalyser();
             analyser.fftSize = 256;
@@ -76,7 +79,7 @@ export function useVoiceComms(caseId: string, currentUser: any, onActiveChange?:
             const dataArray = new Uint8Array(bufferLength);
 
             const checkVolume = () => {
-                if (!mounted.current || !isActive) return;
+                if (!mounted.current) return;
                 
                 analyser.getByteFrequencyData(dataArray);
                 let sum = 0;
@@ -84,20 +87,24 @@ export function useVoiceComms(caseId: string, currentUser: any, onActiveChange?:
                 const average = sum / bufferLength;
                 
                 setActiveSpeakers(prev => {
-                    const isSpeaking = average > 12;
+                    const isSpeaking = average > 5; // Lowered threshold for better sensitivity
                     if (prev[peerId] === isSpeaking) return prev;
                     return { ...prev, [peerId]: isSpeaking };
                 });
                 
+                // Keep monitoring if peer exists or is local session
                 if (peerConnections.current[peerId] || peerId.includes(sessionId)) {
                     requestAnimationFrame(checkVolume);
+                } else {
+                    source.disconnect();
+                    analyser.disconnect();
                 }
             };
             checkVolume();
         } catch (e) {
             console.warn("Speaker analysis failed", e);
         }
-    }, [getAudioContext, isActive, sessionId]);
+    }, [getAudioContext, sessionId]);
 
     const createPeerConnection = useCallback((peerId: string, userName: string) => {
         if (peerConnections.current[peerId]) return peerConnections.current[peerId];
@@ -167,6 +174,7 @@ export function useVoiceComms(caseId: string, currentUser: any, onActiveChange?:
         setError(null);
         
         try {
+            await resumeAudio();
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             localStreamRef.current = stream;
             setIsActive(true);

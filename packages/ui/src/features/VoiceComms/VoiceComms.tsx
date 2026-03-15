@@ -184,36 +184,91 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
 
                 {isActive && (
                     <motion.div initial={{ height: 0, opacity: 0, marginTop: 0 }} animate={{ height: "auto", opacity: 1, marginTop: 24 }} exit={{ height: 0, opacity: 0, marginTop: 0 }} className="flex flex-wrap gap-4 overflow-hidden">
-                        <div className="flex flex-col items-center gap-2">
-                            <div className={cn("w-14 h-14 rounded-2xl border flex items-center justify-center relative transition-all duration-300", activeSpeakers[`${currentUser.id}:${sessionId}`] ? "border-primary ring-4 ring-primary/20 shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] bg-primary/10" : "border-white/10 bg-white/5", isMuted && "opacity-40 grayscale")}>
-                                <div className="text-[12px] font-black text-white uppercase">{currentUser.name.substring(0, 2)}</div>
+                        <div className="flex flex-col items-center gap-2 group/user">
+                            <div className={cn(
+                                "w-14 h-14 rounded-2xl border flex items-center justify-center relative transition-all duration-300", 
+                                activeSpeakers[`${currentUser.id}:${sessionId}`] 
+                                    ? "border-primary ring-4 ring-primary/20 shadow-[0_0_30px_rgba(var(--primary-rgb),0.4)] bg-primary/20 scale-105" 
+                                    : "border-white/10 bg-white/5", 
+                                isMuted && "opacity-40 grayscale"
+                            )}>
+                                {/* Pulsing Ring */}
                                 {activeSpeakers[`${currentUser.id}:${sessionId}`] && !isMuted && (
-                                    <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1 bg-card rounded-md border border-primary/30">
-                                        {[0, 100, 200].map((d) => <div key={d} className="w-1 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
+                                    <motion.div 
+                                        initial={{ scale: 0.8, opacity: 0.5 }}
+                                        animate={{ scale: 1.4, opacity: 0 }}
+                                        transition={{ repeat: Infinity, duration: 1.5 }}
+                                        className="absolute inset-0 rounded-2xl border-2 border-primary"
+                                    />
+                                )}
+
+                                <div className="text-[12px] font-black text-white uppercase">{currentUser.name.substring(0, 2)}</div>
+                                
+                                {activeSpeakers[`${currentUser.id}:${sessionId}`] && !isMuted && (
+                                    <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1.5 bg-primary rounded-lg border-2 border-card shadow-lg">
+                                        {[0, 100, 200].map((d) => (
+                                            <motion.div 
+                                                key={d} 
+                                                animate={{ height: [4, 12, 4] }} 
+                                                transition={{ repeat: Infinity, duration: 0.6, delay: d / 1000 }} 
+                                                className="w-1 bg-white rounded-full" 
+                                            />
+                                        ))}
                                     </div>
                                 )}
-                                {isMuted && <MicOff size={12} className="absolute -top-1 -right-1 text-destructive bg-card rounded-full p-0.5 border border-destructive/30" />}
+                                {isMuted && <MicOff size={12} className="absolute -top-1 -right-1 text-white bg-destructive rounded-full p-1 border-2 border-card" />}
                             </div>
-                            <span className="text-[8px] font-black text-primary uppercase tracking-[0.2em]">You</span>
+                            <span className={cn(
+                                "text-[8px] font-black uppercase tracking-[0.2em] transition-colors",
+                                activeSpeakers[`${currentUser.id}:${sessionId}`] ? "text-primary" : "text-slate-500"
+                            )}>You</span>
                         </div>
 
                         {peerList.map(([peerKey, peer]) => (
-                            <div key={peerKey} className="flex flex-col items-center gap-2">
-                                <div className={cn("w-14 h-14 rounded-2xl border flex items-center justify-center relative transition-all duration-300 shadow-lg", peer.state === "failed" ? "border-red-500/50 bg-red-500/5" : peer.state === "connecting" ? "border-amber-500/50 bg-amber-500/5" : activeSpeakers[peerKey] ? "border-emerald-500 ring-4 ring-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.3)] bg-emerald-500/10" : "border-white/10 bg-white/5", peer.state === "connected" && "opacity-100")}>
+                            <div key={peerKey} className="flex flex-col items-center gap-2 group/peer">
+                                <div className={cn(
+                                    "w-14 h-14 rounded-2xl border flex items-center justify-center relative transition-all duration-300 shadow-lg", 
+                                    peer.state === "failed" ? "border-red-500/50 bg-red-500/5" : 
+                                    peer.state === "connecting" ? "border-amber-500/50 bg-amber-500/5" : 
+                                    activeSpeakers[peerKey] ? "border-emerald-500 ring-4 ring-emerald-500/20 shadow-[0_0_30px_rgba(16,185,129,0.4)] bg-emerald-500/20 scale-105" : 
+                                    "border-white/10 bg-white/5"
+                                )}>
+                                    {/* Pulsing Ring for Remote */}
+                                    {activeSpeakers[peerKey] && peer.state === "connected" && (
+                                        <motion.div 
+                                            initial={{ scale: 0.8, opacity: 0.5 }}
+                                            animate={{ scale: 1.4, opacity: 0 }}
+                                            transition={{ repeat: Infinity, duration: 1.5 }}
+                                            className="absolute inset-0 rounded-2xl border-2 border-emerald-500"
+                                        />
+                                    )}
+
                                     <div className="text-[12px] font-black text-white uppercase">{peer.userName.substring(0, 2)}</div>
                                     <PeerAudioPlayer stream={peer.stream} peerKey={peerKey} />
+                                    
                                     {peer.state === "connecting" && (
-                                        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="absolute -top-1 -right-1 bg-card rounded-full p-0.5 border border-amber-500/30">
+                                        <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="absolute -top-1 -right-1 bg-card rounded-full p-1 border border-amber-500/30">
                                             <RefreshCw size={8} className="text-amber-400" />
                                         </motion.div>
                                     )}
+                                    
                                     {peer.state === "connected" && activeSpeakers[peerKey] && (
-                                        <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1 bg-card rounded-md border border-emerald-500/30">
-                                            {[0, 100, 200].map((d) => <div key={d} className="w-1 h-2 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
+                                        <div className="absolute -bottom-1 -right-1 flex gap-0.5 p-1.5 bg-emerald-500 rounded-lg border-2 border-card shadow-lg">
+                                            {[0, 100, 200].map((d) => (
+                                                <motion.div 
+                                                    key={d} 
+                                                    animate={{ height: [4, 12, 4] }} 
+                                                    transition={{ repeat: Infinity, duration: 0.6, delay: d / 1000 }} 
+                                                    className="w-1 bg-white rounded-full" 
+                                                />
+                                            ))}
                                         </div>
                                     )}
                                 </div>
-                                <span className="text-[8px] font-black text-slate-500 uppercase tracking-[0.2em] max-w-[56px] truncate text-center">{peer.userName}</span>
+                                <span className={cn(
+                                    "text-[8px] font-black uppercase tracking-[0.2em] max-w-[56px] truncate text-center transition-colors",
+                                    activeSpeakers[peerKey] ? "text-emerald-500" : "text-slate-500"
+                                )}>{peer.userName}</span>
                             </div>
                         ))}
                     </motion.div>

@@ -14,12 +14,19 @@ import {
   MessageSquare,
   User,
   Shield,
-  Loader2
+  Loader2,
+  Paperclip,
+  Image as ImageIcon,
+  FileText,
+  Smile,
+  File,
+  Download
 } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Card } from '../../components/Card';
 import { cn } from '../../utils/cn';
+import { TypingIndicator } from '../Collaboration/TypingIndicator';
 
 interface Group {
   id: string;
@@ -67,9 +74,26 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
     newMessage, 
     setNewMessage, 
     loading, 
+    isUploading,
     error, 
-    sendMessage 
-  } = useTeamChat(selectedGroup.id, CURRENT_USER);
+    sendMessage,
+    uploadAndSendFile,
+    onlineCount,
+    typingUsers,
+    setTyping
+  } = useTeamChat(selectedGroup.id, currentUser);
+  
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({
+        top: scrollRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+  }, [messages]);
 
   const filteredGroups = DUMMY_GROUPS.filter(g => 
     g.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -120,7 +144,7 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
                   selectedGroup.id === group.id ? "text-primary-foreground/70" : "text-muted-foreground"
                 )}>
                   <Circle className="w-1.5 h-1.5 fill-current text-green-500" />
-                  {group.onlineCount} online
+                  {selectedGroup.id === group.id ? onlineCount : group.onlineCount} online
                 </div>
               </div>
             </button>
@@ -129,11 +153,11 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
 
         <div className="p-4 border-t border-primary/10 bg-muted/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/20 p-0.5">
-              <img src={CURRENT_USER.avatar} alt={CURRENT_USER.name} className="w-full h-full rounded-full" />
+            <div className="w-10 h-10 rounded-full bg-primary/20 p-0.5 shrink-0 overflow-hidden border border-primary/20">
+              <img src={currentUser.avatar} alt={currentUser.name} className="w-full h-full rounded-full object-cover" />
             </div>
             <div className="flex-1 overflow-hidden">
-              <div className="text-sm font-medium truncate">{CURRENT_USER.name}</div>
+              <div className="text-sm font-medium truncate">{currentUser.name}</div>
               <div className="text-[10px] text-muted-foreground">Active now</div>
             </div>
             <Button variant="ghost" size="sm" className="h-8 w-8 p-0 rounded-full text-muted-foreground">
@@ -167,13 +191,13 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 scroll-smooth custom-scrollbar">
           <AnimatePresence initial={false}>
             {messages.length === 0 && !loading && (
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-40"
+                className="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-40 min-h-[300px]"
               >
                 <div className="w-16 h-16 rounded-3xl bg-primary/5 flex items-center justify-center">
                   <MessageSquare className="w-8 h-8 text-primary" />
@@ -186,7 +210,7 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
             )}
             
             {messages.map((msg, i) => {
-              const isMe = msg.sender_id === CURRENT_USER.id;
+              const isMe = msg.sender_id === currentUser.id;
               return (
                 <motion.div
                   key={msg.id}
@@ -214,7 +238,54 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
                         ? "bg-primary text-primary-foreground rounded-tr-none" 
                         : "bg-muted/80 backdrop-blur-sm text-foreground rounded-tl-none border border-primary/5"
                     )}>
-                      {msg.content}
+                      {msg.message_type === 'text' && msg.content}
+                      
+                      {msg.message_type === 'image' && (
+                        <div className="space-y-2">
+                          <img 
+                            src={msg.file_url} 
+                            alt="attachment" 
+                            className="max-w-full rounded-lg border border-primary/10 shadow-lg cursor-zoom-in hover:brightness-110 transition-all" 
+                          />
+                          {msg.content && <p className="text-xs opacity-80">{msg.content}</p>}
+                        </div>
+                      )}
+
+                      {msg.message_type === 'pdf' && (
+                        <a 
+                          href={msg.file_url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3 p-3 rounded-xl bg-background/20 hover:bg-background/40 transition-colors border border-primary/10 group"
+                        >
+                          <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center text-red-500">
+                            <FileText className="w-6 h-6" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-semibold truncate uppercase tracking-widest">{msg.content || 'Document.pdf'}</p>
+                            <p className="text-[9px] opacity-60">PDF Document</p>
+                          </div>
+                          <Download className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </a>
+                      )}
+
+                      {msg.message_type === 'file' && (
+                        <a 
+                          href={msg.file_url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3 p-3 rounded-xl bg-background/20 hover:bg-background/40 transition-colors border border-primary/10 group"
+                        >
+                          <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                            <File className="w-6 h-6" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-semibold truncate uppercase tracking-widest">{msg.content || 'Attachment'}</p>
+                            <p className="text-[9px] opacity-60">Attachment</p>
+                          </div>
+                          <Download className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -236,26 +307,94 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
           </div>
         )}
 
+        {/* Typing Status */}
+        <div className="px-6 py-2 h-8 flex items-center">
+          <TypingIndicator typingUsers={typingUsers} />
+        </div>
+
         {/* Input */}
         <form 
           onSubmit={sendMessage}
           className="p-6 bg-background/40 backdrop-blur-md border-t border-primary/10"
         >
-          <div className="flex gap-2">
-            <Input 
-              placeholder={`Message #${selectedGroup.name}`}
-              value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
-              className="bg-muted/50 border-none ring-1 ring-primary/10 focus-visible:ring-primary/40 h-10"
-              disabled={loading}
-            />
-            <Button 
-              type="submit" 
-              className="h-10 w-10 p-0 rounded-xl shadow-lg shadow-primary/20"
-              disabled={!newMessage.trim() || loading}
-            >
-              <Send className="w-4 h-4" />
-            </Button>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            className="hidden" 
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) uploadAndSendFile(file);
+            }}
+          />
+
+          <div className="flex flex-col gap-3">
+            <div className="flex gap-2">
+              <div className="relative group">
+                <Button 
+                  type="button"
+                  variant="ghost" 
+                  size="sm" 
+                  className="h-10 w-10 p-0 rounded-xl bg-muted/50 hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUploading}
+                >
+                  {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Paperclip className="w-4 h-4" />}
+                </Button>
+              </div>
+
+              <div className="relative group">
+                <Button 
+                  type="button"
+                  variant="ghost" 
+                  size="sm" 
+                  className="h-10 w-10 p-0 rounded-xl bg-muted/50 hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all"
+                >
+                  <Smile className="w-4 h-4" />
+                </Button>
+                
+                {/* Simple Emoji Picker Popover */}
+                <div className="absolute bottom-full left-0 mb-4 p-3 bg-background/80 backdrop-blur-xl border border-primary/10 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all translate-y-2 group-hover:translate-y-0 z-50 w-48">
+                  <div className="grid grid-cols-5 gap-2">
+                    {['🔥', '🚀', '💻', '✨', '✅', '❌', '👀', '💯', '🤔', '🙌'].map(emoji => (
+                      <button 
+                        key={emoji}
+                        type="button"
+                        onClick={() => setNewMessage(prev => prev + emoji)}
+                        className="w-7 h-7 flex items-center justify-center hover:bg-primary/10 rounded-lg transition-colors text-sm"
+                      >
+                        {emoji}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex-1 flex gap-2">
+                <Input 
+                  placeholder={`Message #${selectedGroup.name}`}
+                  value={newMessage}
+                  onChange={(e) => {
+                    setNewMessage(e.target.value);
+                    setTyping(e.target.value.length > 0);
+                  }}
+                  className="bg-muted/50 border-none ring-1 ring-primary/10 focus-visible:ring-primary/40 h-10 flex-1"
+                  disabled={loading}
+                />
+                <Button 
+                  type="submit" 
+                  className="h-10 w-10 p-0 rounded-xl shadow-lg shadow-primary/20 shrink-0"
+                  disabled={(!newMessage.trim() && !isUploading) || loading}
+                >
+                  <Send className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+            {isUploading && (
+              <div className="flex items-center gap-2 text-[10px] text-primary font-bold uppercase tracking-widest animate-pulse">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                Uploading Intercepted Data...
+              </div>
+            )}
           </div>
         </form>
       </div>

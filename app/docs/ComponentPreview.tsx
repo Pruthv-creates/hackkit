@@ -32,6 +32,7 @@ const CollaborativeEditorRaw = dynamic(() => import('@/ui/features/Collaboration
 
 import { usePresence } from '@/lib/hooks/usePresence';
 import { useCursors } from '@/lib/hooks/useCursors';
+import { useTyping } from '@/lib/hooks/useTyping';
 
 // ─── Primitives ───────────────────────────────────────────────────────────────
 const ButtonRaw          = dynamic(() => import('@/ui/components/Button').then(m => m.Button), { ssr: false });
@@ -64,6 +65,31 @@ function RealtimeCursorWrapper({ currentUser }: { currentUser: any }) {
         <RealtimeCursorRaw key={cursor.id} {...cursor} />
       ))}
     </>
+  );
+}
+
+function TypingIndicatorWrapper({ currentUser }: { currentUser: any }) {
+  const { typingUsers, setTyping } = useTyping('global-typing', currentUser);
+  const [val, setVal] = React.useState('');
+  
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <TypingIndicatorRaw typingUsers={typingUsers} />
+      <div className="w-full max-w-xs space-y-2">
+        <InputRaw 
+          placeholder="Type here to test realtime sync..."
+          value={val}
+          onChange={(e: any) => {
+             setVal(e.target.value);
+             setTyping(e.target.value.length > 0);
+          }}
+          className="h-10 text-sm bg-primary/5 border-primary/10 rounded-xl"
+        />
+        <p className="text-[10px] text-muted-foreground text-center font-bold uppercase tracking-widest opacity-40">
+          Open this page in another tab to see yourself typing
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -243,9 +269,10 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
         </div>
       );
     case 'typing-indicator':
+      const previewUser = currentUser || { id: 'preview-user', name: 'Guest Operative' };
       return (
         <div className="p-12 flex justify-center">
-          <TypingIndicatorRaw typingUsers={['Commander PR', 'Alex Agent']} />
+          <TypingIndicatorWrapper currentUser={previewUser} />
         </div>
       );
     case 'realtime-cursor':

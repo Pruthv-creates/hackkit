@@ -8,9 +8,19 @@ CREATE TABLE IF NOT EXISTS public.chat_messages (
     sender_id TEXT NOT NULL,
     sender_name TEXT NOT NULL,
     sender_avatar TEXT,
-    content TEXT NOT NULL,
+    content TEXT, -- Made nullable since a message might only be an image
+    message_type TEXT DEFAULT 'text' CHECK (message_type IN ('text', 'image', 'gif', 'pdf', 'file')),
+    file_url TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
+
+-- 1.1 Create Storage Bucket for Chat Attachments
+-- (Run this in the Supabase Dashboard > Storage or use API)
+-- INSERT INTO storage.buckets (id, name, public) VALUES ('chat-attachments', 'chat-attachments', true);
+
+-- 1.2 Storage Policies
+-- CREATE POLICY "Public Access" ON storage.objects FOR SELECT USING (bucket_id = 'chat-attachments');
+-- CREATE POLICY "Public Upload" ON storage.objects FOR INSERT WITH CHECK (bucket_id = 'chat-attachments');
 
 -- 2. Enable Row Level Security (RLS)
 ALTER TABLE public.chat_messages ENABLE ROW LEVEL SECURITY;

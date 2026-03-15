@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./scrollbar.css";
 
 :root {
     /* Sophisticated Light Base - Creamy/Warm hints */
@@ -348,11 +349,4 @@ body::before {
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
+/* Scrollbar styles are in styles/scrollbar.css */

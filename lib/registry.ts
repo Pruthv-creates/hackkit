@@ -126,6 +126,17 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'index.ts', type: 'file', path: 'index.ts' },
     ]
   },
+  {
+    id: 'scrollbar',
+    name: 'ScrollBar',
+    description: 'Theme-aware custom scrollbar that automatically matches every color scheme and dark/light mode via CSS variables.',
+    category: 'Base UI',
+    icon: ChevronsUpDown,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'scrollbar.css', type: 'file', path: 'styles/scrollbar.css' },
+    ]
+  },
 
   // ─── LAYOUT ──────────────────────────────────────────────────────────────────
   {

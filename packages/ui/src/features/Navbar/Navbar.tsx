@@ -56,13 +56,11 @@ export default function Navbar({
 
   return (
     <nav className={`border-b border-border bg-background sticky top-0 z-50 ${className}`}>
-      <div className="w-full grid h-16 grid-cols-[auto_1fr_auto] items-center px-4 sm:px-6 lg:px-8">
-        {/* Left — Logo */}
-        <div className="flex items-center">
-          <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
-        </div>
+      <div className="w-full flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Left — Logo only */}
+        <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
 
-        {/* Center — Search + NavLinks */}
+        {/* Right — Search + NavLinks + ThemeToggler + UserProfile */}
         <div className="hidden md:flex items-center gap-3">
           {onSearch && (
             <SearchBar
@@ -72,16 +70,10 @@ export default function Navbar({
               }}
             />
           )}
-          <NavLinks links={links} pathname={pathname} layoutId={layoutId} onLinkClick={onLinkClick} />
-        </div>
 
-        {/* Right — ThemeToggler + UserProfile/actions + mobile hamburger */}
-        <div className="flex items-center justify-end gap-2">
-          {showThemeToggle && (
-            <div className="hidden md:flex">
-              <ThemeToggler />
-            </div>
-          )}
+          <NavLinks links={links} pathname={pathname} layoutId={layoutId} onLinkClick={onLinkClick} />
+
+          {showThemeToggle && <ThemeToggler />}
 
           {user ? (
             <UserProfile
@@ -92,18 +84,17 @@ export default function Navbar({
               onSwitchAccount={onSwitchAccount}
             />
           ) : (
-            <div className="hidden md:flex items-center gap-2">
-              {actions}
-            </div>
+            <div className="flex items-center gap-2">{actions}</div>
           )}
-
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 md:hidden rounded-md hover:bg-accent transition-colors"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
         </div>
+
+        {/* Mobile hamburger */}
+        <button
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="p-2 md:hidden rounded-md hover:bg-accent transition-colors"
+        >
+          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
       {isMobileMenuOpen && (

@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "next lint",
     "ui:add": "jiti packages/ui/src/cli/add.ts",
-    "hackkit": "jiti packages/cli/src/index.ts"
+    "hackkit": "jiti packages/cli/src/index.ts",
+    "create-app": "jiti packages/create-hackkit-app/src/index.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.99.1",
@@ -51,6 +52,7 @@
     "@types/node-fetch": "^2.6.13",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@types/semver": "^7.7.1",
     "adm-zip": "^0.5.16",
     "autoprefixer": "latest",
     "chalk": "^5.6.2",

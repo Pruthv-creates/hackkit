@@ -1,94 +1,111 @@
-import chalk from "chalk";
-import { execa } from "execa";
 import path from "path";
 import fs from "fs-extra";
 import fetch from "node-fetch";
 import AdmZip from "adm-zip";
-import { fetchRegistry, RemoteModule } from "../utils/registry";
+import { execa } from "execa";
+import { logger } from "../utils/logger";
+import { loadRegistry, RemoteModule } from "../utils/registry-loader";
+import { cacheManager } from "../utils/cache-manager";
+import { envManager } from "../utils/env-manager";
 
-const REPO_ZIP_URL = "https://github.com/Pruthv-creates/hackathon-starter-kit/archive/refs/heads/main.zip";
-const TEMP_DIR = path.join(process.cwd(), ".hackkit-tmp");
+const REPO_ZIP_URL = "https://api.github.com/repos/Pruthv-creates/website-template/zipball/main";
 
-export async function add(moduleId: string) {
+export async function add(moduleQuery: string) {
+  const [moduleId, requestedVersion] = moduleQuery.split("@");
+
   const configPath = path.join(process.cwd(), "hackkit.json");
   if (!(await fs.pathExists(configPath))) {
-    console.error(chalk.red("❌ hackkit.json not found. Please run 'npx hackkit init' first."));
-    process.exit(1);
-  }
-
-  const config = await fs.readJSON(configPath);
-  const modules = await fetchRegistry(config.registryUri);
-
-  const module = modules.find((m) => m.id === moduleId);
-  if (!module) {
-    console.error(chalk.red(`❌ Module "${moduleId}" not found.`));
+    logger.error("hackkit.json not found. Please run 'npx hackkit init' first.");
     return;
   }
 
-  console.log(chalk.blue(`🚀 Installing ${chalk.bold(module.name)} from GitHub...`));
+  const config = await fs.readJSON(configPath);
+  const modules = await loadRegistry(config.registryUri);
+
+  const module = modules.find((m) => m.id === moduleId);
+  if (!module) {
+    logger.error(`Module "${moduleId}" not found.`);
+    return;
+  }
+
+  const version = requestedVersion || module.version;
+  logger.bold(`\nInstalling module: ${module.id}@${version}\n`);
 
   try {
-    // 1. Download Repo Zip
-    console.log(chalk.dim("  ⬇️  Downloading repository..."));
-    const response = await fetch(REPO_ZIP_URL);
-    if (!response.ok) throw new Error(`Download failed: ${response.statusText}`);
-    const buffer = await response.buffer();
+    await cacheManager.init();
+    let buffer = await cacheManager.getCachedModule(module.id, version);
 
-    // 2. Extract to temp
-    await fs.ensureDir(TEMP_DIR);
-    const zip = new AdmZip(buffer);
-    zip.extractAllTo(TEMP_DIR, true);
-
-    const extractedRoot = path.join(TEMP_DIR, "hackathon-starter-kit-main");
-    const moduleSourcePath = path.join(extractedRoot, module.path);
-
-    if (!(await fs.pathExists(moduleSourcePath))) {
-      throw new Error(`Module path ${module.path} not found in repository.`);
+    if (!buffer) {
+      logger.dim("  ⬇️  Downloading from remote...");
+      const response = await fetch(REPO_ZIP_URL);
+      if (!response.ok) throw new Error(`Download failed: ${response.statusText}`);
+      buffer = await response.buffer();
+      await cacheManager.saveModuleToCache(module.id, version, buffer);
     }
 
-    // 3. Selective Copying (Components vs Hooks)
-    console.log(chalk.dim("  📂 Distributing files..."));
-    const componentsTarget = path.join(process.cwd(), "components", "hackkit", module.name);
-    const hooksTarget = path.join(process.cwd(), "hooks", "hackkit");
+    const zip = new AdmZip(buffer);
+    const zipEntries = zip.getEntries();
+    const modulePrefix = `hackathon-starter-kit-main/${module.path}/`;
+    
+    const addedFiles: string[] = [];
+    const componentsTarget = path.join(process.cwd(), config.componentsPath || "src/components/hackkit", module.name);
+    const hooksTarget = path.join(process.cwd(), config.hooksPath || "src/hooks/hackkit");
 
     await fs.ensureDir(componentsTarget);
     await fs.ensureDir(hooksTarget);
 
-    const files = await fs.readdir(moduleSourcePath, { recursive: true }) as string[];
+    for (const entry of zipEntries) {
+      if (entry.entryName.startsWith(modulePrefix) && !entry.isDirectory) {
+        const relativePath = entry.entryName.replace(modulePrefix, "");
+        
+        // Handle metadata file module.json specifically if needed
+        if (relativePath === "module.json") {
+          // You could parse this here for extra logic
+        }
 
-    for (const relativeFile of files) {
-      const srcPath = path.join(moduleSourcePath, relativeFile);
-      const stat = await fs.stat(srcPath);
+        const content = entry.getData();
+        let destPath: string;
+        
+        if (relativePath.includes("hooks/") || relativePath.startsWith("use") || (relativePath.endsWith(".ts") && !relativePath.endsWith(".tsx"))) {
+          destPath = path.join(hooksTarget, path.basename(relativePath));
+        } else {
+          destPath = path.join(componentsTarget, relativePath);
+        }
 
-      if (stat.isDirectory()) continue;
-
-      // Logic: If file is in a 'hooks' folder, copy to /hooks/hackkit
-      if (relativeFile.includes("hooks/") || relativeFile.startsWith("use") || relativeFile.endsWith(".ts") && !relativeFile.endsWith(".tsx")) {
-        const destPath = path.join(hooksTarget, path.basename(relativeFile));
-        await fs.copy(srcPath, destPath);
-        console.log(chalk.green(`    ✅ Hook: ${path.basename(relativeFile)}`));
-      } else {
-        // Otherwise copy to /components/hackkit/Module
-        const destPath = path.join(componentsTarget, relativeFile);
         await fs.ensureDir(path.dirname(destPath));
-        await fs.copy(srcPath, destPath);
-        console.log(chalk.green(`    ✅ Component: ${relativeFile}`));
+        await fs.writeFile(destPath, content);
+        addedFiles.push(path.relative(process.cwd(), destPath));
       }
     }
 
-    // 4. Install Dependencies
+    if (addedFiles.length === 0) {
+      throw new Error(`No files extracted for module: ${module.id}. Check path: ${module.path}`);
+    }
+
+    logger.bold("Files added:");
+    addedFiles.forEach(f => logger.step(f));
+
+    // Env injection
+    if (module.env) {
+      await envManager.inject(module.env);
+    }
+
+    // Dependency installation
     const deps = module.dependencies || [];
     if (deps.length > 0) {
-      console.log(chalk.cyan(`\n🛠  Installing dependencies: ${deps.join(", ")}...`));
+      logger.bold("\nDependencies installed:");
+      deps.forEach(d => logger.step(d));
       await execa("npm", ["install", ...deps], { stdio: "inherit" });
     }
 
-    console.log(chalk.bold.green(`\n✨ Successfully installed ${module.name}!`));
+    // Update hackkit.json
+    config.modules = config.modules || {};
+    config.modules[module.id] = version;
+    await fs.writeJSON(configPath, config, { spaces: 2 });
+
+    logger.success(`${module.name} v${version} installed successfully!`);
 
   } catch (error: any) {
-    console.error(chalk.red(`❌ Installation failed: ${error.message}`));
-  } finally {
-    // Cleanup
-    await fs.remove(TEMP_DIR);
+    logger.error(`Installation failed: ${error.message}`);
   }
 }

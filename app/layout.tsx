@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   description: "Built for speed and aesthetics",
   icons: {
     icon: [
-      { url: "/logo_favicon.png", media: "(prefers-color-scheme: light)" },
-      { url: "/logo_favicon_white.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/logo_lightmode.png", media: "(prefers-color-scheme: light)" },
+      { url: "/logo_darkmode.png", media: "(prefers-color-scheme: dark)" },
     ],
   },
 };

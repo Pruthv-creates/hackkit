@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { cn } from '../../utils/cn';
 
 interface LogoProps {
@@ -23,9 +24,10 @@ export const Logo: React.FC<LogoProps> = ({
   variant = 'med',
   showText = false,
   href = "/",
-  logoPath = "/logo.png"
+  logoPath
 }) => {
   const effectiveSize = size || VARIANT_SIZES[variant];
+  
   return (
     <Link 
       href={href} 
@@ -35,12 +37,35 @@ export const Logo: React.FC<LogoProps> = ({
         className="relative flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
         style={{ height: effectiveSize }}
       >
-        <img 
-          src={logoPath} 
-          alt="Hackathon Kit Logo" 
-          className="h-full w-auto object-contain dark:invert transition-all duration-300"
-          style={{ height: effectiveSize }}
-        />
+        {logoPath ? (
+          <Image 
+            src={logoPath} 
+            alt="Logo" 
+            width={effectiveSize}
+            height={effectiveSize}
+            className="h-full w-auto object-contain transition-all duration-300"
+            priority
+          />
+        ) : (
+          <>
+            <Image 
+              src="/logo_lightmode.png" 
+              alt="Logo Light" 
+              width={effectiveSize}
+              height={effectiveSize}
+              className="h-full w-auto object-contain dark:hidden transition-all duration-300"
+              priority
+            />
+            <Image 
+              src="/logo_darkmode.png" 
+              alt="Logo Dark" 
+              width={effectiveSize}
+              height={effectiveSize}
+              className="h-full w-auto object-contain hidden dark:block transition-all duration-300"
+              priority
+            />
+          </>
+        )}
       </div>
 
       {showText && (

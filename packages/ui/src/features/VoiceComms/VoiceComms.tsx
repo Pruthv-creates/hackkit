@@ -111,7 +111,7 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                                 </div>
                             )}
                         </div>
-                        <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-2 mt-0.5">
+                        <div className="text-[9px] text-slate-500 font-bold uppercase tracking-widest flex items-center gap-2 mt-0.5">
                             {isActive ? (
                                 <>
                                     <div className="flex gap-0.5">
@@ -122,7 +122,7 @@ export const VoiceComms: React.FC<VoiceCommsProps> = ({ caseId, currentUser, onA
                                     {totalConnected + 1} Operative{totalConnected + 1 !== 1 ? "s" : ""} Linked
                                 </>
                             ) : "Encryption Layer Offline"}
-                        </p>
+                        </div>
                     </div>
                 </div>
 

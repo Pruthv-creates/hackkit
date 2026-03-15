@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { COMPONENT_REGISTRY, ComponentCategory } from '@/lib/registry';
 import { motion } from 'framer-motion';
 
-const CATEGORIES: ComponentCategory[] = ['Base UI', 'Layout', 'Auth', 'AI & Tools', 'Search & Data', 'Payment'];
+const CATEGORIES: ComponentCategory[] = ['Base UI', 'Layout', 'Auth', 'AI & Tools', 'Real-Time', 'Search & Data', 'Payment'];
 
 export const LibrarySidebar: React.FC = () => {
   const pathname = usePathname();
@@ -21,7 +21,7 @@ export const LibrarySidebar: React.FC = () => {
           return (
             <div key={category} className="space-y-3">
               <h3 className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground/50 px-3">
-                {category}
+                {category === 'Real-Time' ? 'Real-Time Components' : category}
               </h3>
               <div className="space-y-1">
                 {components.map((comp) => {

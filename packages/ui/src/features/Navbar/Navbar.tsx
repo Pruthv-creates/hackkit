@@ -18,6 +18,7 @@ interface NavbarProps {
   user?: NavbarUser | null;
   onSearch?: (query: string) => void;
   onLogout?: () => void;
+  onSwitchAccount?: () => void;
   actions?: React.ReactNode;
   className?: string;
   showThemeToggle?: boolean;
@@ -42,6 +43,7 @@ export default function Navbar({
   logoHref = "/",
   layoutId,
   onLinkClick,
+  onSwitchAccount,
 }: NavbarProps) {
   const {
     pathname,
@@ -77,6 +79,7 @@ export default function Navbar({
               isProfileOpen={isProfileOpen} 
               setIsProfileOpen={setIsProfileOpen} 
               onLogout={onLogout} 
+              onSwitchAccount={onSwitchAccount}
             />
           ) : (
             <div className="flex items-center gap-2 mr-2">

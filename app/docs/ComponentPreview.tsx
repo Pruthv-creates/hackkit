@@ -2,7 +2,11 @@
 
 import dynamic from 'next/dynamic';
 import React from 'react';
-import { Palette } from 'lucide-react';
+import { Palette, Sparkles, Lock, Bot } from 'lucide-react';
+import { useAuth } from '@/lib/hooks/useAuth';
+import { toast } from 'sonner';
+import Link from 'next/link';
+import { Button } from '@/ui';
 
 // ─── Features ────────────────────────────────────────────────────────────────
 const AIChatRaw          = dynamic(() => import('@/ui/features/AIChat').then(m => m.AIChat), { ssr: false });
@@ -17,6 +21,17 @@ const LogInRaw           = dynamic(() => import('@/ui/features/LogIn').then(m =>
 const TeamChatRaw        = dynamic(() => import('@/ui/features/TeamChat/TeamChat').then(m => m.TeamChat), { ssr: false });
 const VoiceCommsRaw      = dynamic(() => import('@/ui/features/VoiceComms/VoiceComms').then(m => m.VoiceComms), { ssr: false });
 const RazorpayRaw        = dynamic(() => import('@/ui/features/RazorpayButton').then(m => m.RazorpayButton), { ssr: false });
+
+// ─── Collaboration ───────────────────────────────────────────────────────────
+const PresenceIndicatorRaw = dynamic(() => import('@/ui/features/Collaboration').then(m => m.PresenceIndicator), { ssr: false });
+const TypingIndicatorRaw   = dynamic(() => import('@/ui/features/Collaboration').then(m => m.TypingIndicator), { ssr: false });
+const RealtimeCursorRaw    = dynamic(() => import('@/ui/features/Collaboration').then(m => m.RealtimeCursor), { ssr: false });
+const LiveNotificationsRaw = dynamic(() => import('@/ui/features/Collaboration').then(m => m.LiveNotifications), { ssr: false });
+const ActivityFeedRaw      = dynamic(() => import('@/ui/features/Collaboration').then(m => m.ActivityFeed), { ssr: false });
+const CollaborativeEditorRaw = dynamic(() => import('@/ui/features/Collaboration').then(m => m.CollaborativeEditor), { ssr: false });
+
+import { usePresence } from '@/lib/hooks/usePresence';
+import { useCursors } from '@/lib/hooks/useCursors';
 
 // ─── Primitives ───────────────────────────────────────────────────────────────
 const ButtonRaw          = dynamic(() => import('@/ui/components/Button').then(m => m.Button), { ssr: false });
@@ -36,7 +51,80 @@ const DEMO_CODE = `async function askAI(prompt: string) {
   return res.json();
 }`;
 
+function PresenceIndicatorWrapper({ currentUser }: { currentUser: any }) {
+  const { onlineUsers } = usePresence('global-presence', currentUser);
+  return <PresenceIndicatorRaw users={onlineUsers} />;
+}
+
+function RealtimeCursorWrapper({ currentUser }: { currentUser: any }) {
+  const { cursors } = useCursors('global-canvas', currentUser);
+  return (
+    <>
+      {cursors.map(cursor => (
+        <RealtimeCursorRaw key={cursor.id} {...cursor} />
+      ))}
+    </>
+  );
+}
+
+function InternalUserProfile({ onLogout }: { onLogout: () => void }) {
+  const [isOpen, setIsOpen] = React.useState(false);
+  return (
+    <UserProfileRaw 
+      user={{
+        name: 'Elon Musk',
+        email: 'elon@x.com',
+        avatar: 'https://github.com/shadcn.png'
+      }}
+      isProfileOpen={isOpen}
+      setIsProfileOpen={setIsOpen}
+      onLogout={onLogout}
+    />
+  );
+}
+
+function InternalNavbar() {
+  const [mockPath, setMockPath] = React.useState('#');
+  return (
+    <NavbarRaw
+      brandName="HACKATHON KIT"
+      logoHref="#"
+      pathname={mockPath}
+      layoutId="preview-nav-pill"
+      links={[
+        { label: 'Showcase', href: '#' },
+        { label: 'Components', href: '#components' },
+        { label: 'Templates', href: '#templates' },
+      ]}
+      onLinkClick={(href) => setMockPath(href)}
+    />
+  );
+}
+
 export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
+  const { user, loading } = useAuth();
+  
+  if (loading) return <div className="p-12 text-center text-muted-foreground animate-pulse font-black uppercase tracking-widest">Initialising Operative...</div>;
+
+  const currentUser = user ? {
+    id: user.id,
+    name: user.user_metadata?.full_name || user.email?.split('@')[0] || "Operative",
+    avatar: user.user_metadata?.avatar_url
+  } : null;
+
+  const AuthRecall = () => (
+    <div className="p-12 text-center bg-primary/5 border border-dashed border-primary/20 rounded-3xl mx-auto max-w-sm space-y-4">
+      <Lock size={40} className="mx-auto text-primary/40" />
+      <div className="space-y-1">
+        <h3 className="text-sm font-black uppercase tracking-widest">Authentication Required</h3>
+        <p className="text-xs text-muted-foreground leading-relaxed">Sign in to experience real-time collaboration with your team.</p>
+      </div>
+      <Link href="/auth" className="block">
+        <Button className="w-full font-bold uppercase tracking-widest text-[10px]">Log In</Button>
+      </Link>
+    </div>
+  );
+
   switch (id) {
     // ── Base UI ────────────────────────────────────────────────────────────────
     case 'button':
@@ -85,21 +173,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
     case 'user-profile':
       return (
         <div className="flex justify-center p-12 bg-secondary/20 rounded-2xl min-h-[400px]">
-          {(() => {
-            const [isOpen, setIsOpen] = React.useState(false);
-            return (
-              <UserProfileRaw 
-                user={{
-                  name: 'Elon Musk',
-                  email: 'elon@x.com',
-                  avatar: 'https://github.com/shadcn.png'
-                }}
-                isProfileOpen={isOpen}
-                setIsProfileOpen={setIsOpen}
-                onLogout={() => alert('Logged out!')}
-              />
-            );
-          })()}
+          <InternalUserProfile onLogout={() => toast.info('Log Out sequence initiated.')} />
         </div>
       );
     case 'page-transition':
@@ -122,23 +196,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
     case 'navbar':
       return (
         <div className="border border-border rounded-xl overflow-hidden w-full">
-          {(() => {
-            const [mockPath, setMockPath] = React.useState('#');
-            return (
-              <NavbarRaw
-                brandName="HACKATHON KIT"
-                logoHref="#"
-                pathname={mockPath}
-                layoutId="preview-nav-pill"
-                links={[
-                  { label: 'Showcase', href: '#' },
-                  { label: 'Components', href: '#components' },
-                  { label: 'Templates', href: '#templates' },
-                ]}
-                onLinkClick={(href) => setMockPath(href)}
-              />
-            );
-          })()}
+          <InternalNavbar />
         </div>
       );
     case 'footer':
@@ -175,6 +233,76 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
         </div>
       );
 
+    // ── Collaboration ─────────────────────────────────────────────────────────
+    case 'presence-indicator':
+      if (!currentUser) return <AuthRecall />;
+      return (
+        <div className="p-8 bg-secondary/10 rounded-2xl flex flex-col items-center gap-4">
+          <PresenceIndicatorWrapper currentUser={currentUser} />
+          <p className="text-[10px] font-bold text-muted-foreground uppercase opacity-40">Live Sync Active</p>
+        </div>
+      );
+    case 'typing-indicator':
+      return (
+        <div className="p-12 flex justify-center">
+          <TypingIndicatorRaw typingUsers={['Commander PR', 'Alex Agent']} />
+        </div>
+      );
+    case 'realtime-cursor':
+      if (!currentUser) return <AuthRecall />;
+      return (
+        <div className="relative w-full h-[400px] border border-dashed border-border/30 rounded-3xl bg-primary/[0.02] flex items-center justify-center overflow-hidden cursor-crosshair group">
+          <RealtimeCursorWrapper currentUser={currentUser} />
+          <div className="text-center space-y-2 select-none opacity-20 group-hover:opacity-40 transition-opacity">
+            <Bot size={48} className="mx-auto" />
+            <p className="text-xs font-black uppercase tracking-widest leading-loose">
+              Hover to broadcast position<br />
+              <span className="text-primary italic">Friend's cursors will appear here</span>
+            </p>
+          </div>
+        </div>
+      );
+    case 'live-notifications':
+      return (
+        <div className="relative h-[400px] w-full border border-dashed border-border rounded-2xl bg-muted/5 p-8 overflow-hidden">
+          <LiveNotificationsRaw 
+            notifications={[
+              { id: '1', type: 'info', title: 'System update', message: 'Encryption keys rotated 5s ago.', timestamp: new Date().toISOString() },
+              { id: '2', type: 'success', title: 'Data sync', message: 'All files promoted to main canvas.', timestamp: new Date().toISOString() },
+            ]}
+            onDismiss={() => {}}
+          />
+          <div className="text-center text-muted-foreground/30 mt-20">
+            <Sparkles size={48} className="mx-auto mb-4 opacity-10" />
+            <p className="text-sm font-body">Notification stack preview</p>
+          </div>
+        </div>
+      );
+    case 'activity-feed':
+      return (
+        <div className="flex justify-center p-8">
+          <ActivityFeedRaw 
+            events={[
+              { id: '1', user: { name: 'Commander PR' }, action: 'join', target: 'HQ Channel', timestamp: new Date().toISOString() },
+              { id: '2', user: { name: 'Alex Agent' }, action: 'edit', target: 'Budget.pdf', timestamp: new Date().toISOString() },
+              { id: '3', user: { name: 'Sarah Dev' }, action: 'create', target: 'New Thread', timestamp: new Date().toISOString() },
+            ]} 
+          />
+        </div>
+      );
+    case 'collaborative-editor':
+      if (!currentUser) return <AuthRecall />;
+      return (
+        <div className="w-full py-8">
+          <CollaborativeEditorRaw 
+            docId="demo-collab" 
+            userId={currentUser.id} 
+            userName={currentUser.name} 
+            title="Global Investigation Briefing"
+          />
+        </div>
+      );
+
     // ── AI & Tools ────────────────────────────────────────────────────────────
     case 'ai-chat':
       return <div className="max-w-md mx-auto w-full"><AIChatRaw /></div>;
@@ -194,11 +322,13 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
     case 'pdf-processor':
       return <div className="max-w-md mx-auto w-full"><PDFProcessorRaw /></div>;
     case 'team-chat':
-      return <div className="w-full max-w-4xl mx-auto"><TeamChatRaw /></div>;
+      if (!currentUser) return <AuthRecall />;
+      return <div className="w-full max-w-4xl mx-auto"><TeamChatRaw currentUser={currentUser} /></div>;
     case 'voice-comms':
+      if (!currentUser) return <AuthRecall />;
       return (
         <div className="w-full max-w-2xl mx-auto">
-          <VoiceCommsRaw caseId="demo-case" currentUser={{ id: 'user-1', name: 'Commander PR' }} />
+          <VoiceCommsRaw caseId="demo-case" currentUser={currentUser} />
         </div>
       );
     case 'theme-customizer':

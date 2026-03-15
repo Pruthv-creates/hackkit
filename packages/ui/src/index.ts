@@ -16,6 +16,7 @@ export * from './features/TeamChat/TeamChat';
 export * from './features/PDFProcessor';
 export * from './features/AgentVoiceControl';
 export * from './features/VoiceComms';
+export * from './features/Collaboration';
 export * from './features/AIDemo';
 export * from './features/ThemeCustomizer';
 export * from './features/RazorpayButton';

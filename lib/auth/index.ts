@@ -11,17 +11,14 @@ export const authConfig = {
   },
 };
 
+import { supabase } from "@/lib/supabase";
+
 export const getSession = async () => {
-  // Mock session getter
-  return {
-    user: {
-      id: '1',
-      name: 'John Doe',
-      email: 'john@example.com',
-    },
-  };
+  if (!supabase) return { user: null };
+  const { data: { session } } = await supabase.auth.getSession();
+  return session;
 };
 
 export const logout = async () => {
-  console.log('Logging out...');
+  if (supabase) await supabase.auth.signOut();
 };

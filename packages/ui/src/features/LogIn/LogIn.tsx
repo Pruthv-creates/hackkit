@@ -11,6 +11,7 @@ import { cn } from '../../utils/cn';
 
 export interface LogInLoginValues  { email: string; password: string; }
 export interface LogInRegisterValues { name: string; email: string; password: string; }
+export interface LogInOtpValues { email: string; token?: string; }
 
 export interface LogInProps {
   /** Initial mode — defaults to 'login' */
@@ -25,6 +26,10 @@ export interface LogInProps {
   // Register handlers
   onRegisterSubmit?: (values: LogInRegisterValues) => Promise<void> | void;
   onGoogleSignUp?:   ()                            => Promise<void> | void;
+
+  // OTP handlers
+  onSendOtp?:        (email: string) => Promise<void> | void;
+  onVerifyOtp?:      (email: string, token: string) => Promise<void> | void;
 
   /** Render extra fields inside the active form */
   extraFields?: React.ReactNode;
@@ -61,16 +66,21 @@ export const LogIn: React.FC<LogInProps> = ({
   onGoogleSignIn,
   onRegisterSubmit,
   onGoogleSignUp,
+  onSendOtp,
+  onVerifyOtp,
   extraFields,
 }) => {
-  const [mode, setMode]           = useState<'login' | 'register'>(defaultMode);
+  const [mode, setMode]           = useState<'login' | 'register' | 'otp' | 'verify-otp'>(defaultMode);
   const [name, setName]           = useState('');
   const [email, setEmail]         = useState('');
   const [password, setPassword]   = useState('');
+  const [token, setToken]         = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const isBusy   = loading || submitting;
   const isLogin  = mode === 'login';
+  const isOtp    = mode === 'otp';
+  const isVerify = mode === 'verify-otp';
 
   const withBusy = async (fn: () => Promise<void> | void) => {
     setSubmitting(true);
@@ -78,15 +88,28 @@ export const LogIn: React.FC<LogInProps> = ({
   };
 
   const handleSwitch = () => {
-    setMode(m => m === 'login' ? 'register' : 'login');
+    setMode(m => {
+      if (m === 'login') return 'register';
+      if (m === 'register') return 'otp';
+      return 'login';
+    });
     // Reset fields on switch to avoid confusion
-    setName(''); setEmail(''); setPassword('');
+    setName(''); setEmail(''); setPassword(''); setToken('');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isLogin) {
       if (onLoginSubmit)    withBusy(() => onLoginSubmit!({ email, password }));
+    } else if (isOtp) {
+      if (onSendOtp) {
+        withBusy(async () => {
+          await onSendOtp!(email);
+          setMode('verify-otp');
+        });
+      }
+    } else if (isVerify) {
+      if (onVerifyOtp) withBusy(() => onVerifyOtp!(email, token));
     } else {
       if (onRegisterSubmit) withBusy(() => onRegisterSubmit!({ name, email, password }));
     }
@@ -114,12 +137,16 @@ export const LogIn: React.FC<LogInProps> = ({
               transition={{ duration: 0.2 }}
             >
               <CardTitle className="text-h3 font-heading tracking-tight">
-                {isLogin ? 'Welcome Back' : 'Create Account'}
+                {isLogin ? 'Welcome Back' : isOtp ? 'Sign in with OTP' : isVerify ? 'Verify Identity' : 'Create Account'}
               </CardTitle>
               <CardDescription className="text-xs text-muted-foreground font-body leading-relaxed mt-1">
                 {isLogin
                   ? 'Sign in to continue where you left off.'
-                  : 'Join us and start your journey today.'}
+                  : isOtp 
+                    ? 'Enter your email to receive a 6-digit code.'
+                    : isVerify
+                      ? `Enter the code sent to ${email}`
+                      : 'Join us and start your journey today.'}
               </CardDescription>
             </motion.div>
           </AnimatePresence>
@@ -158,19 +185,54 @@ export const LogIn: React.FC<LogInProps> = ({
               value={email}
               onChange={e => setEmail(e.target.value)}
               required
-              disabled={isBusy}
+              disabled={isBusy || isVerify}
             />
 
-            <Input
-              label="Password"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              minLength={isLogin ? undefined : 8}
-              disabled={isBusy}
-            />
+            <AnimatePresence initial={false}>
+              {(isLogin || mode === 'register') && (
+                <motion.div
+                  key="password-field"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <Input
+                    label="Password"
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                    minLength={isLogin ? undefined : 8}
+                    disabled={isBusy}
+                  />
+                </motion.div>
+              )}
+
+              {isVerify && (
+                <motion.div
+                  key="otp-field"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <Input
+                    label="6-Digit Code"
+                    type="text"
+                    placeholder="123456"
+                    value={token}
+                    onChange={e => setToken(e.target.value)}
+                    required
+                    maxLength={6}
+                    disabled={isBusy}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {extraFields}
 
@@ -180,8 +242,8 @@ export const LogIn: React.FC<LogInProps> = ({
               loading={isBusy}
             >
               {isBusy
-                ? (isLogin ? 'Signing in…' : 'Creating account…')
-                : (isLogin ? 'Sign In' : 'Create Account')}
+                ? (isLogin ? 'Signing in…' : isOtp ? 'Sending code…' : isVerify ? 'Verifying…' : 'Creating account…')
+                : (isLogin ? 'Sign In' : isOtp ? 'Send OTP' : isVerify ? 'Verify Code' : 'Create Account')}
             </Button>
           </form>
 
@@ -204,15 +266,24 @@ export const LogIn: React.FC<LogInProps> = ({
 
         {/* ── Footer toggle ── */}
         <CardFooter className="flex flex-wrap justify-center text-xs text-muted-foreground border-t border-border/40 bg-muted/5 py-4">
-          {isLogin ? "Don't have an account?" : 'Already have an account?'}
-          {' '}
-          <button
-            type="button"
-            onClick={handleSwitch}
-            className="ml-1 text-primary hover:underline font-bold transition-colors"
-          >
-            {isLogin ? 'Sign Up' : 'Log In'}
-          </button>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center gap-1"
+            >
+              {isLogin ? "Don't have an account?" : isOtp ? "Back to password login?" : isVerify ? "Didn't get the code?" : 'Already have an account?'}
+              <button
+                type="button"
+                onClick={isVerify ? () => setMode('otp') : handleSwitch}
+                className="text-primary hover:underline font-bold transition-colors"
+              >
+                {isLogin ? 'Sign Up' : isOtp ? 'Log In' : isVerify ? 'Resend' : 'Log In'}
+              </button>
+            </motion.div>
+          </AnimatePresence>
         </CardFooter>
 
       </Card>

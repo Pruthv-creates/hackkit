@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTeamChat, Message } from '@/lib/hooks/useTeamChat';
+import { useAuth } from '@/lib/hooks/useAuth';
 import { 
   Send, 
   Users, 
@@ -35,13 +36,29 @@ const DUMMY_GROUPS: Group[] = [
   { id: 'marketing', name: 'Marketing', description: 'Campaigns and outreach', type: 'public', onlineCount: 8 },
 ];
 
+interface TeamChatProps {
+  currentUser?: {
+    id: string;
+    name: string;
+    avatar?: string;
+  };
+}
+
 const CURRENT_USER = {
-  id: 'user-' + Math.random().toString(36).substr(2, 9),
-  name: 'Pruthv',
-  avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Pruthv'
+  id: 'guest-' + Math.random().toString(36).substr(2, 9),
+  name: 'Guest Operative',
+  avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Guest'
 };
 
-export const TeamChat: React.FC = () => {
+export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => {
+  const { user: authUser } = useAuth();
+  
+  const currentUser = propUser || (authUser ? {
+    id: authUser.id,
+    name: authUser.user_metadata?.full_name || authUser.email?.split('@')[0] || "Operative",
+    avatar: authUser.user_metadata?.avatar_url
+  } : CURRENT_USER);
+
   const [selectedGroup, setSelectedGroup] = useState<Group>(DUMMY_GROUPS[0]);
   const [searchQuery, setSearchQuery] = useState('');
   

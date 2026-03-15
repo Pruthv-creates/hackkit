@@ -3,11 +3,12 @@ import {
   Palette, MousePointer2, FileText, 
   Settings, CreditCard, MessageSquare, 
   Mic, User, CheckSquare, Navigation,
-  Code2, Moon, Sparkles, Zap, ChevronsUpDown
+  Code2, Moon, Sparkles, Zap, ChevronsUpDown,
+  Activity
 } from 'lucide-react';
 import React from 'react';
 
-export type ComponentCategory = 'Layout' | 'AI & Tools' | 'Search & Data' | 'Base UI' | 'Auth' | 'Payment';
+export type ComponentCategory = 'Layout' | 'AI & Tools' | 'Search & Data' | 'Base UI' | 'Auth' | 'Payment' | 'Real-Time';
 
 export interface ModularFile {
   name: string;
@@ -230,7 +231,7 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     id: 'team-chat',
     name: 'TeamChat',
     description: 'Real-time collaborative chat with group channels and instant message broadcasting.',
-    category: 'AI & Tools',
+    category: 'Real-Time',
     icon: MessageSquare,
     difficulty: 'Advanced',
     modularStructure: [
@@ -243,13 +244,82 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
     id: 'voice-comms',
     name: 'VoiceComms',
     description: 'High-fidelity WebRTC voice communication layer with P2P mesh networking and encryption.',
-    category: 'AI & Tools',
+    category: 'Real-Time',
     icon: Mic,
     difficulty: 'Advanced',
     modularStructure: [
       { name: 'VoiceComms.tsx', type: 'file', path: 'VoiceComms/VoiceComms.tsx' },
       { name: 'PeerAudioPlayer.tsx', type: 'file', path: 'VoiceComms/PeerAudioPlayer.tsx' },
       { name: 'lib/hooks/useVoiceComms.ts', type: 'file', path: 'lib/hooks/useVoiceComms.ts' },
+    ]
+  },
+  {
+    id: 'presence-indicator',
+    name: 'PresenceIndicator',
+    description: 'Animated multi-user presence tracking with absolute status visualization and tooltips.',
+    category: 'Real-Time',
+    icon: User,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'PresenceIndicator.tsx', type: 'file', path: 'Collaboration/PresenceIndicator.tsx' },
+      { name: 'lib/hooks/usePresence.ts', type: 'file', path: 'lib/hooks/usePresence.ts' },
+    ]
+  },
+  {
+    id: 'typing-indicator',
+    name: 'TypingIndicator',
+    description: 'Dynamic typing occupancy indicator with pulse animations and name clustering.',
+    category: 'Real-Time',
+    icon: MessageSquare,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'TypingIndicator.tsx', type: 'file', path: 'Collaboration/TypingIndicator.tsx' },
+    ]
+  },
+  {
+    id: 'realtime-cursor',
+    name: 'RealtimeCursor',
+    description: 'Infinite-canvas cursor tracking with spring physics and unique user coloring.',
+    category: 'Real-Time',
+    icon: MousePointer2,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'RealtimeCursor.tsx', type: 'file', path: 'Collaboration/RealtimeCursor.tsx' },
+      { name: 'lib/hooks/useCursors.ts', type: 'file', path: 'lib/hooks/useCursors.ts' },
+    ]
+  },
+  {
+    id: 'live-notifications',
+    name: 'LiveNotifications',
+    description: 'Global notification system for real-time broadcast events with priority styling.',
+    category: 'Real-Time',
+    icon: Sparkles,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'LiveNotifications.tsx', type: 'file', path: 'Collaboration/LiveNotifications.tsx' },
+    ]
+  },
+  {
+    id: 'activity-feed',
+    name: 'ActivityFeed',
+    description: 'Live event stream with action-specific iconography and glassmorphism styling.',
+    category: 'Real-Time',
+    icon: Activity,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'ActivityFeed.tsx', type: 'file', path: 'Collaboration/ActivityFeed.tsx' },
+    ]
+  },
+  {
+    id: 'collaborative-editor',
+    name: 'CollaborativeEditor',
+    description: 'Multi-user text synchronization with broadcast edit layers and typing presence.',
+    category: 'Real-Time',
+    icon: FileText,
+    difficulty: 'Advanced',
+    modularStructure: [
+      { name: 'CollaborativeEditor.tsx', type: 'file', path: 'Collaboration/CollaborativeEditor.tsx' },
+      { name: 'lib/hooks/useCollaborativeText.ts', type: 'file', path: 'lib/hooks/useCollaborativeText.ts' },
     ]
   },
   {

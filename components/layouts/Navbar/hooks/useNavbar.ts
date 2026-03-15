@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -12,8 +14,9 @@ export interface NavbarUser {
   avatar?: string;
 }
 
-export const useNavbar = (onSearch?: (query: string) => void) => {
-  const pathname = usePathname();
+export const useNavbar = (onSearch?: (query: string) => void, initialPathname?: string) => {
+  const currentPathname = usePathname();
+  const pathname = initialPathname ?? currentPathname;
   const [mounted, setMounted] = useState(false);
   const [search, setSearch] = useState('');
   const [isProfileOpen, setIsProfileOpen] = useState(false);

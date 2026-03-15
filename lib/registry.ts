@@ -396,6 +396,35 @@ export default function AboutPage() {
   ]}
 />`,
   },
+  {
+    id: 'sidebar',
+    name: 'Sidebar',
+    description: 'Collapsible application sidebar with animated active states and grouped navigation.',
+    category: 'Layout',
+    icon: Layout,
+    difficulty: 'Modular',
+    modularStructure: [
+      { name: 'Sidebar.tsx', type: 'file', path: 'Sidebar.tsx' },
+      { name: 'components/SidebarItem.tsx', type: 'file', path: 'components/SidebarItem.tsx' },
+      { name: 'components/SidebarGroup.tsx', type: 'file', path: 'components/SidebarGroup.tsx' },
+      { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ],
+    props: [
+      { name: 'defaultCollapsed', type: 'boolean', default: 'false', description: 'Initial state of the sidebar.' },
+      { name: 'className', type: 'string', description: 'Additional classes on the sidebar container.' },
+    ],
+    usage: `import { Sidebar, SidebarItem, SidebarGroup } from '@/ui';
+import { Home, Settings } from 'lucide-react';
+
+<Sidebar>
+  <SidebarGroup label="Menu">
+    <SidebarItem icon={<Home size={18} />} label="Dashboard" active />
+  </SidebarGroup>
+  <SidebarGroup label="System">
+    <SidebarItem icon={<Settings size={18} />} label="Preferences" />
+  </SidebarGroup>
+</Sidebar>`,
+  },
 
   // ─── AUTH ────────────────────────────────────────────────────────────────────
   {

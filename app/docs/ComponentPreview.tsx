@@ -2,12 +2,14 @@
 
 import dynamic from 'next/dynamic';
 import React from 'react';
-import { Palette, Sparkles, Lock, Bot } from 'lucide-react';
+import { Palette, Sparkles, Lock, Bot, Home, Settings, Users } from 'lucide-react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { cn } from '@/ui/utils/cn';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { Button } from '@/ui';
+import { AppNavbar, AppFooter } from '@/components/layout/ClientLayout';
+import { LibrarySidebar } from './Sidebar';
 
 // ─── Features ────────────────────────────────────────────────────────────────
 const AIChatRaw          = dynamic(() => import('@/ui/features/AIChat').then(m => m.AIChat), { ssr: false });
@@ -16,6 +18,9 @@ const AgentVoiceRaw      = dynamic(() => import('@/ui/features/AgentVoiceControl
 const PDFProcessorRaw    = dynamic(() => import('@/ui/features/PDFProcessor').then(m => m.PDFProcessor), { ssr: false });
 const ThemeCustomizerRaw = dynamic(() => import('@/ui/features/ThemeCustomizer').then(m => m.ThemeCustomizer), { ssr: false });
 const NavbarRaw          = dynamic(() => import('@/ui/features/Navbar').then(m => m.Navbar), { ssr: false });
+const SidebarRaw         = dynamic(() => import('@/ui/features/Sidebar').then(m => m.Sidebar), { ssr: false });
+const SidebarItemRaw     = dynamic(() => import('@/ui/features/Sidebar').then(m => m.SidebarItem), { ssr: false });
+const SidebarGroupRaw    = dynamic(() => import('@/ui/features/Sidebar').then(m => m.SidebarGroup), { ssr: false });
 const FooterRaw          = dynamic(() => import('@/ui/features/Footer').then(m => m.Footer), { ssr: false });
 const SearchBarRaw       = dynamic(() => import('@/ui/features/SearchBar').then(m => m.SearchBar), { ssr: false });
 const LogInRaw           = dynamic(() => import('@/ui/features/LogIn').then(m => m.LogIn), { ssr: false });
@@ -147,24 +152,6 @@ function InternalUserProfile({ onLogout }: { onLogout: () => void }) {
   );
 }
 
-function InternalNavbar() {
-  const [mockPath, setMockPath] = React.useState('#');
-  return (
-    <NavbarRaw
-      brandName="HACKATHON KIT"
-      logoHref="#"
-      pathname={mockPath}
-      layoutId="preview-nav-pill"
-      links={[
-        { label: 'Showcase', href: '#' },
-        { label: 'Components', href: '#components' },
-        { label: 'Templates', href: '#templates' },
-      ]}
-      onLinkClick={(href) => setMockPath(href)}
-    />
-  );
-}
-
 export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
   const { user, loading } = useAuth();
   
@@ -194,7 +181,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       return (
         <CardRaw className="max-w-sm w-full">
           <div className="p-6 space-y-2">
-            <h3 className="font-heading text-base font-bold">Card Component</h3>
+            <h3 className="font-heading text-base">Card Component</h3>
             <p className="text-sm text-muted-foreground">A clean container for grouping related content and actions.</p>
           </div>
         </CardRaw>
@@ -233,7 +220,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       return (
         <PageTransitionRaw>
           <div className="max-w-sm mx-auto p-6 rounded-2xl bg-card border border-border text-center space-y-2">
-            <p className="font-heading font-bold">Page Transition</p>
+            <p className="font-heading">Page Transition</p>
             <p className="text-sm text-muted-foreground">This content faded &amp; slid in via Framer Motion.</p>
           </div>
         </PageTransitionRaw>
@@ -248,33 +235,23 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
     // ── Layout ────────────────────────────────────────────────────────────────
     case 'navbar':
       return (
-        <div className="border border-border rounded-xl overflow-hidden w-full">
-          <InternalNavbar />
+        <div className="border border-border rounded-xl overflow-hidden w-full relative z-20">
+          <AppNavbar />
+        </div>
+      );
+    case 'sidebar':
+      return (
+        <div className="flex border border-border rounded-xl bg-card overflow-hidden w-full max-w-lg mx-auto shadow-sm relative z-10 h-[500px]">
+          <LibrarySidebar />
+          <div className="p-6 text-sm text-muted-foreground flex flex-col items-center justify-center flex-1">
+            Component Area
+          </div>
         </div>
       );
     case 'footer':
       return (
-        <div className="border border-border rounded-xl overflow-hidden w-full">
-          <FooterRaw
-            brandName="HACKATHON KIT"
-            brandDescription="Empowering developers to build beautiful projects."
-            sections={[
-              {
-                title: 'Product',
-                links: [
-                  { label: 'Features', href: '#' },
-                  { label: 'Pricing', href: '#' },
-                ],
-              },
-              {
-                title: 'Legal',
-                links: [
-                  { label: 'Privacy', href: '#' },
-                  { label: 'Terms', href: '#' },
-                ],
-              },
-            ]}
-          />
+        <div className="border border-border rounded-xl overflow-hidden w-full relative z-10">
+          <AppFooter />
         </div>
       );
 
@@ -306,7 +283,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       return typingContent;
     case 'realtime-cursor':
       const cursorContent = (
-        <div className="relative w-full h-[400px] border border-dashed border-border/30 rounded-3xl bg-primary/[0.02] flex items-center justify-center overflow-hidden cursor-crosshair group">
+        <div className="relative w-full h-[400px] border border-dashed border-border/30 rounded-3xl bg-primary/5 flex items-center justify-center overflow-hidden cursor-crosshair group">
           <RealtimeCursorWrapper currentUser={displayUser} />
           <div className="text-center space-y-2 select-none opacity-20 group-hover:opacity-40 transition-opacity">
             <Bot size={48} className="mx-auto" />

@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/ui";
 
-function NavbarWrapper() {
+export function AppNavbar() {
   const { user, signOut } = useAuth();
   const router = useRouter();
   
@@ -44,33 +44,39 @@ function NavbarWrapper() {
   );
 }
 
+export function AppFooter() {
+  return (
+    <Footer 
+      brandDescription="The premium starter kit for elite hackathon projects."
+      sections={[
+        {
+          title: "Product",
+          links: [
+            { label: "Features", href: "#" },
+            { label: "Components", href: "#" },
+            { label: "Templates", href: "#" }
+          ]
+        },
+        {
+          title: "Company",
+          links: [
+            { label: "About", href: "#" },
+            { label: "Privacy", href: "#" },
+            { label: "Terms", href: "#" }
+          ]
+        }
+      ]}
+    />
+  );
+}
+
 export function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
       <ThemeManager>
-        <NavbarWrapper />
+        <AppNavbar />
         {children}
-        <Footer 
-          brandDescription="The premium starter kit for elite hackathon projects."
-          sections={[
-            {
-              title: "Product",
-              links: [
-                { label: "Features", href: "#" },
-                { label: "Components", href: "#" },
-                { label: "Templates", href: "#" }
-              ]
-            },
-            {
-              title: "Company",
-              links: [
-                { label: "About", href: "#" },
-                { label: "Privacy", href: "#" },
-                { label: "Terms", href: "#" }
-              ]
-            }
-          ]}
-        />
+        <AppFooter />
         <Toaster position="top-right" richColors />
         <ThemeCustomizer />
       </ThemeManager>

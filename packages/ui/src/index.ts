@@ -22,6 +22,7 @@ export * from './features/ThemeCustomizer';
 export * from './features/RazorpayButton';
 export * from './features/Navbar';
 export * from './features/Footer';
+export * from './features/Sidebar';
 export * from './features/SearchBar';
 export * from './features/LogIn';
 export * from './features/ScraperService';

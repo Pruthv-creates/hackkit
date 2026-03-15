@@ -1,19 +1,15 @@
 import chalk from "chalk";
 import { execa } from "execa";
-import { COMPONENT_REGISTRY } from "../../../../lib/registry";
 import path from "path";
 import fs from "fs-extra";
+import fetch from "node-fetch";
+import AdmZip from "adm-zip";
+import { fetchRegistry, RemoteModule } from "../utils/registry";
+
+const REPO_ZIP_URL = "https://github.com/Pruthv-creates/hackathon-starter-kit/archive/refs/heads/main.zip";
+const TEMP_DIR = path.join(process.cwd(), ".hackkit-tmp");
 
 export async function add(moduleId: string) {
-  const module = COMPONENT_REGISTRY.find((m) => m.id === moduleId);
-
-  if (!module) {
-    console.error(chalk.red(`❌ Module "${moduleId}" not found in registry.`));
-    process.exit(1);
-  }
-
-  console.log(chalk.blue(`📦 Adding ${chalk.bold(module.name)}...`));
-
   const configPath = path.join(process.cwd(), "hackkit.json");
   if (!(await fs.pathExists(configPath))) {
     console.error(chalk.red("❌ hackkit.json not found. Please run 'npx hackkit init' first."));
@@ -21,75 +17,78 @@ export async function add(moduleId: string) {
   }
 
   const config = await fs.readJSON(configPath);
-  const targetDir = path.join(process.cwd(), config.componentsPath, module.name);
-  
-  // Determine source base path
-  const UI_SRC = path.join(process.cwd(), "packages/ui/src");
-  let sourceBaseDir = "";
-  
-  if (module.category === "Base UI") {
-    sourceBaseDir = path.join(UI_SRC, "components", module.name);
-  } else {
-    // For Features, Real-time, etc. they are usually in features/
-    sourceBaseDir = path.join(UI_SRC, "features", module.name);
+  const modules = await fetchRegistry(config.registryUri);
+
+  const module = modules.find((m) => m.id === moduleId);
+  if (!module) {
+    console.error(chalk.red(`❌ Module "${moduleId}" not found.`));
+    return;
   }
 
-  // Fallback check if it doesn't exist in either
-  if (!(await fs.pathExists(sourceBaseDir))) {
-     // Try other common locations or just check directory existence
-     const altFeaturePath = path.join(UI_SRC, "features", module.id.charAt(0).toUpperCase() + module.id.slice(1));
-     if (await fs.pathExists(altFeaturePath)) sourceBaseDir = altFeaturePath;
-  }
+  console.log(chalk.blue(`🚀 Installing ${chalk.bold(module.name)} from GitHub...`));
 
-  console.log(chalk.dim(`  Source: ${sourceBaseDir}`));
-  console.log(chalk.dim(`  Target: ${targetDir}`));
+  try {
+    // 1. Download Repo Zip
+    console.log(chalk.dim("  ⬇️  Downloading repository..."));
+    const response = await fetch(REPO_ZIP_URL);
+    if (!response.ok) throw new Error(`Download failed: ${response.statusText}`);
+    const buffer = await response.buffer();
 
-  await fs.ensureDir(targetDir);
+    // 2. Extract to temp
+    await fs.ensureDir(TEMP_DIR);
+    const zip = new AdmZip(buffer);
+    zip.extractAllTo(TEMP_DIR, true);
 
-  // Copy files based on modularStructure
-  for (const file of module.modularStructure) {
-    // Some paths in registry might be absolute or relative to project root
-    // For simplicity in this CLI, we'll try to resolve them
-    let srcFile = path.join(sourceBaseDir, file.path);
-    
-    // Check if the path is already absolute or relative to project root (like scraper-service)
-    if (file.path.startsWith("scraper-service")) {
-        srcFile = path.join(process.cwd(), file.path);
-    } else if (file.path.startsWith("lib/")) {
-        srcFile = path.join(process.cwd(), file.path);
+    const extractedRoot = path.join(TEMP_DIR, "hackathon-starter-kit-main");
+    const moduleSourcePath = path.join(extractedRoot, module.path);
+
+    if (!(await fs.pathExists(moduleSourcePath))) {
+      throw new Error(`Module path ${module.path} not found in repository.`);
     }
 
-    const destFile = path.join(targetDir, file.path);
+    // 3. Selective Copying (Components vs Hooks)
+    console.log(chalk.dim("  📂 Distributing files..."));
+    const componentsTarget = path.join(process.cwd(), "components", "hackkit", module.name);
+    const hooksTarget = path.join(process.cwd(), "hooks", "hackkit");
 
-    if (await fs.pathExists(srcFile)) {
-      await fs.ensureDir(path.dirname(destFile));
-      await fs.copy(srcFile, destFile);
-      console.log(chalk.green(`  ✅ Added ${file.name}`));
-    } else {
-      console.warn(chalk.yellow(`  ⚠️  File ${file.name} not found at ${srcFile}`));
+    await fs.ensureDir(componentsTarget);
+    await fs.ensureDir(hooksTarget);
+
+    const files = await fs.readdir(moduleSourcePath, { recursive: true }) as string[];
+
+    for (const relativeFile of files) {
+      const srcPath = path.join(moduleSourcePath, relativeFile);
+      const stat = await fs.stat(srcPath);
+
+      if (stat.isDirectory()) continue;
+
+      // Logic: If file is in a 'hooks' folder, copy to /hooks/hackkit
+      if (relativeFile.includes("hooks/") || relativeFile.startsWith("use") || relativeFile.endsWith(".ts") && !relativeFile.endsWith(".tsx")) {
+        const destPath = path.join(hooksTarget, path.basename(relativeFile));
+        await fs.copy(srcPath, destPath);
+        console.log(chalk.green(`    ✅ Hook: ${path.basename(relativeFile)}`));
+      } else {
+        // Otherwise copy to /components/hackkit/Module
+        const destPath = path.join(componentsTarget, relativeFile);
+        await fs.ensureDir(path.dirname(destPath));
+        await fs.copy(srcPath, destPath);
+        console.log(chalk.green(`    ✅ Component: ${relativeFile}`));
+      }
     }
-  }
 
-  // Detect and Install Dependencies (Mock logic - in a real app we'd parse imports or have a deps field)
-  // For this demo, we'll look for keywords
-  const depsToInstall: string[] = [];
-  if (module.id.includes("chat") || module.id.includes("editor") || module.id.includes("cursor")) {
-    depsToInstall.push("@supabase/supabase-js");
-  }
-  if (module.id.includes("comms") || module.id.includes("voice")) {
-    depsToInstall.push("lucide-react", "framer-motion");
-  }
-
-  if (depsToInstall.length > 0) {
-    console.log(chalk.cyan(`\n🛠  Installing dependencies: ${depsToInstall.join(", ")}...`));
-    try {
-      await execa("npm", ["install", ...depsToInstall], { stdio: "inherit" });
-    } catch (e) {
-      console.error(chalk.red("❌ Failed to install dependencies."));
+    // 4. Install Dependencies
+    const deps = module.dependencies || [];
+    if (deps.length > 0) {
+      console.log(chalk.cyan(`\n🛠  Installing dependencies: ${deps.join(", ")}...`));
+      await execa("npm", ["install", ...deps], { stdio: "inherit" });
     }
-  }
 
-  console.log(chalk.bold.green(`\n✨ Successfully added ${module.name} to your project!`));
-  console.log(chalk.white(`Import it using:`));
-  console.log(chalk.cyan(`import { ${module.name} } from "@/components/hackkit/${module.name}";`));
+    console.log(chalk.bold.green(`\n✨ Successfully installed ${module.name}!`));
+
+  } catch (error: any) {
+    console.error(chalk.red(`❌ Installation failed: ${error.message}`));
+  } finally {
+    // Cleanup
+    await fs.remove(TEMP_DIR);
+  }
 }

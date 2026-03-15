@@ -11,7 +11,7 @@ export async function init() {
     componentsPath: "./components/hackkit",
     libPath: "./lib/hackkit",
     hooksPath: "./hooks/hackkit",
-    registryUri: "https://raw.githubusercontent.com/Pruthv-creates/website-template/main/lib/registry.ts"
+    registryUri: "https://raw.githubusercontent.com/Pruthv-creates/hackathon-starter-kit/main/registry/modules.json"
   };
 
   if (await fs.pathExists(configPath)) {

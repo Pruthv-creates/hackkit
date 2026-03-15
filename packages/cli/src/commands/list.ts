@@ -1,13 +1,24 @@
 import chalk from "chalk";
-import { COMPONENT_REGISTRY } from "../../../../lib/registry";
+import fs from "fs-extra";
+import path from "path";
+import { fetchRegistry } from "../utils/registry";
 
 export async function list() {
+  const configPath = path.join(process.cwd(), "hackkit.json");
+  let registryUrl = undefined;
+  
+  if (await fs.pathExists(configPath)) {
+    const config = await fs.readJSON(configPath);
+    registryUrl = config.registryUri;
+  }
+
+  const modules = await fetchRegistry(registryUrl);
+
   console.log(chalk.bold.blue("\n📦 Available Hackathon Kit Modules:\n"));
   
-  // Group by category
   const categories: Record<string, any[]> = {};
   
-  COMPONENT_REGISTRY.forEach(item => {
+  modules.forEach(item => {
     if (!categories[item.category]) {
       categories[item.category] = [];
     }

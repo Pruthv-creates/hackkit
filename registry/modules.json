@@ -1,0 +1,26 @@
+[
+  {
+    "id": "team-chat",
+    "name": "TeamChat",
+    "description": "Real-time collaborative chat with group channels and instant message broadcasting.",
+    "category": "Real-Time",
+    "path": "packages/ui/src/features/TeamChat",
+    "dependencies": ["@supabase/supabase-js", "lucide-react", "framer-motion"]
+  },
+  {
+    "id": "collaborative-editor",
+    "name": "CollaborativeEditor",
+    "description": "Multi-user text synchronization with broadcast edit layers and typing presence.",
+    "category": "Real-Time",
+    "path": "packages/ui/src/features/Collaboration",
+    "dependencies": ["@supabase/supabase-js", "lucide-react", "framer-motion"]
+  },
+  {
+    "id": "button",
+    "name": "Button",
+    "description": "Animated primitive with multiple variants, sizes, and loading states.",
+    "category": "Base UI",
+    "path": "packages/ui/src/components/Button",
+    "dependencies": ["lucide-react", "class-variance-authority", "tailwind-merge", "clsx"]
+  }
+]

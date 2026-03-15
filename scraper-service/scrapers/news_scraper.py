@@ -3,6 +3,8 @@ from bs4 import BeautifulSoup
 from typing import Optional, Dict, Any
 from models.page_data import PageData
 from utils.html_cleaner import clean_html
+from utils.link_extractor import extract_internal_links
+from urllib.parse import urljoin
 
 class NewsScraper:
     def __init__(self, timeout: int = 10):
@@ -17,7 +19,8 @@ class NewsScraper:
         """
         try:
             print(f"Scraping news: {url}")
-            response = requests.get(url, headers=self.headers, timeout=self.timeout)
+            # SSL verification disabled for local dev environments
+            response = requests.get(url, headers=self.headers, timeout=self.timeout, verify=False)
             response.raise_for_status()
             
             html = response.text
@@ -35,9 +38,11 @@ class NewsScraper:
             else:
                 text_content = clean_html(html)
                 
-            image_urls = [img['src'] for img in soup.find_all('img', src=True) if self._is_article_image(img)]
+            image_urls = [urljoin(url, img['src']) for img in soup.find_all('img', src=True) if self._is_article_image(img)]
             word_count = len(text_content.split())
             reading_time = max(1, round(word_count / 225))
+            
+            links = extract_internal_links(url, html)
             
             metadata = {
                 "headline": headline,
@@ -54,6 +59,7 @@ class NewsScraper:
                 url=url,
                 title=headline,
                 text=text_content,
+                links=links,
                 metadata=metadata
             )
         except Exception as e:
@@ -68,7 +74,7 @@ class NewsScraper:
         return soup.title.string if soup.title else "Untitled Article"
 
     def _get_author(self, soup):
-        author_meta = soup.find('meta', name='author')
+        author_meta = soup.find('meta', attrs={'name': 'author'})
         if author_meta: return author_meta['content']
         # Try finding common author classes
         author_tag = soup.select_one('.author, .byline, [rel="author"]')

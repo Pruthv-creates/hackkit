@@ -4,6 +4,7 @@ from typing import Optional
 from models.page_data import PageData
 from utils.html_cleaner import clean_html
 from utils.link_extractor import extract_internal_links
+from urllib.parse import urljoin
 
 class GenericScraper:
     def __init__(self, timeout: int = 10):
@@ -18,7 +19,8 @@ class GenericScraper:
         """
         try:
             print(f"Scraping generic: {url}")
-            response = requests.get(url, headers=self.headers, timeout=self.timeout)
+            # SSL verification disabled for local dev environments where certs might be missing (macOS)
+            response = requests.get(url, headers=self.headers, timeout=self.timeout, verify=False)
             response.raise_for_status()
             
             html = response.text
@@ -35,7 +37,7 @@ class GenericScraper:
             word_count = len(cleaned_text.split())
             reading_time = max(1, round(word_count / 225)) # Avg reading speed
             
-            top_images = [img['src'] for img in soup.find_all('img', src=True) if '.jpg' in img['src'] or '.png' in img['src']][:4]
+            top_images = [urljoin(url, img['src']) for img in soup.find_all('img', src=True) if '.jpg' in img['src'] or '.png' in img['src']][:4]
             
             metadata = {
                 "description": description,

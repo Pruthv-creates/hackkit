@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 from typing import Optional, Dict, Any
 from datetime import datetime
 from models.page_data import PageData
+from utils.link_extractor import extract_internal_links
 
 class FinanceScraper:
     def __init__(self, timeout: int = 10):
@@ -17,7 +18,8 @@ class FinanceScraper:
         """
         try:
             print(f"Scraping finance: {url}")
-            response = requests.get(url, headers=self.headers, timeout=self.timeout)
+            # SSL verification disabled for local dev environments
+            response = requests.get(url, headers=self.headers, timeout=self.timeout, verify=False)
             response.raise_for_status()
             
             html = response.text
@@ -35,10 +37,13 @@ class FinanceScraper:
                 "scraped_at": datetime.utcnow().isoformat()
             }
             
+            links = extract_internal_links(url, html)
+            
             return PageData(
                 url=url,
                 title=f"Financial Data: {stock_name}",
                 text=f"Stock: {stock_name} | Price: {price} | Change: {change}",
+                links=links,
                 metadata=metadata
             )
         except Exception as e:
@@ -55,9 +60,10 @@ class FinanceScraper:
         price_tag = soup.select_one('[data-field="regularMarketPrice"], .price, .last-price')
         if not price_tag:
             # Fallback: look for text with currency symbols
-            for tag in soup.find_all(['span', 'div'], string=True):
-                if any(c in tag.string for c in ['$', '€', '£']):
-                    return tag.string.strip()
+            for tag in soup.find_all(['span', 'div']):
+                text = tag.get_text().strip()
+                if any(c in text for c in ['$', '€', '£']) and len(text) < 20:
+                    return text
         return price_tag.get_text().strip() if price_tag else "N/A"
 
     def _extract_change(self, soup):

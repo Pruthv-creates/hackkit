@@ -23,6 +23,8 @@ def extract_internal_links(base_url: str, html_content: str) -> List[str]:
         if parsed_url.netloc == base_domain:
             # Remove fragments to avoid duplicates
             clean_url = f"{parsed_url.scheme}://{parsed_url.netloc}{parsed_url.path}"
+            if clean_url.endswith('/') and len(parsed_url.path) > 1:
+                clean_url = clean_url.rstrip('/')
             if parsed_url.query:
                 clean_url += f"?{parsed_url.query}"
             internal_links.add(clean_url)

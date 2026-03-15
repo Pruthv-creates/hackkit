@@ -7,7 +7,7 @@ import {
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Button, CodeSnippet } from '@/ui';
-import { Message } from './types';
+import { Message } from '../types';
 import { toast } from 'sonner';
 import { saveAs } from 'file-saver';
 

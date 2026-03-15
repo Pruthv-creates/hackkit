@@ -20,83 +20,119 @@ export default function AuthPage() {
   }, [user, authLoading, router]);
 
   const handleLogin = async (values: LogInLoginValues) => {
-    if (!supabase) return;
+    if (!supabase) {
+      toast.error("Configuration Error", { description: "Authentication is not configured. Please check your .env variables." });
+      return;
+    }
     setError(null);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: values.email,
-      password: values.password,
-    });
-    if (error) {
-      setError(error.message);
-      toast.error("Login Failed", { description: error.message });
-    } else {
-      toast.success("Agent Verified", { description: "Session initialized successfully." });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: values.email,
+        password: values.password,
+      });
+      if (error) {
+        setError(error.message);
+        toast.error("Login Failed", { description: error.message });
+      } else {
+        toast.success("Agent Verified", { description: "Session initialized successfully." });
+      }
+    } catch (err: any) {
+      const msg = err.message || "An unexpected error occurred.";
+      setError(msg);
+      toast.error("Login Failed", { description: msg });
     }
   };
 
   const handleRegister = async (values: LogInRegisterValues) => {
-    if (!supabase) return;
+    if (!supabase) {
+      toast.error("Configuration Error", { description: "Authentication is not configured. Please check your .env variables." });
+      return;
+    }
     setError(null);
-    const { error } = await supabase.auth.signUp({
-      email: values.email,
-      password: values.password,
-      options: {
-        data: {
-          full_name: values.name,
+    try {
+      const { error } = await supabase.auth.signUp({
+        email: values.email,
+        password: values.password,
+        options: {
+          data: {
+            full_name: values.name,
+          },
         },
-      },
-    });
-    if (error) {
-      setError(error.message);
-      toast.error("Registration Failed", { description: error.message });
-    } else {
-      toast.success("Account Created", {
-        description: "Check your email for the confirmation link!"
       });
+      if (error) {
+        setError(error.message);
+        toast.error("Registration Failed", { description: error.message });
+      } else {
+        toast.success("Account Created", {
+          description: "Check your email for the confirmation link!"
+        });
+      }
+    } catch (err: any) {
+      const msg = err.message || "An unexpected error occurred.";
+      setError(msg);
+      toast.error("Registration Failed", { description: msg });
     }
   };
   const handleSendOtp = async (email: string) => {
-    if (!supabase) return;
+    if (!supabase) {
+      toast.error("Configuration Error", { description: "Authentication is not configured. Please check your .env variables." });
+      return;
+    }
     setError(null);
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        shouldCreateUser: true,
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+          shouldCreateUser: true,
+        }
+      });
+      if (error) {
+        setError(error.message);
+        toast.error("OTP Failed", { description: error.message });
+      } else {
+        toast.success("Code Sent", { description: "Check your email for the 6-digit code." });
       }
-    });
-    if (error) {
-      setError(error.message);
-      toast.error("OTP Failed", { description: error.message });
-    } else {
-      toast.success("Code Sent", { description: "Check your email for the 6-digit code." });
+    } catch (err: any) {
+      const msg = err.message || "An unexpected error occurred.";
+      setError(msg);
+      toast.error("OTP Failed", { description: msg });
     }
   };
 
   const handleVerifyOtp = async (email: string, token: string) => {
-    if (!supabase) return;
+    if (!supabase) {
+      toast.error("Configuration Error", { description: "Authentication is not configured. Please check your .env variables." });
+      return;
+    }
     setError(null);
-    const { error } = await supabase.auth.verifyOtp({
-      email,
-      token,
-      type: 'signup',
-    });
-
-    if (error) {
-      const { error: secondError } = await supabase.auth.verifyOtp({
+    try {
+      const { error } = await supabase.auth.verifyOtp({
         email,
         token,
-        type: 'magiclink',
+        type: 'signup',
       });
-      
-      if (secondError) {
-        setError(secondError.message);
-        toast.error("Verification Failed", { description: secondError.message });
-        return;
+
+      if (error) {
+        const { error: secondError } = await supabase.auth.verifyOtp({
+          email,
+          token,
+          type: 'magiclink',
+        });
+        
+        if (secondError) {
+          setError(secondError.message);
+          toast.error("Verification Failed", { description: secondError.message });
+          return;
+        }
       }
+      
+      toast.success("Verification Successful", { description: "Agent authenticated." });
+      router.push("/");
+    } catch (err: any) {
+      const msg = err.message || "An unexpected error occurred.";
+      setError(msg);
+      toast.error("Verification Failed", { description: msg });
     }
-    
-    toast.success("Verification Successful", { description: "Agent authenticated." });
-    router.push("/");
   };
 
   if (authLoading) return <div className="h-screen flex items-center justify-center">Loading...</div>;

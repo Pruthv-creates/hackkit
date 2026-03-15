@@ -164,7 +164,9 @@ export function useTeamChat(caseId: string, currentUser: { id: string, name: str
         fetchMessages();
 
         return () => {
-            if (supabase) supabase.removeChannel(channel);
+            if (supabase) {
+                supabase.removeChannel(channel);
+            }
             clearInterval(interval);
         };
     }, [caseId, fetchMessages, currentUser.id, currentUser.name]);

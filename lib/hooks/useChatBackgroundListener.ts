@@ -6,7 +6,7 @@ export function useChatBackgroundListener(caseId: string | null) {
     const { incrementUnreadMessagesCount } = useInvestigationStore();
 
     useEffect(() => {
-        if (!caseId) return;
+        if (!caseId || !supabase) return;
 
         const channel = supabase
             .channel(`chat:${caseId}`)
@@ -32,7 +32,9 @@ export function useChatBackgroundListener(caseId: string | null) {
             .subscribe();
 
         return () => {
-            supabase.removeChannel(channel);
+            if (supabase) {
+                supabase.removeChannel(channel);
+            }
         };
     }, [caseId, incrementUnreadMessagesCount]);
 }

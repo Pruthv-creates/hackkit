@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { useCollaborativeText, RemoteUser } from "@/lib/hooks/useCollaborativeText";
+import { useCollaborativeText, RemoteUser, TextOperation } from "@/lib/hooks/useCollaborativeText";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileEdit, Sparkles, Users, MousePointer2 } from "lucide-react";
 import { cn } from "../../utils/cn";
@@ -56,8 +56,8 @@ const RemoteCursor = ({ user, textareaRef }: { user: RemoteUser, textareaRef: Re
     const mirrorRect = mirror.getBoundingClientRect();
     
     setCoords({
-      x: markerRect.left - mirrorRect.left + 32, // adding padding
-      y: markerRect.top - mirrorRect.top + 32
+      x: markerRect.left - mirrorRect.left + 40, // adding padding
+      y: markerRect.top - mirrorRect.top + 40
     });
 
     document.body.removeChild(mirror);
@@ -87,13 +87,69 @@ export const CollaborativeEditor: React.FC<CollaborativeEditorProps> = ({
   userName,
   title = "Untitled Document",
 }) => {
-  const { content, updateContent, updateCursor, remoteUsers, isTyping, setTypingStatus, userColor } = useCollaborativeText(docId, userId, userName);
+  const { content, setContent, lastOp, applyOperation, updateCursor, remoteUsers, isTyping, setTypingStatus, userColor } = useCollaborativeText(docId, userId, userName);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const prevContentRef = useRef(content);
+
+  useEffect(() => {
+    prevContentRef.current = content;
+  }, [content]);
+
+  // Apply Operational Transformation (OT) to preserve local cursor during remote edits
+  React.useLayoutEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea || !lastOp) return;
+
+    const op = lastOp;
+    const currentPos = textarea.selectionStart;
+    let newPos = currentPos;
+
+    if (op.userId !== userId) {
+      if (op.type === 'insert' && op.index <= currentPos) {
+        newPos += (op.text?.length || 0);
+      } else if (op.type === 'delete' && op.index < currentPos) {
+        const opLen = op.length || 0;
+        if (op.index + opLen <= currentPos) {
+          newPos -= opLen;
+        } else {
+           newPos = op.index;
+        }
+      }
+
+      if (newPos !== currentPos) {
+        textarea.setSelectionRange(newPos, newPos);
+      }
+    }
+  }, [content, userId, lastOp]);
+
+  // Handle local text changes by calculating deltas (Google Docs style)
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    updateContent(e.target.value, userId);
-    updateCursor(e.target.selectionStart, e.target.selectionEnd);
+    const nextValue = e.target.value;
+    const prevValue = prevContentRef.current;
+    const selectionStart = e.target.selectionStart;
+    
+    // Simple diff calculation
+    if (nextValue.length > prevValue.length) {
+      // Insertion
+      const diffLen = nextValue.length - prevValue.length;
+      const index = selectionStart - diffLen;
+      const text = nextValue.slice(index, selectionStart);
+      
+      const op = { type: 'insert' as const, index, text };
+      applyOperation(op);
+    } else if (nextValue.length < prevValue.length) {
+      // Deletion
+      const diffLen = prevValue.length - nextValue.length;
+      const index = selectionStart;
+      
+      const op = { type: 'delete' as const, index, length: diffLen };
+      applyOperation(op);
+    }
+    
+    setContent(nextValue);
+    updateCursor(selectionStart, e.target.selectionEnd);
   };
 
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -140,7 +196,7 @@ export const CollaborativeEditor: React.FC<CollaborativeEditorProps> = ({
             <h3 className="text-base font-black uppercase tracking-[0.1em]">{title}</h3>
             <p className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse ring-4 ring-emerald-500/10" />
-              Collaborative Session Live
+              Multi-Agent Sync Active
             </p>
           </div>
         </div>
@@ -220,7 +276,7 @@ export const CollaborativeEditor: React.FC<CollaborativeEditorProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="opacity-60">Sync Gateway Status</span>
+          <span className="opacity-60">P2P Broadcast Active</span>
           <div className="flex gap-1.5 item-center h-full">
             {[1, 2, 3].map((i) => (
               <motion.div 

@@ -56,7 +56,7 @@ export default function Navbar({
 
   return (
     <nav className={`border-b border-border bg-background sticky top-0 z-50 ${className}`}>
-      <div className="w-full flex h-24 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="w-full flex h-18 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left — Logo only */}
         <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
 

@@ -8,12 +8,13 @@ interface LogoProps {
   variant?: 'small' | 'med' | 'big';
   showText?: boolean;
   href?: string;
+  logoPath?: string;
 }
 
 const VARIANT_SIZES = {
-  small: 24,
-  med: 40,
-  big: 64
+  small: 36,
+  med: 60,
+  big: 84
 };
 
 export const Logo: React.FC<LogoProps> = ({ 
@@ -21,7 +22,8 @@ export const Logo: React.FC<LogoProps> = ({
   size,
   variant = 'med',
   showText = false,
-  href = "/"
+  href = "/",
+  logoPath = "/logo.png"
 }) => {
   const effectiveSize = size || VARIANT_SIZES[variant];
   return (
@@ -34,7 +36,7 @@ export const Logo: React.FC<LogoProps> = ({
         style={{ height: effectiveSize }}
       >
         <img 
-          src="/logo_navbar.png" 
+          src={logoPath} 
           alt="Hackathon Kit Logo" 
           className="h-full w-auto object-contain dark:invert transition-all duration-300"
           style={{ height: effectiveSize }}

@@ -85,6 +85,18 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
   
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const emojiPickerRef = React.useRef<HTMLDivElement>(null);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (emojiPickerRef.current && !emojiPickerRef.current.contains(event.target as Node)) {
+        setShowEmojiPicker(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -233,57 +245,75 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
                       <span className="text-[9px] text-muted-foreground">{new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>
                     <div className={cn(
-                      "px-4 py-2.5 rounded-2xl text-sm shadow-sm",
+                      "px-1 py-1 rounded-2xl text-sm shadow-sm transition-all overflow-hidden",
                       isMe 
                         ? "bg-primary text-primary-foreground rounded-tr-none" 
                         : "bg-muted/80 backdrop-blur-sm text-foreground rounded-tl-none border border-primary/5"
                     )}>
-                      {msg.message_type === 'text' && msg.content}
+                      {msg.message_type === 'text' && (
+                        <div className="px-3 py-1.5">{msg.content}</div>
+                      )}
                       
                       {msg.message_type === 'image' && (
-                        <div className="space-y-2">
+                        <div className="relative group/img overflow-hidden rounded-xl">
                           <img 
                             src={msg.file_url} 
                             alt="attachment" 
-                            className="max-w-full rounded-lg border border-primary/10 shadow-lg cursor-zoom-in hover:brightness-110 transition-all" 
+                            className="max-w-full min-w-[200px] h-auto object-cover hover:scale-105 transition-transform duration-500 rounded-xl" 
                           />
-                          {msg.content && <p className="text-xs opacity-80">{msg.content}</p>}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-3">
+                            <div className="flex items-center justify-between w-full">
+                              <span className="text-[10px] font-bold text-white truncate max-w-[150px] uppercase tracking-wider">
+                                {msg.content || 'Image data'}
+                              </span>
+                              <a 
+                                href={msg.file_url} 
+                                download 
+                                target="_blank"
+                                className="h-6 w-6 flex items-center justify-center rounded-lg hover:bg-white/20 text-white transition-colors"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                              </a>
+                            </div>
+                          </div>
                         </div>
                       )}
 
-                      {msg.message_type === 'pdf' && (
+                      {(msg.message_type === 'pdf' || msg.message_type === 'file') && (
                         <a 
                           href={msg.file_url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="flex items-center gap-3 p-3 rounded-xl bg-background/20 hover:bg-background/40 transition-colors border border-primary/10 group"
+                          className={cn(
+                            "flex items-center gap-3 p-2.5 min-w-[240px] group/file transition-all rounded-xl",
+                            isMe ? "hover:bg-white/10" : "hover:bg-primary/5"
+                          )}
                         >
-                          <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center text-red-500">
-                            <FileText className="w-6 h-6" />
+                          <div className={cn(
+                            "w-12 h-12 rounded-xl flex items-center justify-center shadow-inner",
+                            msg.message_type === 'pdf' ? "bg-red-500/20 text-red-400" : "bg-primary/20 text-primary"
+                          )}>
+                            {msg.message_type === 'pdf' ? <FileText className="w-7 h-7" /> : <File className="w-7 h-7" />}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-semibold truncate uppercase tracking-widest">{msg.content || 'Document.pdf'}</p>
-                            <p className="text-[9px] opacity-60">PDF Document</p>
+                            <p className={cn(
+                              "text-[11px] font-black uppercase tracking-widest truncate mb-0.5",
+                              isMe ? "text-primary-foreground" : "text-foreground"
+                            )}>
+                              {msg.content || 'Attachment'}
+                            </p>
+                            <div className="flex items-center gap-2">
+                                <span className="text-[9px] opacity-60 uppercase font-bold tracking-tighter">
+                                    {msg.message_type === 'pdf' ? 'Secure PDF' : 'Encrypted Link'}
+                                </span>
+                                <div className="w-1 h-1 rounded-full bg-current opacity-20" />
+                                <span className="text-[9px] opacity-40">Ready for promotion</span>
+                            </div>
                           </div>
-                          <Download className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </a>
-                      )}
-
-                      {msg.message_type === 'file' && (
-                        <a 
-                          href={msg.file_url} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-3 p-3 rounded-xl bg-background/20 hover:bg-background/40 transition-colors border border-primary/10 group"
-                        >
-                          <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
-                            <File className="w-6 h-6" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-xs font-semibold truncate uppercase tracking-widest">{msg.content || 'Attachment'}</p>
-                            <p className="text-[9px] opacity-60">Attachment</p>
-                          </div>
-                          <Download className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <Download className={cn(
+                            "w-4 h-4 transition-all scale-75 opacity-0 group-hover/file:opacity-100 group-hover/file:scale-100",
+                            isMe ? "text-primary-foreground" : "text-primary"
+                          )} />
                         </a>
                       )}
                     </div>
@@ -342,31 +372,80 @@ export const TeamChat: React.FC<TeamChatProps> = ({ currentUser: propUser }) => 
                 </Button>
               </div>
 
-              <div className="relative group">
+              <div className="relative" ref={emojiPickerRef}>
                 <Button 
                   type="button"
                   variant="ghost" 
                   size="sm" 
-                  className="h-10 w-10 p-0 rounded-xl bg-muted/50 hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all"
+                  className={cn(
+                    "h-10 w-10 p-0 rounded-xl transition-all",
+                    showEmojiPicker ? "bg-primary text-primary-foreground" : "bg-muted/50 hover:bg-primary/10 text-muted-foreground hover:text-primary"
+                  )}
+                  onClick={() => setShowEmojiPicker(!showEmojiPicker)}
                 >
                   <Smile className="w-4 h-4" />
                 </Button>
                 
-                {/* Simple Emoji Picker Popover */}
-                <div className="absolute bottom-full left-0 mb-4 p-3 bg-background/80 backdrop-blur-xl border border-primary/10 rounded-2xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all translate-y-2 group-hover:translate-y-0 z-50 w-48">
-                  <div className="grid grid-cols-5 gap-2">
-                    {['🔥', '🚀', '💻', '✨', '✅', '❌', '👀', '💯', '🤔', '🙌'].map(emoji => (
-                      <button 
-                        key={emoji}
-                        type="button"
-                        onClick={() => setNewMessage(prev => prev + emoji)}
-                        className="w-7 h-7 flex items-center justify-center hover:bg-primary/10 rounded-lg transition-colors text-sm"
-                      >
-                        {emoji}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                {/* Enhanced Emoji Picker Popover */}
+                <AnimatePresence>
+                  {showEmojiPicker && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                      className="absolute bottom-full left-0 mb-4 z-50 pointer-events-auto"
+                    >
+                      {/* Interaction Bridge to prevent closing on hover if we were using hover, 
+                          but also adds a nice connection line for visuals */}
+                      <div className="absolute -bottom-4 left-0 w-full h-4" />
+                      
+                      <div className="p-4 bg-background/60 backdrop-blur-2xl border border-primary/20 rounded-3xl shadow-2xl w-64 space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-black uppercase tracking-widest opacity-40">Express Yourself</span>
+                          <div className="flex gap-1">
+                            <div className="w-1 h-1 rounded-full bg-primary animate-pulse" />
+                            <div className="w-1 h-1 rounded-full bg-primary/40" />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-5 gap-2">
+                          {[
+                            '🔥', '🚀', '💻', '✨', '✅', 
+                            '❌', '👀', '💯', '🤔', '🙌',
+                            '⚡️', '🌟', '🎨', '🔍', '⚙️',
+                            '📱', '🌐', '🛡️', '📊', '💬'
+                          ].map(emoji => (
+                            <button 
+                              key={emoji}
+                              type="button"
+                              onClick={() => {
+                                setNewMessage(prev => prev + emoji);
+                                // Optional: auto-close on click or keep open
+                              }}
+                              className="w-8 h-8 flex items-center justify-center hover:bg-primary/20 hover:scale-125 rounded-xl transition-all text-base active:scale-95"
+                            >
+                              {emoji}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="pt-2 border-t border-primary/10">
+                          <div className="flex justify-between items-center px-1">
+                            <span className="text-[9px] text-muted-foreground italic">Try 'rocket'</span>
+                            <div className="flex gap-2">
+                              {['Recent', 'Smileys', 'Symbols'].map((cat, i) => (
+                                <div key={cat} className={cn("w-1.5 h-1.5 rounded-full", i === 0 ? "bg-primary" : "bg-muted")} />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Triangle Pointer */}
+                        <div className="absolute -bottom-1.5 left-4 w-3 h-3 bg-background/60 border-r border-b border-primary/20 rotate-45" />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               <div className="flex-1 flex gap-2">

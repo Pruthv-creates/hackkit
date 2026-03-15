@@ -4,7 +4,7 @@ import {
   Settings, CreditCard, MessageSquare, 
   Mic, User, CheckSquare, Navigation,
   Code2, Moon, Sparkles, Zap, ChevronsUpDown,
-  Activity
+  Activity, Globe
 } from 'lucide-react';
 import React from 'react';
 
@@ -225,6 +225,22 @@ export const COMPONENT_REGISTRY: ComponentMetadata[] = [
       { name: 'hooks/usePDFProcessor.ts', type: 'file', path: 'hooks/usePDFProcessor.ts' },
       { name: 'components/', type: 'directory', path: 'components/' },
       { name: 'index.ts', type: 'file', path: 'index.ts' },
+    ]
+  },
+  {
+    id: 'scraper-service',
+    name: 'ScraperService',
+    description: 'Modular high-performance Python scraper with specialized extractors for News, Finance, and generic sites.',
+    category: 'AI & Tools',
+    icon: Globe,
+    difficulty: 'Advanced',
+    modularStructure: [
+      { name: 'api/main.py', type: 'file', path: 'scraper-service/api/main.py' },
+      { name: 'crawler/crawler.py', type: 'file', path: 'scraper-service/crawler/crawler.py' },
+      { name: 'scrapers/', type: 'directory', path: 'scraper-service/scrapers/' },
+      { name: 'utils/', type: 'directory', path: 'scraper-service/utils/' },
+      { name: 'models/page_data.py', type: 'file', path: 'scraper-service/models/page_data.py' },
+      { name: 'requirements.txt', type: 'file', path: 'scraper-service/requirements.txt' },
     ]
   },
   {

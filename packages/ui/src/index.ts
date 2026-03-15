@@ -24,6 +24,7 @@ export * from './features/Navbar';
 export * from './features/Footer';
 export * from './features/SearchBar';
 export * from './features/LogIn';
+export * from './features/ScraperService';
 
 // Utils
 export * from './utils/cn';

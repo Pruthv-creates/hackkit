@@ -109,68 +109,45 @@ export default function ComponentPage() {
                 {activeTab === 'preview' ? 'Interactive Preview' : `Code: ${selectedFile?.name || 'Selected File'}`}
               </span>
             </div>
-            <div className="p-8 min-h-[400px] flex items-center justify-center bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat relative">
-              {!isAuthorized && !authLoading ? (
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center space-y-6 max-w-sm"
-                >
-                  <div className="w-20 h-20 rounded-3xl bg-primary/10 flex items-center justify-center text-primary mx-auto border border-primary/20 shadow-xl shadow-primary/5">
-                    <Lock size={40} />
-                  </div>
-                  <div className="space-y-2">
-                    <h2 className="text-xl font-black uppercase tracking-widest leading-none">Access Restricted</h2>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      Real-time collaboration features require an active agent session for P2P synchronization.
-                    </p>
-                  </div>
-                  <Link href="/auth" className="block">
-                    <Button className="w-full font-bold uppercase tracking-widest text-xs h-12">
-                      Initialize Session
-                    </Button>
-                  </Link>
-                </motion.div>
-              ) : (
-                <AnimatePresence mode="wait">
-                  {activeTab === 'preview' ? (
-                    <motion.div
-                      key="preview"
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-full flex items-center justify-center p-8"
-                    >
-                      <ComponentPreview id={id} />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="code"
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-full"
-                    >
-                      {isCodeLoading ? (
-                        <div className="w-full flex items-center justify-center p-8 text-muted-foreground">
-                          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mr-3" />
-                          Loading...
-                        </div>
-                      ) : (
-                        <div className="w-full">
-                          <CodeSnippet 
-                            code={fileContent} 
-                            language={selectedFile?.name.endsWith('.ts') ? 'typescript' : 'tsx'}
-                            className="max-h-[600px] shadow-2xl" 
-                          />
-                        </div>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              )}
+            <div className="min-h-[400px] w-full flex bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat relative">
+              <AnimatePresence mode="wait">
+                {activeTab === 'preview' ? (
+                  <motion.div
+                    key="preview"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-full h-full flex items-center justify-center p-8"
+                  >
+                    <ComponentPreview id={id} />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="code"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-full"
+                  >
+                    {isCodeLoading ? (
+                      <div className="w-full flex items-center justify-center p-8 text-muted-foreground">
+                        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mr-3" />
+                        Loading...
+                      </div>
+                    ) : (
+                      <div className="w-full">
+                        <CodeSnippet 
+                          code={fileContent} 
+                          language={selectedFile?.name.endsWith('.ts') ? 'typescript' : 'tsx'}
+                          className="max-h-[600px] shadow-2xl" 
+                        />
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
           

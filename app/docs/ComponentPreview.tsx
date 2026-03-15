@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import React from 'react';
 import { Palette, Sparkles, Lock, Bot } from 'lucide-react';
 import { useAuth } from '@/lib/hooks/useAuth';
+import { cn } from '@/ui/utils/cn';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { Button } from '@/ui';
@@ -21,6 +22,7 @@ const LogInRaw           = dynamic(() => import('@/ui/features/LogIn').then(m =>
 const TeamChatRaw        = dynamic(() => import('@/ui/features/TeamChat/TeamChat').then(m => m.TeamChat), { ssr: false });
 const VoiceCommsRaw      = dynamic(() => import('@/ui/features/VoiceComms/VoiceComms').then(m => m.VoiceComms), { ssr: false });
 const RazorpayRaw        = dynamic(() => import('@/ui/features/RazorpayButton').then(m => m.RazorpayButton), { ssr: false });
+const ScraperServiceRaw  = dynamic(() => import('@/ui/features/ScraperService').then(m => m.ScraperService), { ssr: false });
 
 // ─── Collaboration ───────────────────────────────────────────────────────────
 const PresenceIndicatorRaw = dynamic(() => import('@/ui/features/Collaboration').then(m => m.PresenceIndicator), { ssr: false });
@@ -51,6 +53,42 @@ const DEMO_CODE = `async function askAI(prompt: string) {
   });
   return res.json();
 }`;
+
+const GUEST_USER = {
+  id: 'guest-preview',
+  name: 'Ghost Operative',
+  email: 'ghost@agency.int',
+  avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ghost'
+};
+
+function BlurredPreview({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-3xl border border-primary/20 bg-background/5 group/lock">
+      <div className="absolute inset-0 blur-[30px] opacity-40 pointer-events-none select-none scale-[1.05] transform-gpu">
+        <div className="w-full h-full flex items-center justify-center p-8">
+          {children}
+        </div>
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-[2px] p-6">
+        <div className="max-w-xs w-full bg-background/80 backdrop-blur-2xl border border-primary/10 rounded-[32px] p-8 text-center shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] border-t-primary/20 space-y-6 transform-gpu transition-all duration-700 group-hover/lock:scale-105">
+          <div className="w-20 h-20 rounded-[24px] bg-primary/10 flex items-center justify-center mx-auto relative">
+             <div className="absolute inset-0 rounded-[24px] bg-primary/20 animate-ping opacity-20" />
+             <Lock size={40} className="text-primary relative z-10" />
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-lg font-black uppercase tracking-[0.2em] text-primary">Access Locked</h3>
+            <p className="text-[11px] text-muted-foreground leading-relaxed font-bold uppercase opacity-60">Authentication required to establish real-time link</p>
+          </div>
+          <Link href="/auth" className="block pt-2">
+            <Button className="w-full font-black uppercase tracking-widest text-[10px] h-12 rounded-2xl shadow-xl shadow-primary/20 group/btn">
+              <span className="group-hover/btn:translate-x-1 transition-transform inline-block">Secure Login Required →</span>
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function PresenceIndicatorWrapper({ currentUser }: { currentUser: any }) {
   const { onlineUsers } = usePresence('global-presence', currentUser);
@@ -138,18 +176,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
     avatar: user.user_metadata?.avatar_url
   } : null;
 
-  const AuthRecall = () => (
-    <div className="p-12 text-center bg-primary/5 border border-dashed border-primary/20 rounded-3xl mx-auto max-w-sm space-y-4">
-      <Lock size={40} className="mx-auto text-primary/40" />
-      <div className="space-y-1">
-        <h3 className="text-sm font-black uppercase tracking-widest">Authentication Required</h3>
-        <p className="text-xs text-muted-foreground leading-relaxed">Sign in to experience real-time collaboration with your team.</p>
-      </div>
-      <Link href="/auth" className="block">
-        <Button className="w-full font-bold uppercase tracking-widest text-[10px]">Log In</Button>
-      </Link>
-    </div>
-  );
+  const displayUser = currentUser || GUEST_USER;
 
   switch (id) {
     // ── Base UI ────────────────────────────────────────────────────────────────
@@ -261,25 +288,26 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
 
     // ── Collaboration ─────────────────────────────────────────────────────────
     case 'presence-indicator':
-      if (!currentUser) return <AuthRecall />;
-      return (
+      const presenceContent = (
         <div className="p-8 bg-secondary/10 rounded-2xl flex flex-col items-center gap-4">
-          <PresenceIndicatorWrapper currentUser={currentUser} />
+          <PresenceIndicatorWrapper currentUser={displayUser} />
           <p className="text-[10px] font-bold text-muted-foreground uppercase opacity-40">Live Sync Active</p>
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{presenceContent}</BlurredPreview>;
+      return presenceContent;
     case 'typing-indicator':
-      const previewUser = currentUser || { id: 'preview-user', name: 'Guest Operative' };
-      return (
+      const typingContent = (
         <div className="p-12 flex justify-center">
-          <TypingIndicatorWrapper currentUser={previewUser} />
+          <TypingIndicatorWrapper currentUser={displayUser} />
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{typingContent}</BlurredPreview>;
+      return typingContent;
     case 'realtime-cursor':
-      if (!currentUser) return <AuthRecall />;
-      return (
+      const cursorContent = (
         <div className="relative w-full h-[400px] border border-dashed border-border/30 rounded-3xl bg-primary/[0.02] flex items-center justify-center overflow-hidden cursor-crosshair group">
-          <RealtimeCursorWrapper currentUser={currentUser} />
+          <RealtimeCursorWrapper currentUser={displayUser} />
           <div className="text-center space-y-2 select-none opacity-20 group-hover:opacity-40 transition-opacity">
             <Bot size={48} className="mx-auto" />
             <p className="text-xs font-black uppercase tracking-widest leading-loose">
@@ -289,8 +317,10 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
           </div>
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{cursorContent}</BlurredPreview>;
+      return cursorContent;
     case 'live-notifications':
-      return (
+      const notificationsContent = (
         <div className="relative h-[400px] w-full border border-dashed border-border rounded-2xl bg-muted/5 p-8 overflow-hidden">
           <LiveNotificationsRaw 
             notifications={[
@@ -305,8 +335,10 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
           </div>
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{notificationsContent}</BlurredPreview>;
+      return notificationsContent;
     case 'activity-feed':
-      return (
+      const feedContent = (
         <div className="flex justify-center p-8">
           <ActivityFeedRaw 
             events={[
@@ -317,18 +349,21 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
           />
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{feedContent}</BlurredPreview>;
+      return feedContent;
     case 'collaborative-editor':
-      if (!currentUser) return <AuthRecall />;
-      return (
+      const editorContent = (
         <div className="w-full py-8">
           <CollaborativeEditorRaw 
             docId="demo-collab" 
-            userId={currentUser.id} 
-            userName={currentUser.name} 
+            userId={displayUser.id} 
+            userName={displayUser.name} 
             title="Global Investigation Briefing"
           />
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{editorContent}</BlurredPreview>;
+      return editorContent;
 
     // ── AI & Tools ────────────────────────────────────────────────────────────
     case 'ai-chat':
@@ -348,16 +383,20 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       );
     case 'pdf-processor':
       return <div className="max-w-md mx-auto w-full"><PDFProcessorRaw /></div>;
+    case 'scraper-service':
+      return <ScraperServiceRaw />;
     case 'team-chat':
-      if (!currentUser) return <AuthRecall />;
-      return <div className="w-full max-w-4xl mx-auto"><TeamChatRaw currentUser={currentUser} /></div>;
+      const chatContent = <div className="w-full max-w-4xl mx-auto"><TeamChatRaw currentUser={displayUser} /></div>;
+      if (!currentUser) return <BlurredPreview>{chatContent}</BlurredPreview>;
+      return chatContent;
     case 'voice-comms':
-      if (!currentUser) return <AuthRecall />;
-      return (
+      const voiceContent = (
         <div className="w-full max-w-2xl mx-auto">
-          <VoiceCommsRaw caseId="demo-case" currentUser={currentUser} />
+          <VoiceCommsRaw caseId="demo-case" currentUser={displayUser} />
         </div>
       );
+      if (!currentUser) return <BlurredPreview>{voiceContent}</BlurredPreview>;
+      return voiceContent;
     case 'theme-customizer':
       return (
         <div className="flex items-center justify-center w-full py-12">

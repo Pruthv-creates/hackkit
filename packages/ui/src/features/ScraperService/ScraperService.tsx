@@ -12,7 +12,14 @@ import {
   FileJson,
   Database,
   Layers,
-  Activity
+  Activity,
+  Code,
+  Eye,
+  Info,
+  Clock,
+  Hash,
+  Image,
+  ChevronRight
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../../components/Button';
@@ -27,6 +34,7 @@ interface ScrapeResult {
     title: string;
     text: string;
     links: string[];
+    metadata?: Record<string, any>;
   }>;
 }
 
@@ -37,6 +45,7 @@ export const ScraperService: React.FC = () => {
   const [isScraping, setIsScraping] = useState(false);
   const [logs, setLogs] = useState<string[]>([]);
   const [result, setResult] = useState<ScrapeResult | null>(null);
+  const [viewMode, setViewMode] = useState<'content' | 'meta' | 'json'>('content');
 
   const addLog = (msg: string) => {
     setLogs(prev => [...prev.slice(-9), `[${new Date().toLocaleTimeString()}] ${msg}`]);
@@ -231,30 +240,145 @@ export const ScraperService: React.FC = () => {
                 <div className="flex items-center justify-between px-2">
                   <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
                     <Database size={12} className="text-primary" />
-                    Extraction Result
+                    Intelligence Node Output
                   </h3>
-                  <span className="text-[10px] font-bold text-primary italic">{result.pages_scraped} Pages Scraped</span>
-                </div>
-                
-                <Card className="p-6 border-green-500/20 bg-green-500/[0.01] space-y-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                       <h4 className="text-sm font-black text-foreground uppercase tracking-wider">{result.data[0].title}</h4>
-                       <div className="px-2 py-0.5 rounded bg-primary/10 text-primary text-[9px] font-black uppercase">200 OK</div>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed italic border-l-2 border-primary/20 pl-4">
-                      "{result.data[0].text}"
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-border flex flex-wrap gap-2 text-[10px]">
-                    <span className="font-bold uppercase opacity-40">Links:</span>
-                    {result.data[0].links.map(link => (
-                      <span key={link} className="px-2 py-1 rounded-lg bg-background border border-border text-muted-foreground hover:text-primary transition-colors cursor-default">
-                        {link}
-                      </span>
+                  <div className="flex gap-2">
+                    {(['content', 'meta', 'json'] as const).map(mode => (
+                      <button
+                        key={mode}
+                        onClick={() => setViewMode(mode)}
+                        className={cn(
+                          "px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-tighter transition-all",
+                          viewMode === mode 
+                            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
+                            : "bg-background border border-border text-muted-foreground hover:border-primary/40"
+                        )}
+                      >
+                        {mode}
+                      </button>
                     ))}
                   </div>
+                </div>
+                
+                <Card className="p-0 border-white/10 bg-black/40 shadow-2xl overflow-hidden rounded-[32px]">
+                  {result.data.length > 0 ? (
+                    <>
+                      {/* Result Header */}
+                      <div className="px-6 py-4 border-b border-white/5 bg-zinc-900/40 flex items-center justify-between">
+                        <div className="flex items-center gap-3 truncate min-w-0">
+                           <div className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500 shrink-0">
+                              <CheckCircle2 size={16} />
+                           </div>
+                           <div className="min-w-0">
+                              <h4 className="text-xs font-black text-white uppercase tracking-widest truncate">{result.data[0]?.title || 'Untitled Page'}</h4>
+                              <p className="text-[9px] text-white/40 font-mono truncate">{result.data[0]?.url || 'Unknown Source'}</p>
+                           </div>
+                        </div>
+                        <div className="shrink-0 flex items-center gap-2">
+                           <span className="text-[10px] font-black text-primary italic uppercase">{result.pages_scraped} Nodes</span>
+                           <div className="w-[1px] h-3 bg-white/10" />
+                           <div className="px-2 py-0.5 rounded bg-primary/10 text-primary text-[9px] font-black uppercase tracking-widest">PROMOTED</div>
+                        </div>
+                      </div>
+
+                      <div className="p-6">
+                        <AnimatePresence mode="wait">
+                          {viewMode === 'content' && (
+                            <motion.div
+                              key="content"
+                              initial={{ opacity: 0, x: 10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              exit={{ opacity: 0, x: -10 }}
+                              className="space-y-6"
+                            >
+                              <div className="flex gap-4">
+                                 <div className="p-3 rounded-2xl bg-white/5 border border-white/5 space-y-1 flex-1">
+                                    <div className="flex items-center gap-2 text-[9px] font-bold text-white/40 uppercase tracking-widest">
+                                       <Clock size={10} /> Reading Time
+                                    </div>
+                                    <div className="text-sm font-black text-white">{result.data[0]?.metadata?.reading_time_min || '1'} MIN</div>
+                                 </div>
+                                 <div className="p-3 rounded-2xl bg-white/5 border border-white/5 space-y-1 flex-1">
+                                    <div className="flex items-center gap-2 text-[9px] font-bold text-white/40 uppercase tracking-widest">
+                                       <Hash size={10} /> Word Count
+                                    </div>
+                                    <div className="text-sm font-black text-white">{result.data[0]?.metadata?.word_count || '250'} WORDS</div>
+                                 </div>
+                              </div>
+                              
+                              <div className="prose prose-invert max-w-none text-xs text-white/60 leading-relaxed font-medium">
+                                {result.data[0]?.text && result.data[0].text.length > 500 
+                                  ? result.data[0].text.substring(0, 500) + '...' 
+                                  : result.data[0]?.text || 'No text content extracted.'}
+                              </div>
+
+                              <div className="space-y-3 pt-4 border-t border-white/5">
+                                 <label className="text-[9px] font-black uppercase tracking-[0.2em] text-white/40">Discovered Relations</label>
+                                 <div className="flex flex-wrap gap-2">
+                                    {result.data[0]?.links?.slice(0, 6).map(link => (
+                                      <div key={link} className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/5 text-[9px] font-bold text-white/60 flex items-center gap-2 hover:bg-primary/10 hover:border-primary/20 transition-all cursor-default group">
+                                         <ChevronRight size={10} className="text-white/20 group-hover:text-primary transition-colors" />
+                                         {link}
+                                      </div>
+                                    ))}
+                                 </div>
+                              </div>
+                            </motion.div>
+                          )}
+
+                          {viewMode === 'meta' && (
+                            <motion.div
+                              key="meta"
+                              initial={{ opacity: 0, x: 10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              exit={{ opacity: 0, x: -10 }}
+                              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                            >
+                               {Object.entries(result.data[0]?.metadata || {}).map(([key, val]) => (
+                                 key !== 'images' && (
+                                   <div key={key} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+                                      <label className="text-[9px] font-black uppercase tracking-widest text-primary shrink-0">{key.replace(/_/g, ' ')}</label>
+                                      <div className="text-[11px] font-mono text-white/80 break-all">{typeof val === 'object' ? JSON.stringify(val) : String(val)}</div>
+                                   </div>
+                                 )
+                               ))}
+                               {result.data[0]?.metadata?.images && (
+                                  <div className="md:col-span-2 p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+                                     <label className="text-[9px] font-black uppercase tracking-widest text-primary">Visual Identity Matrix</label>
+                                     <div className="flex gap-3 overflow-x-auto no-scrollbar py-2">
+                                        {(result.data[0].metadata.images as string[]).map((img, i) => (
+                                          <div key={i} className="shrink-0 w-20 h-14 rounded-xl bg-white/10 border border-white/10 overflow-hidden relative group">
+                                             <img src={img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                          </div>
+                                        ))}
+                                     </div>
+                                  </div>
+                               )}
+                            </motion.div>
+                          )}
+
+                          {viewMode === 'json' && (
+                            <motion.div
+                              key="json"
+                              initial={{ opacity: 0, x: 10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              exit={{ opacity: 0, x: -10 }}
+                              className="rounded-2xl bg-zinc-950 p-6 border border-white/5 font-mono text-[10px] text-blue-400 overflow-x-auto"
+                            >
+                               <pre className="no-scrollbar">
+                                  {JSON.stringify(result, null, 2)}
+                               </pre>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-12 text-center space-y-3">
+                       <AlertCircle className="mx-auto text-red-500/50" size={32} />
+                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">No data nodes discovered</p>
+                    </div>
+                  )}
                 </Card>
               </motion.div>
             ) : !isScraping && (

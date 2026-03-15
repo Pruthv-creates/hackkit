@@ -36,12 +36,18 @@ class NewsScraper:
                 text_content = clean_html(html)
                 
             image_urls = [img['src'] for img in soup.find_all('img', src=True) if self._is_article_image(img)]
+            word_count = len(text_content.split())
+            reading_time = max(1, round(word_count / 225))
             
             metadata = {
                 "headline": headline,
                 "author": author,
                 "publication_date": pub_date,
-                "image_urls": image_urls[:5] # Limit to top images
+                "word_count": word_count,
+                "reading_time_min": reading_time,
+                "image_urls": image_urls[:5],
+                "images": image_urls[:5], # Alias for UI consistency
+                "language": soup.html.get('lang', 'en') if soup.html else 'en'
             }
             
             return PageData(

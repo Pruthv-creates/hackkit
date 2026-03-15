@@ -24,15 +24,35 @@ class GenericScraper:
             html = response.text
             soup = BeautifulSoup(html, 'lxml')
             
-            title = soup.title.string if soup.title else "No Title"
+            title = soup.title.string.strip() if soup.title else "No Title"
             cleaned_text = clean_html(html)
             links = extract_internal_links(url, html)
+            
+            # Extract Advanced Intelligence
+            meta_desc = soup.find('meta', attrs={'name': 'description'})
+            description = meta_desc['content'] if meta_desc else ""
+            
+            word_count = len(cleaned_text.split())
+            reading_time = max(1, round(word_count / 225)) # Avg reading speed
+            
+            top_images = [img['src'] for img in soup.find_all('img', src=True) if '.jpg' in img['src'] or '.png' in img['src']][:4]
+            
+            metadata = {
+                "description": description,
+                "word_count": word_count,
+                "reading_time_min": reading_time,
+                "images": top_images,
+                "content_type": response.headers.get('Content-Type', 'unknown'),
+                "server": response.headers.get('Server', 'unknown'),
+                "language": soup.html.get('lang', 'en') if soup.html else 'en'
+            }
             
             return PageData(
                 url=url,
                 title=title,
                 text=cleaned_text,
-                links=links
+                links=links,
+                metadata=metadata
             )
         except Exception as e:
             print(f"Error scraping {url}: {str(e)}")

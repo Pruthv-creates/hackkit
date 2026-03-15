@@ -6,7 +6,7 @@ import { COMPONENT_REGISTRY, ModularFile } from '@/lib/registry';
 import { ModularView } from '../ModularView';
 import { ComponentPreview } from '../ComponentPreview';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Code2, Bot, Play } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Code2, Bot, Play, Terminal, HelpCircle, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { getFileContent } from '../actions';
 import { CodeSnippet } from '@/ui/components/CodeSnippet/CodeSnippet';
@@ -197,6 +197,92 @@ export default function ComponentPage() {
           </div>
         </div>
       </div>
+
+      {/* Conditional Setup Guide for Scraper */}
+      {id === 'scraper-service' && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="pt-12 border-t border-border space-y-8"
+        >
+          <div className="space-y-2">
+            <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
+              <HelpCircle className="text-primary" size={24} />
+              Technical Setup Guide
+            </h2>
+            <p className="text-muted-foreground">Follow these steps to initialize the Python scraping engine on your local machine.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-black text-primary border border-primary/20">01</div>
+                <h3 className="text-xs font-black uppercase tracking-widest">Environment</h3>
+              </div>
+              <div className="space-y-2">
+                <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-tight ml-1 px-1">Initialization</p>
+                <CodeSnippet 
+                  code={`cd scraper-service\npython3 -m venv venv\nsource venv/bin/activate`} 
+                  language="bash"
+                  className="rounded-[24px] border border-border/50 bg-secondary/30"
+                />
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-black text-primary border border-primary/20">02</div>
+                <h3 className="text-xs font-black uppercase tracking-widest">Dependencies</h3>
+              </div>
+              <div className="space-y-2">
+                <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-tight ml-1 px-1">Operational Deps</p>
+                <CodeSnippet 
+                  code={`pip install -r requirements.txt`} 
+                  language="bash"
+                  className="rounded-[24px] border border-border/50 bg-secondary/30"
+                />
+                <div className="pt-1 flex items-center gap-2 opacity-40 ml-1">
+                  <div className="w-1 h-1 rounded-full bg-foreground" />
+                  <span className="text-[8px] uppercase font-black tracking-widest">FastAPI · BS4 · Requests</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-black text-primary border border-primary/20">03</div>
+                <h3 className="text-xs font-black uppercase tracking-widest">Launch Node</h3>
+              </div>
+              <div className="space-y-2">
+                <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-tight ml-1 px-1">Execute Engine</p>
+                <CodeSnippet 
+                  code={`python api/main.py`} 
+                  language="bash"
+                  className="rounded-[24px] border border-border/50 bg-secondary/30"
+                />
+                <div className="pt-1 flex items-center gap-2 text-green-500/60 ml-1">
+                  <div className="w-1 h-1 rounded-full bg-green-500 animate-pulse" />
+                  <span className="text-[8px] uppercase font-black tracking-widest">Port 8000 Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6 rounded-[32px] bg-primary/5 border border-primary/10 flex items-start gap-4">
+            <BookOpen className="text-primary mt-1 shrink-0" size={20} />
+            <div className="space-y-1">
+              <h4 className="text-[11px] font-black uppercase tracking-widest text-primary">Pre-configured Handshake</h4>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                The frontend Scraper component is already mapped to <code className="text-foreground font-bold">localhost:8000</code>. once your local node is active, use the interactive preview above to trigger real-world extractions and modular data ingestion logs.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   );
 }

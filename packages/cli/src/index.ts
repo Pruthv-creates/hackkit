@@ -15,7 +15,7 @@ const program = new Command();
 program
   .name("hackkit")
   .description("CLI to manage Hackathon Kit modular components")
-  .version("1.2.0");
+  .version("0.0.1");
 
 program
   .command("init")

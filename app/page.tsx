@@ -79,6 +79,13 @@ npx hackkit add ai-chat`;
           <p className="text-xl md:text-2xl font-body leading-relaxed text-zinc-400 max-w-3xl mx-auto">
             Not just a component library. HackKit is a <span className="text-white font-medium">developer framework</span> with a CLI ecosystem that installs production-ready full-stack features directly into your codebase.
           </p>
+          <div className="flex items-center gap-4 bg-zinc-900/50 px-4 py-2 rounded-full border border-zinc-800 animate-in fade-in slide-in-from-bottom-2 duration-1000">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="text-xs font-mono text-zinc-400">Live on NPM:</span>
+            <a href="https://www.npmjs.com/package/create-hackkit-app" target="_blank" className="text-xs font-mono text-primary hover:underline">create-hackkit-app@0.0.2</a>
+            <span className="text-zinc-700">|</span>
+            <a href="https://www.npmjs.com/package/hackkit" target="_blank" className="text-xs font-mono text-primary hover:underline">hackkit@0.0.1</a>
+          </div>
           <div className="flex flex-wrap justify-center gap-4">
             <Button size="lg" className="rounded-full px-10 h-14 text-lg bg-primary hover:bg-primary/90 text-black font-bold" onClick={scrollToTerminal}>
               Get Started
@@ -275,7 +282,7 @@ npx hackkit add ai-chat`;
               <p className="text-zinc-400">Manage your entire stack from the terminal.</p>
             </div>
             <div className="px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-sm font-mono font-bold">
-              v1.2.0 Stable
+              v0.0.2 Stable
             </div>
           </div>
 

@@ -1,6 +1,6 @@
 {
   "name": "create-hackkit-app",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Create a new HackKit project",
   "bin": {
     "create-hackkit-app": "bin/cli.js"

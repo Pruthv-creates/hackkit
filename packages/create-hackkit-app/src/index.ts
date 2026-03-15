@@ -11,7 +11,7 @@ program
   .name("create-hackkit-app")
   .description("Create a new Next.js project preconfigured with HackKit")
   .argument("<project-name>", "The name of your project")
-  .version("1.1.0")
+  .version("0.0.2")
   .action(async (projectName) => {
     const projectPath = path.join(process.cwd(), projectName);
 
@@ -30,7 +30,11 @@ program
         "--src-dir",
         "--import-alias",
         "@/*",
-        "--no-git"
+        "--no-git",
+        "--no-rc",
+        "--no-turbo",
+        "--use-npm",
+        "--yes"
       ], { stdio: "inherit" });
 
       process.chdir(projectPath);

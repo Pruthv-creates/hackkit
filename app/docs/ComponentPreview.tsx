@@ -212,7 +212,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       );
     case 'user-profile':
       return (
-        <div className="flex justify-center p-12 bg-secondary/20 rounded-2xl min-h-[400px]">
+        <div className="flex justify-center items-center py-12 w-full h-full">
           <InternalUserProfile onLogout={() => toast.info('Log Out sequence initiated.')} />
         </div>
       );

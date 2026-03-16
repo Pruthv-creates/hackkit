@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { Button, Card, RazorpayButton, AIChat } from "@/ui";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 
 export default function Home() {
   const [isAIHubOpen, setIsAIHubOpen] = useState(false);
@@ -442,7 +443,10 @@ npx hackkit add ai-chat`;
              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary"><Rocket size={16}/></div>
              <span className="font-bold text-zinc-200">HackKit</span>
            </div>
-           <div>© 2026 Developed by Pruthv. Built for elite hackers.</div>
+           <div className="flex flex-col items-end gap-2">
+             <Link href="/contact" className="hover:text-primary transition-colors">Contact the Creators</Link>
+             <div>© 2026 Developed by Pruthv. Built for elite hackers.</div>
+           </div>
         </footer>
 
       </div>

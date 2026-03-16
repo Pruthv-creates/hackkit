@@ -24,6 +24,7 @@ export function AppNavbar() {
       links={[
         { label: 'Showcase', href: '/' },
         { label: 'Documentation', href: '/docs' },
+        { label: 'Contact', href: '/contact' },
       ]}
       onSearch={(query: string) => console.log('Searching for:', query)}
       user={navbarUser}
@@ -72,6 +73,7 @@ export function AppFooter() {
           title: "Company",
           links: [
             { label: "About", href: "#" },
+            { label: "Contact", href: "/contact" },
             { label: "Privacy", href: "#" },
             { label: "Terms", href: "#" }
           ]

@@ -68,27 +68,36 @@ const GUEST_USER = {
 
 function BlurredPreview({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-3xl border border-primary/20 bg-background/5 group/lock">
+    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-[32px] border border-border/40 bg-background/10 group/lock">
       <div className="absolute inset-0 blur-[30px] opacity-40 pointer-events-none select-none scale-[1.05] transform-gpu">
         <div className="w-full h-full flex items-center justify-center p-8">
           {children}
         </div>
       </div>
-      <div className="absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-[2px] p-6">
-        <div className="max-w-xs w-full bg-background/80 backdrop-blur-2xl border border-primary/10 rounded-[32px] p-8 text-center shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] border-t-primary/20 space-y-6 transform-gpu transition-all duration-700 group-hover/lock:scale-105">
-          <div className="w-20 h-20 rounded-[24px] bg-primary/10 flex items-center justify-center mx-auto relative">
-             <div className="absolute inset-0 rounded-[24px] bg-primary/20 animate-ping opacity-20" />
-             <Lock size={40} className="text-primary relative z-10" />
+      <div className="absolute inset-0 flex items-center justify-center bg-background/40 backdrop-blur-md p-6">
+        <div className="relative max-w-xs w-full rounded-[36px] overflow-hidden">
+          <div className="pointer-events-none absolute inset-[-1px] rounded-[40px] bg-gradient-to-b from-foreground/5 via-transparent to-primary/20 opacity-60" />
+          <div className="relative bg-card/90 backdrop-blur-2xl border border-border/40 rounded-[36px] px-10 py-9 text-center shadow-2xl shadow-primary/20 space-y-6 transform-gpu transition-all duration-700 group-hover/lock:scale-[1.02]">
+            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto relative">
+              <div className="absolute inset-0 rounded-2xl bg-primary/25 opacity-40" />
+              <Lock size={32} className="text-primary relative z-10" />
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-sm font-heading font-semibold uppercase tracking-[0.25em] text-foreground">
+                Access Locked
+              </h3>
+              <p className="text-[10px] text-muted-foreground leading-relaxed font-action font-medium uppercase tracking-[0.18em] opacity-70">
+                Authentication required to establish real-time link
+              </p>
+            </div>
+            <Link href="/auth" className="block pt-2">
+              <Button className="w-full font-action font-semibold uppercase tracking-[0.22em] text-[10px] h-11 rounded-2xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25 group/btn">
+                <span className="group-hover/btn:translate-x-1 transition-transform inline-block">
+                  Secure Login Required →
+                </span>
+              </Button>
+            </Link>
           </div>
-          <div className="space-y-2">
-            <h3 className="text-lg font-black uppercase tracking-[0.2em] text-primary">Access Locked</h3>
-            <p className="text-[11px] text-muted-foreground leading-relaxed font-bold uppercase opacity-60">Authentication required to establish real-time link</p>
-          </div>
-          <Link href="/auth" className="block pt-2">
-            <Button className="w-full font-black uppercase tracking-widest text-[10px] h-12 rounded-2xl shadow-xl shadow-primary/20 group/btn">
-              <span className="group-hover/btn:translate-x-1 transition-transform inline-block">Secure Login Required →</span>
-            </Button>
-          </Link>
         </div>
       </div>
     </div>

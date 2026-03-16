@@ -1,5 +1,6 @@
 import fetch from "node-fetch";
-import { COMPONENT_REGISTRY } from "../../../../lib/registry";
+import path from "path";
+import fs from "fs-extra";
 
 export interface RemoteModule {
   id: string;
@@ -25,21 +26,17 @@ export async function fetchRegistry(registryUrl?: string): Promise<RemoteModule[
     return (await response.json()) as RemoteModule[];
   } catch (error) {
     console.warn("⚠️  Remote registry unreachable at GitHub. Falling back to local modules.");
-    return transformLocalToRemote(COMPONENT_REGISTRY);
+    
+    // Attempt local fallback
+    try {
+      const localPath = path.join(__dirname, "registry-catalog.json");
+      if (await fs.pathExists(localPath)) {
+        return await fs.readJSON(localPath);
+      }
+    } catch (e) {
+      // Ignore fallback errors
+    }
+    
+    return [];
   }
-}
-
-function transformLocalToRemote(localRegistry: any[]): RemoteModule[] {
-  return localRegistry.map(m => ({
-    id: m.id,
-    name: m.name,
-    description: m.description,
-    category: m.category,
-    path: m.id.includes('chat') ? 'packages/ui/src/features/TeamChat' : 'packages/ui/src/components/' + m.name,
-    dependencies: [],
-    modularStructure: m.modularStructure.map((file: any) => ({
-      name: file.name,
-      path: file.path
-    }))
-  }));
 }

@@ -45,7 +45,10 @@ export async function add(moduleQuery: string) {
 
     const zip = new AdmZip(buffer);
     const zipEntries = zip.getEntries();
-    const modulePrefix = `hackathon-starter-kit-main/${module.path}/`;
+    
+    // Dynamically find the repo root directory (GitHub adds a hash/suffix)
+    const rootDir = zipEntries[0].entryName.split('/')[0];
+    const modulePrefix = `${rootDir}/${module.path}/`;
     
     const addedFiles: string[] = [];
     const componentsTarget = path.join(process.cwd(), config.componentsPath || "src/components/hackkit", module.name);

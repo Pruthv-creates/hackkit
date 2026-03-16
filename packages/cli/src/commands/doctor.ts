@@ -1,7 +1,7 @@
 import chalk from "chalk";
 import fs from "fs-extra";
 import path from "path";
-import semver from "semver";
+import { satisfies } from "semver";
 
 export async function doctor() {
   console.log(chalk.bold.blue("\n🩺 Running HackKit Environment Diagnostics...\n"));
@@ -19,7 +19,7 @@ export async function doctor() {
 
   // 1. Node.js Version Check
   const nodeVersion = process.version;
-  if (!semver.satisfies(nodeVersion, ">=18.0.0")) {
+  if (!satisfies(nodeVersion, ">=18.0.0")) {
     console.log(`${chalk.red("✗")} Node.js version (${nodeVersion}) incompatible. Need >=18.`);
     results.node = false;
     suggestions.push("Update Node.js to version 18 or higher.");

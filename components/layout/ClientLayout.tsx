@@ -38,7 +38,7 @@ export function AppNavbar() {
           <Button 
             variant="ghost" 
             size="sm" 
-            className="text-zinc-400 hover:text-white"
+            className="h-9 w-9 p-0 rounded-full text-zinc-400 hover:text-white"
             onClick={() => window.open('https://github.com/Pruthv-creates/hackathon-starter-kit', '_blank')}
           >
             <Github size={20} />

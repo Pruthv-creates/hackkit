@@ -10,6 +10,7 @@ interface SidebarItemProps {
   active?: boolean;
   isCollapsed?: boolean;
   onClick?: () => void;
+  surfaceScheme?: 'secondary' | 'background';
 }
 
 export const SidebarItem: React.FC<SidebarItemProps> = ({ 
@@ -18,17 +19,22 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
   href, 
   active, 
   isCollapsed, 
-  onClick 
+  onClick,
+  surfaceScheme = 'background',
 }) => {
+  const activePillClass = surfaceScheme === 'secondary'
+    ? 'bg-background/80 border-border/60'
+    : 'bg-secondary/80 border-border/60';
+
   const content = (
     <div className={cn(
-      "flex items-center gap-3 px-3 py-2 rounded-md transition-all duration-200 group cursor-pointer w-full relative outline-none focus-visible:ring-2 focus-visible:ring-primary",
-      active ? "text-primary font-medium" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+      "flex items-center gap-3 px-3 py-2 rounded-full transition-all duration-200 group cursor-pointer w-full relative outline-none focus-visible:ring-2 focus-visible:ring-primary",
+      active ? "text-primary font-medium" : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
     )}>
       {active && (
         <motion.div 
           layoutId="sidebar-active-indicator"
-          className="absolute inset-0 bg-primary/10 rounded-md -z-10"
+          className={`absolute inset-0 border rounded-full shadow-sm -z-10 ${activePillClass}`}
           initial={false}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />

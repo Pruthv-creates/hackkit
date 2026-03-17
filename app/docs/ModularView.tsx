@@ -99,12 +99,6 @@ export const ModularView: React.FC<ModularViewProps> = ({ component, selectedFil
 
   return (
     <div className="bg-muted/10 border border-border rounded-2xl p-6 relative overflow-hidden group">
-      <div className="flex items-center gap-2 mb-6 relative z-10">
-        <div className="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/40" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/40" />
-        <div className="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/40" />
-        <span className="ml-2 text-[10px] font-mono text-muted-foreground/50 uppercase tracking-widest">Component Architecture</span>
-      </div>
 
       <div className="space-y-1 font-mono text-sm relative z-10">
         <div className="flex items-center gap-2 text-primary font-bold mb-2">

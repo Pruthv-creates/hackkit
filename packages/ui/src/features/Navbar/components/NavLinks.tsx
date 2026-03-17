@@ -8,9 +8,16 @@ interface NavLinksProps {
   pathname: string;
   layoutId?: string;
   onLinkClick?: (href: string) => void;
+  surfaceScheme?: 'secondary' | 'background';
 }
 
-export const NavLinks: React.FC<NavLinksProps> = ({ links, pathname, layoutId = "nav-pill", onLinkClick }) => {
+export const NavLinks: React.FC<NavLinksProps> = ({
+  links,
+  pathname,
+  layoutId = "nav-pill",
+  onLinkClick,
+  surfaceScheme = 'background',
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number } | null>(null);
@@ -47,17 +54,20 @@ export const NavLinks: React.FC<NavLinksProps> = ({ links, pathname, layoutId = 
     prevPathnameRef.current = pathname;
   }, [pathname, links]);
 
+  const containerClass = surfaceScheme === 'secondary' ? 'bg-secondary' : 'bg-background';
+  const pillClass = surfaceScheme === 'secondary' ? 'bg-background' : 'bg-secondary';
+
   return (
     <div
       ref={containerRef}
-      className="hidden md:flex items-center bg-secondary rounded-full p-1 mr-4 relative"
+      className={`hidden md:flex items-center rounded-full p-1 mr-4 relative ${containerClass}`}
     >
       {/* The pill — positioned absolutely within the container, never uses scroll-affected coordinates */}
       <AnimatePresence initial={false}>
         {pillStyle && (
           <motion.span
             key={layoutId}
-            className="absolute top-1 bottom-1 bg-background rounded-full shadow-sm pointer-events-none z-0"
+            className={`absolute top-1 bottom-1 rounded-full shadow-sm pointer-events-none z-0 ${pillClass}`}
             initial={isRouteChange
               ? { opacity: 0, left: pillStyle.left, width: pillStyle.width }
               : { opacity: 0 }

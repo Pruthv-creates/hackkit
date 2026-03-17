@@ -50,6 +50,7 @@ const ThemeTogglerRaw     = dynamic(() => import('@/ui/components/ThemeToggler')
 const UserProfileRaw      = dynamic(() => import('@/ui/components/UserProfile').then(m => m.UserProfile), { ssr: false });
 const PageTransitionRaw  = dynamic(() => import('@/ui/components/PageTransition').then(m => m.PageTransition), { ssr: false });
 const LogoRaw            = dynamic(() => import('@/ui/components/Logo').then(m => m.Logo), { ssr: false });
+const SegmentedControlRaw = dynamic(() => import('@/ui/components/SegmentedControl').then(m => m.SegmentedControl), { ssr: false });
 
 const DEMO_CODE = `async function askAI(prompt: string) {
   const res = await fetch('/api/ai', {
@@ -68,32 +69,30 @@ const GUEST_USER = {
 
 function BlurredPreview({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-[32px] border border-border/40 bg-background/10 group/lock">
+    <div className="relative w-full h-full min-h-[400px] overflow-hidden rounded-[32px] bg-background/10 group/lock">
       <div className="absolute inset-0 blur-[30px] opacity-40 pointer-events-none select-none scale-[1.05] transform-gpu">
         <div className="w-full h-full flex items-center justify-center p-8">
           {children}
         </div>
       </div>
-      <div className="absolute inset-0 flex items-center justify-center bg-background/40 backdrop-blur-md p-6">
-        <div className="relative max-w-xs w-full rounded-[36px] overflow-hidden">
-          <div className="pointer-events-none absolute inset-[-1px] rounded-[40px] bg-gradient-to-b from-foreground/5 via-transparent to-primary/20 opacity-60" />
-          <div className="relative bg-card/90 backdrop-blur-2xl border border-border/40 rounded-[36px] px-10 py-9 text-center shadow-2xl shadow-primary/20 space-y-6 transform-gpu transition-all duration-700 group-hover/lock:scale-[1.02]">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto relative">
-              <div className="absolute inset-0 rounded-2xl bg-primary/25 opacity-40" />
-              <Lock size={32} className="text-primary relative z-10" />
+      <div className="absolute inset-0 flex items-center justify-center p-6">
+        <div className="relative max-w-sm w-full rounded-3xl overflow-hidden">
+          <div className="relative bg-card/90 backdrop-blur-2xl border border-border/40 rounded-3xl px-8 py-8 text-center shadow-xl space-y-5">
+            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
+              <Lock size={28} className="text-primary" />
             </div>
-            <div className="space-y-2">
-              <h3 className="text-sm font-heading font-semibold uppercase tracking-[0.25em] text-foreground">
-                Access Locked
+            <div className="space-y-1">
+              <h3 className="text-base font-heading font-semibold text-foreground">
+                Access locked
               </h3>
-              <p className="text-[10px] text-muted-foreground leading-relaxed font-action font-medium uppercase tracking-[0.18em] opacity-70">
-                Authentication required to establish real-time link
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Sign in to view and interact with this live module.
               </p>
             </div>
-            <Link href="/auth" className="block pt-2">
-              <Button className="w-full font-action font-semibold uppercase tracking-[0.22em] text-[10px] h-11 rounded-2xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25 group/btn">
+            <Link href="/auth" className="block pt-1">
+              <Button className="w-full font-action font-semibold text-sm h-11 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/20 group/btn">
                 <span className="group-hover/btn:translate-x-1 transition-transform inline-block">
-                  Secure Login Required →
+                  Sign in
                 </span>
               </Button>
             </Link>
@@ -203,10 +202,44 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
           <InputRaw label="Error state" placeholder="Invalid value" error="This field is required." />
         </div>
       );
+    case 'segmented-control': {
+      const [segment, setSegment] = React.useState('overview');
+      const [verticalSegment, setVerticalSegment] = React.useState('overview');
+      return (
+        <div className="w-full flex flex-col md:flex-row items-center justify-center gap-6">
+          <SegmentedControlRaw
+            value={segment}
+            onValueChange={setSegment}
+            items={[
+              { value: 'overview', label: 'Overview', icon: <Home size={16} /> },
+              { value: 'team', label: 'Team', icon: <Users size={16} /> },
+              { value: 'settings', label: 'Settings', icon: <Settings size={16} /> },
+            ]}
+          />
+          <SegmentedControlRaw
+            orientation="vertical"
+            value={verticalSegment}
+            onValueChange={setVerticalSegment}
+            className="w-44"
+            items={[
+              { value: 'overview', label: 'Overview', icon: <Home size={16} /> },
+              { value: 'team', label: 'Team', icon: <Users size={16} /> },
+              { value: 'settings', label: 'Settings', icon: <Settings size={16} /> },
+            ]}
+          />
+        </div>
+      );
+    }
     case 'code-snippet':
       return (
         <div className="w-full max-w-xl mx-auto space-y-3">
-          <CodeSnippetRaw code={DEMO_CODE} language="typescript" />
+          <CodeSnippetRaw
+            code={DEMO_CODE}
+            language="typescript"
+            background="background"
+            windowVariant="mac"
+            title="api/ai.ts"
+          />
           <p className="text-sm text-muted-foreground text-center">
             Inline: <CodeSnippetRaw code="npm install @hackathon/ui" inline />
           </p>
@@ -450,7 +483,11 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
       );
 
     case 'search-bar':
-      return <div className="max-w-lg mx-auto py-12 w-full"><SearchBarRaw placeholder="Search components..." /></div>;
+      return (
+        <div className="max-w-lg mx-auto py-12 w-full flex items-center justify-center">
+          <SearchBarRaw placeholder="Search components..." />
+        </div>
+      );
 
     // ── Payment ───────────────────────────────────────────────────────────────
     case 'razorpay-button':

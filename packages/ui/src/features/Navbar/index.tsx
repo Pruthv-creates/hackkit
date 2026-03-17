@@ -26,6 +26,7 @@ interface NavbarProps {
   logoHref?: string;
   layoutId?: string;
   onLinkClick?: (href: string) => void;
+  surfaceScheme?: 'secondary' | 'background';
 }
 
 export function Navbar({
@@ -44,6 +45,7 @@ export function Navbar({
   layoutId,
   onLinkClick,
   onSwitchAccount,
+  surfaceScheme = 'background',
 }: NavbarProps) {
   const {
     pathname,
@@ -54,8 +56,10 @@ export function Navbar({
     closeMobileMenu
   } = useNavbar(onSearch, customPathname);
 
+  const navbarBgClass = surfaceScheme === 'secondary' ? 'bg-secondary' : 'bg-background';
+
   return (
-    <nav className={`border-b border-border bg-background sticky top-0 z-50 ${className}`}>
+    <nav className={`border-b border-border ${navbarBgClass} sticky top-0 z-50 ${className}`}>
       <div className="w-full flex h-18 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left — Logo only */}
         <NavLogo logo={logo} brandLogo={brandLogo} brandName={brandName} href={logoHref} />
@@ -71,7 +75,13 @@ export function Navbar({
             />
           )}
 
-          <NavLinks links={links} pathname={pathname} layoutId={layoutId} onLinkClick={onLinkClick} />
+          <NavLinks
+            links={links}
+            pathname={pathname}
+            layoutId={layoutId}
+            onLinkClick={onLinkClick}
+            surfaceScheme={surfaceScheme}
+          />
 
           {showThemeToggle && <ThemeToggler />}
 

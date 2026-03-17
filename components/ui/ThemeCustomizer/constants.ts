@@ -88,7 +88,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#ffffff',
         muted: '#f4f4f5',
         secondary: '#f1f5f9',
-        accent: '#f4f4f5'
+        accent: '#dbe7ff'
       },
       dark: { 
         background: '#050507', 
@@ -99,7 +99,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#09090c',
         muted: '#111116',
         secondary: '#111116',
-        accent: '#1c1c24'
+        accent: '#1f2d45'
       }
     }
   },
@@ -116,7 +116,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#e1e2e7',
         muted: '#c0caf5',
         secondary: '#c0caf5',
-        accent: '#cfc9c2'
+        accent: '#0f4b6e'
       },
       dark: { 
         background: '#1a1b26', 
@@ -127,7 +127,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#24283b',
         muted: '#16161e',
         secondary: '#16161e',
-        accent: '#1f2335'
+        accent: '#7dcfff'
       }
     }
   },
@@ -144,7 +144,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#ebdbb2',
         muted: '#f2e5bc',
         secondary: '#f2e5bc',
-        accent: '#ebdbb2'
+        accent: '#d65d0e'
       },
       dark: { 
         background: '#1d2021', 
@@ -155,7 +155,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#282828',
         muted: '#32302f',
         secondary: '#32302f',
-        accent: '#3c3836'
+        accent: '#fe8019'
       }
     }
   },
@@ -172,7 +172,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#fffaf3',
         muted: '#f2e9e1',
         secondary: '#f2e9e1',
-        accent: '#dfdad9'
+        accent: '#db006e'
       },
       dark: { 
         background: '#0f0d15', 
@@ -183,7 +183,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#16141f',
         muted: '#1f1d2e',
         secondary: '#1f1d2e',
-        accent: '#26233a'
+        accent: '#ff80bf'
       }
     }
   },
@@ -200,7 +200,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#ffffff',
         muted: '#e8ede8',
         secondary: '#e8ede8',
-        accent: '#d1d9d1'
+        accent: '#3b7f4a'
       },
       dark: { 
         background: '#0a0c0a', 
@@ -211,7 +211,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#121412',
         muted: '#161d16',
         secondary: '#161d16',
-        accent: '#1e211e'
+        accent: '#61d29d'
       }
     }
   },
@@ -228,7 +228,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#ffffff',
         muted: '#f5f5f5',
         secondary: '#f5f5f5',
-        accent: '#e5e5e5'
+        accent: '#000000'
       },
       dark: { 
         background: '#000000', 
@@ -239,7 +239,7 @@ export const APP_THEMES: Theme[] = [
         popover: '#080808',
         muted: '#0f0f0f',
         secondary: '#0f0f0f',
-        accent: '#121212'
+        accent: '#ffffff'
       }
     }
   }

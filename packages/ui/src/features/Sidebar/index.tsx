@@ -9,21 +9,24 @@ interface SidebarProps {
   className?: string;
   children: React.ReactNode;
   defaultCollapsed?: boolean;
+  surfaceScheme?: 'secondary' | 'background';
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ 
   className, 
   children, 
-  defaultCollapsed = false 
+  defaultCollapsed = false,
+  surfaceScheme = 'background',
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
+  const sidebarBgClass = surfaceScheme === 'secondary' ? 'bg-secondary/80' : 'bg-background/80';
 
   return (
     <motion.aside
       initial={false}
       animate={{ width: isCollapsed ? 72 : 260 }}
       className={cn(
-        "relative flex flex-col h-full min-h-screen bg-background/80 backdrop-blur-md border-r border-border shrink-0 z-40 transition-shadow",
+        `relative flex flex-col h-full min-h-screen ${sidebarBgClass} backdrop-blur-md border-r border-border shrink-0 z-40 transition-shadow`,
         className
       )}
       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -39,7 +42,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex-1 overflow-y-auto no-scrollbar py-6 flex flex-col gap-2 px-3 relative">
         {React.Children.map(children, child => {
           if (React.isValidElement(child)) {
-            return React.cloneElement(child, { isCollapsed } as any);
+            return React.cloneElement(child, { isCollapsed, surfaceScheme } as any);
           }
           return child;
         })}

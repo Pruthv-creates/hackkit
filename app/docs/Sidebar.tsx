@@ -19,7 +19,7 @@ export const LibrarySidebar: React.FC = () => {
         const label = category === 'Real-Time' ? 'Real-Time Components' : category;
 
         return (
-          <SidebarGroup key={category} label={label}>
+          <SidebarGroup key={category} label={label} collapsible defaultExpanded>
             {components.map((comp) => {
               const isActive = pathname === `/docs/${comp.id}`;
               return (

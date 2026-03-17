@@ -149,6 +149,40 @@ const [value, setValue] = useState('');
 />`,
   },
   {
+    id: 'segmented-control',
+    name: 'SegmentedControl',
+    description: 'Horizontal segmented switch with animated active pill and icon support.',
+    category: 'Base UI',
+    icon: ChevronsUpDown,
+    difficulty: 'Simple',
+    modularStructure: [
+      { name: 'index.tsx', type: 'file', path: 'SegmentedControl/index.tsx' },
+    ],
+    props: [
+      { name: 'items', type: '{ value: string; label: string; icon?: React.ReactNode; disabled?: boolean }[]', required: true, description: 'Segments to render.' },
+      { name: 'value', type: 'string', description: 'Controlled active value.' },
+      { name: 'defaultValue', type: 'string', description: 'Uncontrolled initial value.' },
+      { name: 'onValueChange', type: '(value: string) => void', description: 'Change handler.' },
+      { name: 'size', type: '"sm" | "md" | "lg"', default: '"md"', description: 'Segment height and padding.' },
+      { name: 'orientation', type: '"horizontal" | "vertical"', default: '"horizontal"', description: 'Layout direction of segments.' },
+      { name: 'className', type: 'string', description: 'Additional Tailwind classes.' },
+      { name: 'ariaLabel', type: 'string', description: 'Accessible label for the tablist.' },
+    ],
+    usage: `import { SegmentedControl } from '@/ui';
+
+const [view, setView] = useState('overview');
+
+<SegmentedControl
+  value={view}
+  onValueChange={setView}
+  items={[
+    { value: 'overview', label: 'Overview' },
+    { value: 'activity', label: 'Activity' },
+    { value: 'settings', label: 'Settings' },
+  ]}
+/>`,
+  },
+  {
     id: 'code-snippet',
     name: 'CodeSnippet',
     description: 'Syntax-highlighted code block with inline variant. Powered by react-syntax-highlighter.',
@@ -163,6 +197,9 @@ const [value, setValue] = useState('');
       { name: 'code', type: 'string', required: true, description: 'The source code string to display.' },
       { name: 'language', type: 'string', default: '"tsx"', description: 'Language for syntax highlighting (tsx, typescript, bash, python, etc).' },
       { name: 'inline', type: 'boolean', default: 'false', description: 'Renders as an inline <code> span instead of a block.' },
+      { name: 'background', type: '"theme" | "background"', default: '"theme"', description: 'Controls whether the code surface uses the syntax theme background or the app background.' },
+      { name: 'windowVariant', type: '"none" | "mac" | "windows" | "linux"', default: '"none"', description: 'Optional window chrome style.' },
+      { name: 'title', type: 'string', description: 'Optional window title (when windowVariant is enabled).' },
       { name: 'className', type: 'string', description: 'Additional classes for the container.' },
     ],
     usage: `import { CodeSnippet } from '@/ui';
@@ -171,6 +208,8 @@ const [value, setValue] = useState('');
 <CodeSnippet
   code={\`const greeting = 'Hello, World!';\`}
   language="typescript"
+  windowVariant="mac"
+  title="hello.ts"
 />
 
 // Bash command

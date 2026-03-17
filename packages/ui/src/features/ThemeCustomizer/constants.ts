@@ -136,12 +136,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#fafafa', foreground: '#09090b', primary: '#2563eb',
         card: '#ffffff', border: '#e4e4e7', popover: '#ffffff',
-        muted: '#f4f4f5', secondary: '#f1f5f9', accent: '#f4f4f5'
+        muted: '#f4f4f5', secondary: '#f1f5f9', accent: '#dbe7ff'
       },
       dark: {
         background: '#050507', foreground: '#f2f2f3', primary: '#3b82f6',
         card: '#09090c', border: '#1c1c24', popover: '#09090c',
-        muted: '#111116', secondary: '#111116', accent: '#1c1c24'
+        muted: '#111116', secondary: '#111116', accent: '#1f2d45'
       }
     }
   },
@@ -152,12 +152,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#d5d6db', foreground: '#343b58', primary: '#3d59a1',
         card: '#e1e2e7', border: '#9699a3', popover: '#e1e2e7',
-        muted: '#c0caf5', secondary: '#c0caf5', accent: '#cfc9c2'
+        muted: '#c0caf5', secondary: '#c0caf5', accent: '#0f4b6e'
       },
       dark: {
         background: '#1a1b26', foreground: '#c0caf5', primary: '#7aa2f7',
         card: '#24283b', border: '#414868', popover: '#24283b',
-        muted: '#16161e', secondary: '#16161e', accent: '#1f2335'
+        muted: '#16161e', secondary: '#16161e', accent: '#7dcfff'
       }
     },
     typography: { headingFont: 'space-grotesk', bodyFont: 'inter', actionFont: 'inter' }
@@ -169,12 +169,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#fbf1c7', foreground: '#3c3836', primary: '#458588',
         card: '#ebdbb2', border: '#d5c4a1', popover: '#ebdbb2',
-        muted: '#f2e5bc', secondary: '#f2e5bc', accent: '#ebdbb2'
+        muted: '#f2e5bc', secondary: '#f2e5bc', accent: '#d65d0e'
       },
       dark: {
         background: '#1d2021', foreground: '#ebdbb2', primary: '#83a598',
         card: '#282828', border: '#3c3836', popover: '#282828',
-        muted: '#32302f', secondary: '#32302f', accent: '#3c3836'
+        muted: '#32302f', secondary: '#32302f', accent: '#fe8019'
       }
     },
     typography: { headingFont: 'jetbrains', bodyFont: 'merriweather', actionFont: 'mono' }
@@ -186,12 +186,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#faf4ed', foreground: '#575279', primary: '#907aa9',
         card: '#fffaf3', border: '#dfdad9', popover: '#fffaf3',
-        muted: '#f2e9e1', secondary: '#f2e9e1', accent: '#dfdad9'
+        muted: '#f2e9e1', secondary: '#f2e9e1', accent: '#db006e'
       },
       dark: {
         background: '#0f0d15', foreground: '#e0def4', primary: '#c4a7e7',
         card: '#16141f', border: '#26233a', popover: '#16141f',
-        muted: '#1f1d2e', secondary: '#1f1d2e', accent: '#26233a'
+        muted: '#1f1d2e', secondary: '#1f1d2e', accent: '#ff80bf'
       }
     },
     typography: { headingFont: 'cormorant', bodyFont: 'lora', actionFont: 'outfit' }
@@ -203,12 +203,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#f2f5f2', foreground: '#1a1c1a', primary: '#2d5a27',
         card: '#ffffff', border: '#d1d9d1', popover: '#ffffff',
-        muted: '#e8ede8', secondary: '#e8ede8', accent: '#d1d9d1'
+        muted: '#e8ede8', secondary: '#e8ede8', accent: '#3b7f4a'
       },
       dark: {
         background: '#0a0c0a', foreground: '#e8ede8', primary: '#4a7c44',
         card: '#121412', border: '#1e211e', popover: '#121412',
-        muted: '#161d16', secondary: '#161d16', accent: '#1e211e'
+        muted: '#161d16', secondary: '#161d16', accent: '#61d29d'
       }
     },
     typography: { headingFont: 'jakarta', bodyFont: 'inter', actionFont: 'inter' }
@@ -220,12 +220,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#ffffff', foreground: '#000000', primary: '#000000',
         card: '#ffffff', border: '#e5e5e5', popover: '#ffffff',
-        muted: '#f5f5f5', secondary: '#f5f5f5', accent: '#e5e5e5'
+        muted: '#f5f5f5', secondary: '#f5f5f5', accent: '#000000'
       },
       dark: {
         background: '#000000', foreground: '#ffffff', primary: '#ffffff',
         card: '#080808', border: '#121212', popover: '#080808',
-        muted: '#0f0f0f', secondary: '#0f0f0f', accent: '#121212'
+        muted: '#0f0f0f', secondary: '#0f0f0f', accent: '#ffffff'
       }
     }
   },
@@ -236,12 +236,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#eceff4', foreground: '#2e3440', primary: '#5e81ac',
         card: '#e5e9f0', border: '#d8dee9', popover: '#e5e9f0',
-        muted: '#e5e9f0', secondary: '#d8dee9', accent: '#d8dee9'
+        muted: '#e5e9f0', secondary: '#d8dee9', accent: '#88c0d0'
       },
       dark: {
         background: '#2e3440', foreground: '#d8dee9', primary: '#88c0d0',
         card: '#3b4252', border: '#4c566a', popover: '#3b4252',
-        muted: '#434c5e', secondary: '#434c5e', accent: '#4c566a'
+        muted: '#434c5e', secondary: '#434c5e', accent: '#88c0d0'
       }
     },
     typography: { headingFont: 'sora', bodyFont: 'inter', actionFont: 'inter' }
@@ -253,12 +253,12 @@ export const APP_THEMES: Theme[] = [
       light: {
         background: '#eff1f5', foreground: '#4c4f69', primary: '#1e66f5',
         card: '#e6e9ef', border: '#ccd0da', popover: '#e6e9ef',
-        muted: '#dce0e8', secondary: '#ccd0da', accent: '#bcc0cc'
+        muted: '#dce0e8', secondary: '#ccd0da', accent: '#2a6ef5'
       },
       dark: {
         background: '#1e1e2e', foreground: '#cdd6f4', primary: '#89b4fa',
         card: '#313244', border: '#45475a', popover: '#313244',
-        muted: '#181825', secondary: '#181825', accent: '#313244'
+        muted: '#181825', secondary: '#181825', accent: '#7287fd'
       }
     },
     typography: { headingFont: 'nunito', bodyFont: 'inter', actionFont: 'inter' }

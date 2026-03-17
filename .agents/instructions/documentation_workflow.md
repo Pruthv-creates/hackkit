@@ -4,7 +4,7 @@ This project is a component template library. Any new component or major update 
 
 ## Mandatory Steps for New Components
 
-Whenever you create a new component (or rename an existing one), you MUST perform these steps:
+Whenever you create a new component (or rename an existing one), you MUST p erform these steps:
 
 ### 1. Register in COMPONENT_REGISTRY (`lib/registry.ts`)
 Add a metadata entry:
@@ -41,5 +41,3 @@ Ensure the component is re-exported from the root barrel file.
 ## Why This Matters
 The `app/docs` route dynamically generates pages for components based on the registry. If you don't update the registry, the component essentially doesn't exist for the end-user browsing the library.
 
-> [!IMPORTANT]
-> Always run the dev server after adding a component to verify the preview renders correctly before committing.

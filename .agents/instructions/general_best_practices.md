@@ -8,7 +8,7 @@ General operational rules for AI agents in this environment.
 - **Error Handling**: Don't ignore lint errors or TypeScript warnings; fix them as they occur.
 
 ## 2. Aesthetics (Aesthetic First)
-- We aim for **Rich Aesthetics** (vibrant colors, glassmorphism, dynamic animations).
+- We aim for **Rich Aesthetics** (vibrant colors, dynamic animations).
 - If a UI looks simple or "default," add micro-animations (Framer Motion) or subtle gradients.
 - Typography should be modern (e.g., Plus Jakarta Sans).
 

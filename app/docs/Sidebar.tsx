@@ -16,7 +16,7 @@ export const LibrarySidebar: React.FC = () => {
         const components = COMPONENT_REGISTRY.filter(c => c.category === category);
         if (components.length === 0) return null;
 
-        const label = category === 'Real-Time' ? 'Real-Time Components' : category;
+        const label = category === 'Real-Time' ? 'Real-Time' : category;
 
         return (
           <SidebarGroup key={category} label={label} collapsible defaultExpanded>

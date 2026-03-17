@@ -101,51 +101,53 @@ export default function ComponentPage() {
 
         {/* Left — Interactive Preview / Code */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="bg-background border border-border rounded-3xl overflow-hidden shadow-2xl shadow-primary/5">
-            <div className="px-6 py-3 border-b border-border bg-muted/20 flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-                {activeTab === 'preview' ? 'Interactive Preview' : `Code: ${selectedFile?.name || 'Selected File'}`}
-              </span>
-            </div>
-            <div className="min-h-[400px] w-full flex bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat relative">
-              <AnimatePresence mode="wait">
-                {activeTab === 'preview' ? (
-                  <motion.div
-                    key="preview"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.2 }}
-                    className="w-full h-full flex items-center justify-center p-8"
-                  >
+          <AnimatePresence mode="wait">
+            {activeTab === 'preview' ? (
+              <motion.div
+                key="preview-wrapper"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="bg-background border border-border rounded-3xl overflow-hidden shadow-2xl shadow-primary/5"
+              >
+                <div className="px-6 py-3 border-b border-border bg-muted/20 flex items-center justify-between">
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
+                    Interactive Preview
+                  </span>
+                </div>
+                <div className="min-h-[400px] w-full flex items-center justify-center bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat relative">
+                  <div className="w-full h-full flex items-center justify-center p-8">
                     <ComponentPreview id={id} />
-                  </motion.div>
+                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="code-wrapper"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="w-full"
+              >
+                {isCodeLoading ? (
+                  <div className="w-full min-h-[400px] flex items-center justify-center p-8 text-muted-foreground bg-background border border-border rounded-3xl">
+                    <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mr-3" />
+                    Loading...
+                  </div>
                 ) : (
-                  <motion.div
-                    key="code"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.2 }}
-                    className="w-full"
-                  >
-                    {isCodeLoading ? (
-                      <div className="w-full flex items-center justify-center p-8 text-muted-foreground">
-                        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin mr-3" />
-                        Loading...
-                      </div>
-                    ) : (
-                      <CodeSnippet
-                        code={fileContent}
-                        language={selectedFile?.name.endsWith('.ts') ? 'typescript' : 'tsx'}
-                        className="max-h-[600px] shadow-2xl"
-                      />
-                    )}
-                  </motion.div>
+                  <CodeSnippet
+                    code={fileContent}
+                    language={selectedFile?.name.endsWith('.ts') ? 'typescript' : 'tsx'}
+                    className="max-h-[600px] shadow-2xl"
+                    windowVariant="mac"
+                    title={selectedFile?.name || 'Selected File'}
+                  />
                 )}
-              </AnimatePresence>
-            </div>
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Right — Architecture + View Code button */}

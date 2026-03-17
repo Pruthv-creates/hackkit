@@ -23,6 +23,5 @@ export const NavLogo: React.FC<NavLogoProps> = ({ logo, brandLogo, brandName, hr
     );
   }
 
-  return <Logo href={href} size={85} className="mr-8" />;
+  return <Logo href={href} size={85} className="mr-8" colorize />;
 };
-

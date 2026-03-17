@@ -26,7 +26,7 @@ export const FooterBrand: React.FC<FooterBrandProps> = ({
             {brandName && <span>{brandName}</span>}
           </Link>
         ) : (
-          <Logo />
+          <Logo colorize />
         )}
         {brandDescription && (
           <div className="text-muted-foreground text-sm leading-body max-w-xs">

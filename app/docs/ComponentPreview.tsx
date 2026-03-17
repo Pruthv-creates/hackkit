@@ -237,7 +237,7 @@ export const ComponentPreview: React.FC<{ id: string }> = ({ id }) => {
     case 'logo':
       return (
         <div className="flex justify-center py-12">
-          <LogoRaw />
+          <LogoRaw colorize />
         </div>
       );
 

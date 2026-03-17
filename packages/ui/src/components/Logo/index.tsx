@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '../../utils/cn';
-import { usePrimaryColorFilter } from './usePrimaryColorFilter';
 
 interface LogoProps {
   className?: string;
@@ -37,15 +36,19 @@ export const Logo: React.FC<LogoProps> = ({
   colorize = false,
 }) => {
   const effectiveSize = size || VARIANT_SIZES[variant];
-  const primaryFilter = usePrimaryColorFilter();
-
-  // While the solver computes (~async), use a simple invert as interim so the
-  // logo is never invisible. The real precision filter replaces it immediately.
-  // We prepend brightness(0) to ensure the starting point is always black, 
-  // allowing us to tint ANY image as long as it has a clear alpha channel.
-  const imgStyle: React.CSSProperties = colorize
-    ? { filter: `brightness(0) ${primaryFilter || 'invert(1) sepia(1) saturate(5) hue-rotate(175deg)'}` }
-    : {};
+  const maskStyle = (src: string): React.CSSProperties => ({
+    width: effectiveSize,
+    height: effectiveSize,
+    backgroundColor: 'var(--primary)',
+    WebkitMaskImage: `url(${src})`,
+    maskImage: `url(${src})`,
+    WebkitMaskRepeat: 'no-repeat',
+    maskRepeat: 'no-repeat',
+    WebkitMaskSize: 'contain',
+    maskSize: 'contain',
+    WebkitMaskPosition: 'center',
+    maskPosition: 'center',
+  });
 
   const renderImage = (src: string, alt: string, extraClassName?: string) => (
     <Image
@@ -57,8 +60,16 @@ export const Logo: React.FC<LogoProps> = ({
         'h-full w-auto object-contain transition-all duration-300',
         extraClassName,
       )}
-      style={imgStyle}
       priority
+    />
+  );
+
+  const renderColorized = (src: string, alt: string) => (
+    <span
+      role="img"
+      aria-label={alt}
+      className="block transition-all duration-300"
+      style={maskStyle(src)}
     />
   );
 
@@ -73,16 +84,12 @@ export const Logo: React.FC<LogoProps> = ({
       >
         {/* Custom logoPath: just render it with optional colorize */}
         {logoPath ? (
-          renderImage(logoPath, 'Logo')
+          colorize ? renderColorized(logoPath, 'Logo') : renderImage(logoPath, 'Logo')
         ) : colorize ? (
-          /* Single image tinted to primary — works for black-on-transparent logos */
-          renderImage('/logo_lightmode.png', 'Logo')
+          /* Single image tinted to primary — uses CSS mask with --primary */
+          renderColorized('/logo.png', 'Logo')
         ) : (
-          /* Default: show light/dark variants */
-          <>
-            {renderImage('/logo_lightmode.png', 'Logo Light', 'dark:hidden')}
-            {renderImage('/logo_darkmode.png', 'Logo Dark', 'hidden dark:block')}
-          </>
+          renderImage('/logo.png', 'Logo')
         )}
       </div>
 

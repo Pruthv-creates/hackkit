@@ -90,7 +90,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         <AppNavbar />
         {children}
         <AppFooter />
-        <Toaster position="top-right" richColors />
+        <Toaster position="bottom-right" richColors />
         <ThemeCustomizer />
       </ThemeManager>
     </AuthProvider>

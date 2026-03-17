@@ -13,9 +13,17 @@ export interface ThemeModeColors {
 export interface Theme {
   id: string;
   name: string;
+  /** Emoji shown beside the theme name in the card */
+  tag?: string;
   modes: {
     light: ThemeModeColors;
     dark: ThemeModeColors;
+  };
+  /** Optional typography presets bundled with the theme */
+  typography?: {
+    headingFont?: string;
+    bodyFont?: string;
+    actionFont?: string;
   };
 }
 

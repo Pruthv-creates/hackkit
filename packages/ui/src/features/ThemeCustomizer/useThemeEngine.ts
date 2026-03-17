@@ -27,7 +27,9 @@ export function useThemeEngine() {
   const [headingSize, setHeadingSize] = useState<number>(100);
   const [bodySize, setBodySize] = useState<number>(100);
   const [actionSize, setActionSize] = useState<number>(100);
-
+  // Global UI Radius (px: 0-24)
+  const [globalRadius, setGlobalRadius] = useState<number>(12);
+  
   const currentMode = (resolvedTheme === 'dark' ? 'dark' : 'light') as 'light' | 'dark';
   const allThemes = [...APP_THEMES, ...customThemes];
 
@@ -52,6 +54,14 @@ export function useThemeEngine() {
 
     if (colors.primary && activeTheme !== 'custom-coolors') {
       setActiveColor(colors.primary as string);
+    }
+
+    // Apply bundled typography if the theme defines it
+    if (themeData.typography) {
+      const { headingFont, bodyFont, actionFont } = themeData.typography;
+      if (headingFont) { setHeadingFont(headingFont); localStorage.setItem('pref-font-heading', headingFont); }
+      if (bodyFont)    { setBodyFont(bodyFont);        localStorage.setItem('pref-font-body', bodyFont);    }
+      if (actionFont)  { setActionFont(actionFont);    localStorage.setItem('pref-font-action', actionFont); }
     }
   }, [activeTheme, currentMode, mounted, tempGeneratedTheme, allThemes]);
 
@@ -128,6 +138,12 @@ export function useThemeEngine() {
     root.style.setProperty('--fs-action', `${(actionSize  / 100) * 0.875}rem`);
   }, [headingSize, bodySize, actionSize, mounted]);
 
+  // Reactive: apply global radius
+  useEffect(() => {
+    if (!mounted) return;
+    document.documentElement.style.setProperty('--radius', `${globalRadius}px`);
+  }, [globalRadius, mounted]);
+
   useEffect(() => {
     setMounted(true);
     const savedColor = localStorage.getItem('pref-primary-color');
@@ -144,6 +160,7 @@ export function useThemeEngine() {
     const savedHeadingSize   = localStorage.getItem('pref-fs-heading');
     const savedBodySize      = localStorage.getItem('pref-fs-body');
     const savedActionSize    = localStorage.getItem('pref-fs-action');
+    const savedRadius        = localStorage.getItem('pref-ui-radius');
 
     if (savedColor) {
       setActiveColor(savedColor);
@@ -160,6 +177,7 @@ export function useThemeEngine() {
     if (savedHeadingSize)   setHeadingSize(Number(savedHeadingSize));
     if (savedBodySize)      setBodySize(Number(savedBodySize));
     if (savedActionSize)    setActionSize(Number(savedActionSize));
+    if (savedRadius)        setGlobalRadius(Number(savedRadius));
     if (savedCustomThemes) setCustomThemes(JSON.parse(savedCustomThemes));
   }, []);
 
@@ -252,6 +270,11 @@ export function useThemeEngine() {
   const handleHeadingSizeChange   = (s: number) => { setHeadingSize(s);   localStorage.setItem('pref-fs-heading', String(s)); };
   const handleBodySizeChange      = (s: number) => { setBodySize(s);      localStorage.setItem('pref-fs-body',    String(s)); };
   const handleActionSizeChange    = (s: number) => { setActionSize(s);    localStorage.setItem('pref-fs-action',  String(s)); };
+  
+  const handleRadiusChange = (r: number) => {
+    setGlobalRadius(r);
+    localStorage.setItem('pref-ui-radius', String(r));
+  };
 
   const handleCoolorsMode = () => {
     setIsPartyMode(false);
@@ -290,12 +313,33 @@ export function useThemeEngine() {
   };
 
   const saveCustomTheme = (name: string) => {
-    if (!name.trim() || !tempGeneratedTheme) return;
+    if (!name.trim()) return;
     
-    const newTheme = {
-      ...tempGeneratedTheme,
+    // Snapshot current colors from state/DOM
+    const root = document.documentElement;
+    const getVar = (v: string) => getComputedStyle(root).getPropertyValue(`--${v}`).trim();
+    
+    const themesVars = ['background', 'foreground', 'primary', 'card', 'border', 'popover', 'muted', 'secondary', 'accent'];
+    const currentColors: any = {};
+    themesVars.forEach(v => {
+      currentColors[v] = getVar(v);
+    });
+
+    const newTheme: Theme = {
       id: `custom-${Date.now()}`,
       name: name,
+      modes: {
+        // Since we snapshot the live DOM, we save the current mode's colors for both slots for now
+        // A more advanced version would let them toggle light/dark and snapshot both
+        light: { ...currentColors },
+        dark: { ...currentColors },
+      },
+      typography: {
+        headingFont,
+        bodyFont,
+        actionFont,
+      },
+      // Note: We'd need to extend Theme type to store radius per theme if we want it fully semantic
     };
 
     const updated = [...customThemes, newTheme];
@@ -330,5 +374,6 @@ export function useThemeEngine() {
     handleHeadingWeightChange, handleBodyWeightChange, handleActionWeightChange,
     headingSize, bodySize, actionSize,
     handleHeadingSizeChange, handleBodySizeChange, handleActionSizeChange,
+    globalRadius, handleRadiusChange,
   };
 }

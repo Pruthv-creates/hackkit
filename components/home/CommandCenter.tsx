@@ -89,9 +89,9 @@ export function CommandCenter() {
              <div className="absolute right-[-20px] top-[-20px] opacity-10 group-hover:scale-110 transition-transform duration-700">
                <TerminalIcon size={120} />
              </div>
-             <h4 className="text-xl font-heading font-bold mb-2">Want to contribute?</h4>
+             <h4 className="text-xl font-heading mb-2">Want to contribute?</h4>
              <p className="text-sm text-primary-foreground/80 mb-6 font-body">We're open source and always looking for new module creators.</p>
-             <button className="px-6 py-2 bg-white text-black rounded-full font-action text-sm font-bold hover:bg-zinc-200 transition-colors">
+             <button className="px-6 py-2 bg-white text-black rounded-full font-action text-sm hover:bg-zinc-200 transition-colors">
                Submit Module
              </button>
           </Card>
